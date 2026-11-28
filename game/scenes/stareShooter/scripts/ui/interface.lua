@@ -2,7 +2,7 @@ local Interface = {}
 
 -- A bottom-right button; `lift` is the distance from the bottom edge in pixels.
 local function cornerButton(ui, name, text, lift, onPress)
-    local button = ui:button({
+    local button = ui:labelButton({
         _viewportAuthored = true,
         name = name,
         position = { 1, -16, 1, -lift },

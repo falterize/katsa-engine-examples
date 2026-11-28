@@ -20,8 +20,7 @@ function Kit.rect(node)
     return node._x or 0, node._y or 0, node._width or 0, node._height or 0
 end
 
-function Kit.make(ui, class, props, parent, ...)
-    local node = ui:create(class, props, parent)
+local function tagged(node, ...)
     for index = 1, select('#', ...) do
         local tag = select(index, ...)
         if tag then
@@ -31,8 +30,17 @@ function Kit.make(ui, class, props, parent, ...)
     return node
 end
 
-function Kit.button(ui, parent, text, width, height, onPress, ...)
-    local node = Kit.make(ui, 'Button', {
+function Kit.make(ui, class, props, parent, ...)
+    return tagged(ui:create(class, props, parent), ...)
+end
+
+-- A Label with a Button2D inside (UI:labelButton), tagged like Kit.make.
+function Kit.makeButton(ui, props, parent, ...)
+    return tagged(ui:labelButton(props, parent), ...)
+end
+
+function Kit.labelButton(ui, parent, text, width, height, onPress, ...)
+    local node = Kit.makeButton(ui, {
         size = { 0, width, 0, height },
         text = text,
         fontSize = 13,

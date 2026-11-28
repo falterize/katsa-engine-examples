@@ -75,7 +75,7 @@ function Motion:buildUI()
         backgroundTransparency = 1,
         zIndex = 45,
     }, ui.content)
-    self.cubeButton = ui:button({
+    self.cubeButton = ui:labelButton({
         position = { 0, 0, 0, 0 },
         size = { 0.5, -4, 1, 0 },
         text = 'Cube motion: OFF',
@@ -85,7 +85,7 @@ function Motion:buildUI()
     self.cubeButton:connect('press', function()
         self:toggleCube()
     end)
-    self.lightButton = ui:button({
+    self.lightButton = ui:labelButton({
         position = { 0.5, 4, 0, 0 },
         size = { 0.5, -4, 1, 0 },
         text = 'Light motion: OFF',

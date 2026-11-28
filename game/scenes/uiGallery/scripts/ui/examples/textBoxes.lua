@@ -61,7 +61,7 @@ function Examples.create(state, left)
         input(surface.ui, surface.ui.content, 'SurfaceTextBox', 70, 'Editable SurfaceUI', false)
     board.visible, mesh.visible = false, false
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             name = 'WorldTextBoxExamples',
             position = { 0, 12, 0, 84 },
             size = { 0, 280, 0, 36 },

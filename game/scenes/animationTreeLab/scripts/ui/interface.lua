@@ -13,7 +13,7 @@ function Interface.create(state)
     }, ui.content)
     ui:create('UICorner', { radius = { 0, Theme.corner } }, panel)
     local speed = 0
-    local speedButton = ui:button({
+    local speedButton = ui:labelButton({
         position = { 0, 8, 0, 8 },
         size = { 1, -16, 0, 32 },
         text = 'Speed: 0.00',
@@ -24,7 +24,7 @@ function Interface.create(state)
         speedButton.text = ('Speed: %.2f'):format(speed)
     end)
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 8, 0, 48 },
             size = { 1, -16, 0, 32 },
             text = 'Stance: toggle',
@@ -34,7 +34,7 @@ function Interface.create(state)
         end)
     end
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 8, 0, 88 },
             size = { 1, -16, 0, 32 },
             text = 'Jump',
@@ -44,7 +44,7 @@ function Interface.create(state)
         end)
     end
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 8, 0, 128 },
             size = { 1, -16, 0, 32 },
             text = 'Squat: 0.0',
@@ -54,7 +54,7 @@ function Interface.create(state)
         end)
     end
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 8, 0, 168 },
             size = { 1, -16, 0, 32 },
             text = 'Wave arms (OneShot)',

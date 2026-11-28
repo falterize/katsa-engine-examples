@@ -25,7 +25,7 @@ function Interface.create(self)
 
     local function button(text, callback)
         do
-            local node = ui:button({
+            local node = ui:labelButton({
                 position = { 0, 0, 0, y },
                 size = { 1, 0, 0, 36 },
                 text = text,

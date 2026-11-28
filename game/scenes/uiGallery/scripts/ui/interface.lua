@@ -66,7 +66,7 @@ function Interface.create(self)
         gradient
     )
     ui:create('UIStroke', { target = 'Text', thickness = { 0, 1 }, color = { 0, 0, 0 } }, gradient)
-    self.button = ui:button({
+    self.button = ui:labelButton({
         position = { 0, 12, 0, 205 },
         size = { 1, -24, 0, 50 },
         text = 'Click / tap: 0',
@@ -108,7 +108,7 @@ function Interface.create(self)
     local modes = { 'Fit', 'Crop', 'Stretch', 'Tile' }
     self.fitIndex = 1
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 12, 0, 510 },
             size = { 1, -24, 0, 36 },
             text = 'Cycle FitMode / Pixel',
@@ -134,7 +134,7 @@ function Interface.create(self)
         backgroundColor = { 0.15, 0.35, 0.5 },
     }, group)
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 12, 0, 735 },
             size = { 1, -24, 0, 44 },
             text = 'Text gradient: fill / outline',

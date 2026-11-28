@@ -13,7 +13,7 @@ function Interface.create(state)
     }, ui.content)
     ui:create('UICorner', { radius = { 0, Theme.corner } }, panel)
     local Content = require('scene.scripts.content')
-    local solver = ui:button({
+    local solver = ui:labelButton({
         position = { 0, 8, 0, 8 },
         size = { 1, -16, 0, 32 },
         text = 'Arm solver: ' .. Content.armTypes[1],
@@ -24,7 +24,7 @@ function Interface.create(state)
         solver.text = 'Arm solver: ' .. Content.armTypes[index]
     end)
     local levels, index = { 1, 0.5, 0 }, 1
-    local influence = ui:button({
+    local influence = ui:labelButton({
         position = { 0, 8, 0, 48 },
         size = { 1, -16, 0, 32 },
         text = 'IK influence: 100%',
@@ -35,7 +35,7 @@ function Interface.create(state)
         influence.text = ('IK influence: %d%%'):format(levels[index] * 100)
     end)
     local debug = true
-    local toggle = ui:button({
+    local toggle = ui:labelButton({
         position = { 0, 8, 0, 88 },
         size = { 1, -16, 0, 32 },
         text = 'IK debug: on',

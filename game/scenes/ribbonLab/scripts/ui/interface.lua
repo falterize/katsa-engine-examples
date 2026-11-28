@@ -23,7 +23,7 @@ local function cycle(ui, parent, slot, text, node, key, values, apply)
         end
     end
     local button
-    button = ui:button({
+    button = ui:labelButton({
         position = { 0, 4 + (slot.column - 1) * 152, 0, 4 + (slot.row - 1) * ROW_HEIGHT },
         size = { 0, 148, 0, ROW_HEIGHT - 4 },
         text = label(text, values[index]),
@@ -74,7 +74,7 @@ function Interface.create(self)
     cycle(ui, controls, slot(4, 2), 'Receive shadow', self.shade, 'receiveShadow', { true, false })
     cycle(ui, controls, slot(5, 1), 'Light influence', self.shade, 'lightInfluence', { 1, 0.5, 0 })
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 4 + 152, 0, 4 + 4 * ROW_HEIGHT },
             size = { 0, 148, 0, ROW_HEIGHT - 4 },
             text = 'Clear trails',

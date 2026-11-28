@@ -13,7 +13,7 @@ local MODIFIERS = { ['key:lctrl'] = true, ['key:rctrl'] = true, ['key:lshift'] =
 
 function Settings.create(state, ui)
     local self = setmetatable({ state = state, ui = ui, widgets = {}, category = 'Appearance', open = false }, Settings)
-    self.dim = Kit.make(ui, 'Button', {
+    self.dim = Kit.makeButton(ui, {
         name = 'SettingsDim',
         position = { 0, 0, 0, 0 },
         size = { 1, 0, 1, 0 },
@@ -29,13 +29,13 @@ function Settings.create(state, ui)
         visible = false,
     }, ui.content, 'window')
     Kit.label(ui, self.window, 'Editor settings', { position = { 0, 14, 0, 8 }, size = { 1, -120, 0, 24 }, fontSize = 16 }, 'title')
-    local close = Kit.button(ui, self.window, 'Close', 80, 24, function()
+    local close = Kit.labelButton(ui, self.window, 'Close', 80, 24, function()
         self:hide()
     end, 'tool')
     close.position = { 1, -92, 0, 8 }
     self.tabs = {}
     for index, name in ipairs(CATEGORIES) do
-        local button = Kit.button(ui, self.window, name, 128, 26, function()
+        local button = Kit.labelButton(ui, self.window, name, 128, 26, function()
             self.category, self.dirty = name, true
         end, 'tab')
         button.position = { 0, 10, 0, 44 + (index - 1) * 30 }
@@ -125,7 +125,7 @@ end
 
 function Settings:toggleRow(y, label, get, set)
     return self:row(y, label, function(x, top)
-        local button = Kit.make(self.ui, 'Button', {
+        local button = Kit.makeButton(self.ui, {
             position = { 0, x, 0, top },
             size = { 0, 90, 0, ROW - 6 },
             text = get() and 'On' or 'Off',
@@ -144,7 +144,7 @@ function Settings:buildAppearance()
     local state, y = self.state, 0
     y = self:row(y, 'Theme', function(x, top)
         for index, name in ipairs({ 'dark', 'light' }) do
-            local button = self:add(Kit.make(self.ui, 'Button', {
+            local button = self:add(Kit.makeButton(self.ui, {
                 position = { 0, x + (index - 1) * 94, 0, top },
                 size = { 0, 90, 0, ROW - 6 },
                 text = name:sub(1, 1):upper() .. name:sub(2),
@@ -173,7 +173,7 @@ function Settings:buildInterface()
         end, 40)
     end
     y = self:row(y, 'Layout', function(x, top)
-        local button = Kit.button(self.ui, self.scroll, 'Reset layout', 120, ROW - 6, function()
+        local button = Kit.labelButton(self.ui, self.scroll, 'Reset layout', 120, ROW - 6, function()
             dock:setSizes({ left = 250, right = 320, bottom = 190 })
             state:savePrefs()
         end, 'tool')
@@ -237,7 +237,7 @@ function Settings:buildTouch()
     local touch = state.touch
     local labels = { auto = 'Auto', on = 'Always', off = 'Never' }
     y = self:row(y, 'Show touch controls', function(x, top)
-        local button = Kit.button(self.ui, self.scroll, labels[touch.prefs.mode] or 'Auto', 90, ROW - 6, function()
+        local button = Kit.labelButton(self.ui, self.scroll, labels[touch.prefs.mode] or 'Auto', 90, ROW - 6, function()
             touch:cycleMode()
             self.dirty = true
         end, 'tool')
@@ -250,11 +250,11 @@ function Settings:buildTouch()
         touch.prefs.lookSpeed = math.max(0.1, math.min(5, value))
     end, 0.1)
     y = self:row(y, 'Layout', function(x, top)
-        local edit = self:add(Kit.button(self.ui, self.scroll, 'Edit layout', 110, ROW - 6, function()
+        local edit = self:add(Kit.labelButton(self.ui, self.scroll, 'Edit layout', 110, ROW - 6, function()
             touch:startEditing()
         end, 'tool'))
         edit.position = { 0, x, 0, top }
-        local reset = Kit.button(self.ui, self.scroll, 'Reset', 80, ROW - 6, function()
+        local reset = Kit.labelButton(self.ui, self.scroll, 'Reset', 80, ROW - 6, function()
             touch.controls = require('game.scenes.levelEditor.scripts.ui.support.touchLayout').defaults()
             touch.prefs.controls = touch.controls
             state:savePrefs()
@@ -323,14 +323,14 @@ function Settings:buildShortcuts()
             self:add(Kit.label(self.ui, self.scroll, title(name), { position = { 0, 6, 0, y }, size = { 0, 130, 0, ROW - 4 } }, 'text'))
             local bound = table.concat(map:getEvents(name), ', ')
             self:add(Kit.label(self.ui, self.scroll, bound, { position = { 0, 138, 0, y }, size = { 1, -300, 0, ROW - 4 } }, 'muted'))
-            local rebind = self:add(Kit.button(self.ui, self.scroll, 'Rebind', 70, ROW - 6, nil, 'tool'))
+            local rebind = self:add(Kit.labelButton(self.ui, self.scroll, 'Rebind', 70, ROW - 6, nil, 'tool'))
             rebind.position = { 1, -156, 0, y }
             rebind:connect('press', function()
                 if not self.listening then
                     self:listen(name, rebind)
                 end
             end)
-            local reset = self:add(Kit.button(self.ui, self.scroll, 'Reset', 60, ROW - 6, function()
+            local reset = self:add(Kit.labelButton(self.ui, self.scroll, 'Reset', 60, ROW - 6, function()
                 map:setEvents(name, defaultsOf(state, name))
                 state:savePrefs()
                 self.dirty = true

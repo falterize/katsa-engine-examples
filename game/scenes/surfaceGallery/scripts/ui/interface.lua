@@ -31,7 +31,7 @@ function Interface.create(self)
             textScaled = true,
             maxTextSize = 40,
         }, frame)
-        local b = ui:button({
+        local b = ui:labelButton({
             position = { 0.5, 0, 0.68, 0 },
             size = { 0.85, 0, 0.28, 0 },
             anchorPoint = { 0.5, 0.5 },
@@ -62,7 +62,7 @@ function Interface.create(self)
         maxTextSize = 24,
         backgroundColor = { 0.04, 0.11, 0.16 },
     }, board)
-    self.attachmentButton = board.ui:button({
+    self.attachmentButton = board.ui:labelButton({
         position = { 0, 8, 0, 44 },
         size = { 1, -16, 0, 60 },
         text = 'Clicks: 0',
@@ -75,7 +75,7 @@ function Interface.create(self)
         self.attachmentButton.text = 'Clicks: ' .. self.attachmentClicks
     end)
     do
-        local node = board.ui:button({
+        local node = board.ui:labelButton({
             position = { 0, 8, 0, 110 },
             size = { 1, -16, 0, 60 },
             text = 'Switch offset',
@@ -126,7 +126,7 @@ function Interface.create(self)
     }, ui.content)
     require('source.engine.ui.widgets.collapsible').create(self.scene, controls, 'Surface controls')
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 4, 0, 4 },
             size = { 1, -8, 0, 44 },
             text = 'Decal3D size: 75% / 40%',
@@ -140,7 +140,7 @@ function Interface.create(self)
         end)
     end
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 4, 0, 54 },
             size = { 1, -8, 0, 42 },
             text = 'Panel extent: support / fixed',
@@ -178,7 +178,7 @@ function Interface.create(self)
         end)
     end
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 4, 0, 148 },
             size = { 1, -8, 0, 42 },
             text = 'Video: play / pause',
@@ -194,7 +194,7 @@ function Interface.create(self)
         end)
     end
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 4, 0, 196 },
             size = { 1, -8, 0, 42 },
             text = 'Video: sound / seek 0',
@@ -210,7 +210,7 @@ function Interface.create(self)
         end)
     end
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 4, 0, 100 },
             size = { 1, -8, 0, 42 },
             text = 'Panel tilt: on / off',

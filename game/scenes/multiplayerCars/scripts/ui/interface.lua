@@ -21,7 +21,7 @@ function Menu.create(scene, callbacks)
     -- ON: hosting starts the server in its own process with its own console window.
     self.separate = callbacks.canSeparate == true
     if callbacks.canSeparate then
-        self.windowToggle = ui:button({
+        self.windowToggle = ui:labelButton({
             position = { 1, -214, 0, 14 },
             size = { 0, 194, 0, 30 },
             text = 'Server window: ON',
@@ -57,7 +57,7 @@ function Menu.create(scene, callbacks)
         backgroundColor = BUTTON,
     }, self.panel)
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0.5, 6, 0, 84 },
             size = { 0.5, -26, 0, 38 },
             text = 'Host a game',
@@ -97,7 +97,7 @@ function Menu.create(scene, callbacks)
         backgroundColor = BUTTON,
     }, self.panel)
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0.5, 6, 0, 396 },
             size = { 0.5, -26, 0, 38 },
             text = 'Join address',
@@ -148,7 +148,7 @@ function Menu:setServers(servers)
     self.empty.visible = #servers == 0
     self.empty.text = 'No games found. Host one or type an address.'
     for index, server in ipairs(servers) do
-        self.rows[index] = self.ui:button({
+        self.rows[index] = self.ui:labelButton({
             position = { 0, 8, 0, 8 + (index - 1) * 46 },
             size = { 1, -16, 0, 40 },
             text = ('%s  -  %d/%d  -  %s:%d'):format(
@@ -176,7 +176,7 @@ local HUD_OFF = { 0.12, 0.2, 0.3 }
 
 -- A HUD button: rounded, with a thin outline in the accent color.
 local function button(ui, settings, parent)
-    local node = ui:button(settings, parent)
+    local node = ui:labelButton(settings, parent)
     ui:create('UICorner', { radius = { 0, 10 } }, node)
     ui:create('UIStroke', { target = 'Border', thickness = { 0, 1.5 }, color = { 0.3, 0.6, 0.9 } }, node)
     return node

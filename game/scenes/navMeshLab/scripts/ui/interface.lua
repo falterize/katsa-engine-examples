@@ -13,7 +13,7 @@ function Interface.create(state)
     }, ui.content)
     ui:create('UICorner', { radius = { 0, Theme.corner } }, panel)
     local blocking = true
-    local obstacle = ui:button({
+    local obstacle = ui:labelButton({
         position = { 0, 8, 0, 8 },
         size = { 1, -16, 0, 32 },
         text = 'Pillar blocks: on',
@@ -24,7 +24,7 @@ function Interface.create(state)
         obstacle.text = 'Pillar blocks: ' .. (blocking and 'on' or 'off')
     end)
     local debug = true
-    local view = ui:button({
+    local view = ui:labelButton({
         position = { 0, 8, 0, 48 },
         size = { 1, -16, 0, 32 },
         text = 'Navigation view: on',

@@ -3,7 +3,7 @@ local ipairs = require('source.engine.math.array').ipairs
 local Interface = {}
 
 function Interface.create(self)
-    self.focusButton = self.scene.root:find('World3D/World2D'):button({
+    self.focusButton = self.scene.root:find('World3D/World2D'):labelButton({
         _viewportAuthored = true,
         position = { 0, 12, 0, 66 },
         size = { 0, 180, 0, 38 },
@@ -67,7 +67,7 @@ function Interface.create(self)
         },
     }
     for i, b in ipairs(buttons) do
-        local button = ui:button({
+        local button = ui:labelButton({
             position = { 0, 15, 0, 54 + (i - 1) * 43 },
             size = { 1, -30, 0, 40 },
             text = b[1],

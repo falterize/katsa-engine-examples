@@ -38,7 +38,7 @@ function Browser.create(state, ui, frame)
         width = 600,
     }, Browser)
     for index, tab in ipairs(TABS) do
-        local button = Kit.button(ui, frame, LABELS[tab], 96, 24, function()
+        local button = Kit.labelButton(ui, frame, LABELS[tab], 96, 24, function()
             self:show(tab)
         end, 'tab')
         button.position = { 0, 6 + (index - 1) * 100, 0, 3 }
@@ -169,7 +169,7 @@ function Browser:row(y, label, onPress, selected, thumb, onMenu, onRelease)
         }, self.scroll))
         x = 24
     end
-    local button = self:add(Kit.make(self.ui, 'Button', {
+    local button = self:add(Kit.makeButton(self.ui, {
         position = { 0, x, 0, y },
         size = { 1, -(x + 2), 0, 22 },
         text = label,
@@ -198,7 +198,7 @@ end
 function Browser:footer(specs)
     local x = 0
     for _, spec in ipairs(specs) do
-        local button = self:add(Kit.button(self.ui, self.actions, spec[1], spec[3] or 100, 24, spec[2], 'tool'))
+        local button = self:add(Kit.labelButton(self.ui, self.actions, spec[1], spec[3] or 100, 24, spec[2], 'tool'))
         button.position = { 0, x, 0, 0 }
         x = x + (spec[3] or 100) + 4
     end

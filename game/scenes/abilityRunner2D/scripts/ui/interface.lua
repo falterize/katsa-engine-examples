@@ -35,7 +35,7 @@ function Interface.create(state)
         maxTextSize = 14,
     }, panel)
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 8, 0, 110 },
             size = { 1, -16, 0, 36 },
             text = 'Respawn checkpoint',
@@ -45,7 +45,7 @@ function Interface.create(state)
         end)
     end
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 8, 0, 154 },
             size = { 1, -16, 0, 36 },
             text = 'Physics debug ON/OFF',
@@ -55,7 +55,7 @@ function Interface.create(state)
         end)
     end
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 8, 0, 198 },
             size = { 1, -16, 0, 36 },
             text = 'Player visual layer ON/OFF',
@@ -71,7 +71,7 @@ function Interface.create(state)
     end
     for i, action in ipairs({ 'Jump', 'Dash', 'Slide' }) do
         do
-            local node = ui:button({
+            local node = ui:labelButton({
                 name = action .. 'Action',
                 position = { 1, -12, 1, -18 - (i - 1) * 52 },
                 anchorPoint = { 1, 1 },
@@ -92,7 +92,7 @@ function Interface.create(state)
             held[id or 'mouse'] = nil
         end
         do
-            local node = ui:button({
+            local node = ui:labelButton({
                 name = direction .. 'Action',
                 position = { 0, 12 + (i - 1) * 100, 1, -18 },
                 anchorPoint = { 0, 1 },

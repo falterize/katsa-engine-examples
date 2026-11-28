@@ -83,7 +83,7 @@ function Popup:fill(filter)
         else
             local enabled = entry.enabled ~= false
             local mark = entry.checked ~= nil and (entry.checked and '[x]  ' or '[   ]  ') or ''
-            local row = Kit.make(ui, 'Button', {
+            local row = Kit.makeButton(ui, {
                 position = { 0, 0, 0, y },
                 size = { 1, 0, 0, ITEM },
                 text = (entry.icon and '       ' or '') .. mark .. entry.label,

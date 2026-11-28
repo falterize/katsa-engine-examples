@@ -7,7 +7,7 @@ Prompt.__index = Prompt
 
 function Prompt.create(state, ui)
     local self = setmetatable({ state = state, ui = ui }, Prompt)
-    self.dim = Kit.make(ui, 'Button', {
+    self.dim = Kit.makeButton(ui, {
         name = 'PromptDim',
         position = { 0, 0, 0, 0 },
         size = { 1, 0, 1, 0 },
@@ -32,11 +32,11 @@ function Prompt.create(state, ui)
     self.field:connect('submitted', function(_, text)
         self:accept(text)
     end)
-    local ok = Kit.button(ui, self.window, 'OK', 90, 26, function()
+    local ok = Kit.labelButton(ui, self.window, 'OK', 90, 26, function()
         self:accept(self.field.text)
     end, 'tool', 'on')
     ok.position = { 1, -200, 1, -38 }
-    local cancel = Kit.button(ui, self.window, 'Cancel', 90, 26, function()
+    local cancel = Kit.labelButton(ui, self.window, 'Cancel', 90, 26, function()
         self:hide()
     end, 'tool')
     cancel.position = { 1, -104, 1, -38 }

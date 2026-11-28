@@ -120,7 +120,7 @@ function Input:wheelmoved(_, y)
 end
 
 local function touchButton(ui, text, position, size, color)
-    local node = ui:button({
+    local node = ui:labelButton({
         position = position,
         size = size,
         anchorPoint = { 1, 0 },

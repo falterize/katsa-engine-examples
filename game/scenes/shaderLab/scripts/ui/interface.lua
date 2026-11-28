@@ -164,7 +164,7 @@ function Interface.create(self)
     self.sliders = {}
 
     local function button(key, text, callback)
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 0, 0, y },
             size = { 1, 0, 0, 34 },
             text = text,

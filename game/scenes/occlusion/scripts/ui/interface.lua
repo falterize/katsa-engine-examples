@@ -23,7 +23,7 @@ function Interface.create(self)
         text = 'Compare whole objects and hidden triangles. Partial mesh mode exposes a single '
             .. 'tiled panel.',
     }, panel)
-    self.toggle = ui:button({
+    self.toggle = ui:labelButton({
         position = { 0, 8, 0, 70 },
         size = { 1, -16, 0, 34 },
         text = 'Occlusion ON',
@@ -37,7 +37,7 @@ function Interface.create(self)
         self.toggle.text = render.occlusionCulling and 'Occlusion ON' or 'Occlusion OFF'
     end)
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 8, 0, 112 },
             size = { 1, -16, 0, 34 },
             text = 'Wall motion ON / OFF',
@@ -50,7 +50,7 @@ function Interface.create(self)
         end)
     end
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 8, 0, 154 },
             size = { 1, -16, 0, 34 },
             text = 'Partial mesh ON / OFF',

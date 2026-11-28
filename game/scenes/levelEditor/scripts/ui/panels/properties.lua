@@ -137,7 +137,7 @@ function Panel:rebuild()
             state.panels.tooltip:register(caption, tip)
             local at, width = { 0.4, 0, 0, y }, { 0.6, -8, 0, ROW - 2 }
             if kind == 'boolean' and editable then
-                local button = add(Kit.make(ui, 'Button', {
+                local button = add(Kit.makeButton(ui, {
                     position = at,
                     size = width,
                     text = row.value and 'true' or 'false',
@@ -147,7 +147,7 @@ function Panel:rebuild()
                     self:commit(key, nil, not row.value)
                 end)
             elseif row.options and editable then
-                local button = add(Kit.make(ui, 'Button', {
+                local button = add(Kit.makeButton(ui, {
                     position = at,
                     size = width,
                     text = tostring(row.value),
@@ -179,7 +179,7 @@ function Panel:rebuild()
                 if isColor then
                     local c = row.value
                     local scale = (c[1] > 1 or c[2] > 1 or c[3] > 1) and 255 or 1
-                    local button = add(Kit.make(ui, 'Button', {
+                    local button = add(Kit.makeButton(ui, {
                         position = { 0.4, 0, 0, y },
                         size = { 0, 22, 0, ROW - 2 },
                         text = '',
@@ -255,7 +255,7 @@ function Panel:rebuild()
         if open == nil then
             open = not Groups.COLLAPSED[group.name]
         end
-        local header = add(Kit.make(ui, 'Button', {
+        local header = add(Kit.makeButton(ui, {
             position = { 0, 2, 0, y },
             size = { 1, -4, 0, ROW },
             text = ('%s  %s  (%d)'):format(open and 'v' or '>', group.name, #group.rows),
