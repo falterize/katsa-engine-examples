@@ -172,6 +172,10 @@ function Interface.create(self)
         ui:create('UICorner', { radius = { 0, 12 } }, corner)
         corner.clip = true
         self.videos[#self.videos + 1] = corner
+        -- Button2D makes the picture clickable without a Button node: tap it to pause or resume.
+        ui:create('Button2D', {}, corner):connect('click', function()
+            corner.playing = not corner.playing
+        end)
     end
     do
         local node = ui:button({

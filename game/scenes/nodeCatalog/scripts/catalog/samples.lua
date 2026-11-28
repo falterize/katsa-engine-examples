@@ -19,6 +19,8 @@ local routes = {
     SurfaceUI = 'surfaceGallery',
     Decal3D = 'surfaceGallery',
     Button3D = 'surfaceGallery',
+    Button2D = 'surfaceGallery',
+    VideoFrame = 'surfaceGallery',
     Mesh3D = 'nodes',
     Attachment3D = 'nodes',
     Camera3D = 'nightPlayer',
@@ -72,6 +74,8 @@ local descriptions = {
     Collider3D = 'Resize/change its shape in Workspace; watch the body and enable collider debug.',
     Camera3D = 'Switch first/third person. Drag to look; tune follow and layer-group properties.',
     Button3D = 'Close Workspace and tap the orange cube; camera dragging cancels a click.',
+    Button2D = 'Tap the video in the screen corner to pause or resume it; the same settings as Button3D.',
+    VideoFrame = 'Plays on the screen, on the TV (SurfaceUI) and on the floating BillboardUI; needs FFmpeg libraries.',
     DirectionalLight3D = 'Use Rotation; multiple sources share maxActiveLights. Priority selects '
         .. 'directional winners.',
     Node = 'Emit a sample event; rename/reparent and inspect its lifecycle in Workspace.',
