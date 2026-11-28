@@ -197,7 +197,7 @@ function Demo:update(dt)
     self.status.text = 'Panel presses: '
         .. self.clicks
         .. ' | Orange cube: 3D tap / support offsets / tilted UI / Texture + Tiles'
-        .. (self.tvVideo and (' | Video %.1f / %.1f s'):format(self.tvVideo.time, self.tvVideo.duration) or '')
+        .. (self.tvVideo and (' | Video ' .. self.tvVideo.status:sub(1, 48)) or '')
 end
 
 return Demo
