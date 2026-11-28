@@ -23,7 +23,7 @@ function Interface.create(self)
         maxTextSize = 14,
     }, panel)
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 8, 0, 78 },
             size = { 1, -16, 0, 34 },
             text = 'Particle shadows ON / OFF',
@@ -39,7 +39,7 @@ function Interface.create(self)
         end)
     end
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 8, 0, 120 },
             size = { 1, -16, 0, 34 },
             text = 'Full quality / mobile preview',
@@ -64,7 +64,7 @@ function Interface.create(self)
     local y = 162
     for _, effect in ipairs(effects) do
         do
-            local node = ui:button({
+            local node = ui:labelButton({
                 position = { 0, 8, 0, y },
                 size = { 1, -16, 0, 34 },
                 text = effect[1] .. ' ON / OFF',
@@ -81,7 +81,7 @@ function Interface.create(self)
         y = y + 42
     end
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 8, 0, y },
             size = { 1, -16, 0, 34 },
             text = 'FXAA ON / OFF',

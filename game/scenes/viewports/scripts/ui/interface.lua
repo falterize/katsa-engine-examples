@@ -93,7 +93,7 @@ function Interface.create(self)
             backgroundColor = { 0.04, 0.06, 0.1 },
         }, overlay.content)
         do
-            local node = overlay:button({
+            local node = overlay:labelButton({
                 position = { 0, 8, 1, -42 },
                 size = { 0.5, -12, 0, 32 },
                 text = 'Camera',
@@ -105,7 +105,7 @@ function Interface.create(self)
             end)
         end
         do
-            local node = overlay:button({
+            local node = overlay:labelButton({
                 position = { 0.5, 4, 1, -42 },
                 size = { 0.5, -12, 0, 32 },
                 text = 'Burst',

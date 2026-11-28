@@ -15,7 +15,7 @@ function Interface.create(self)
     local row = 0
 
     local function button(text, x, callback)
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 8, 0, row * 52 + 6 },
             size = { 1, -16, 0, 44 },
             text = text,
@@ -54,7 +54,7 @@ function Interface.create(self)
     )
     ui:create('UICorner', { radius = { 0, 14 } }, panel)
     for i = 1, 10 do
-        local row = ui:create('Button', {
+        local row = ui:labelButton({
             position = { 0, 12, 0, (i - 1) * 62 + 10 },
             size = { 0, 236, 0, 52 },
 

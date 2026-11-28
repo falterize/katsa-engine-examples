@@ -46,7 +46,7 @@ function Interface.create(state)
         status = frame('StatusBar', 6, 'bar'),
     }
     for _, name in ipairs({ 'splitLeft', 'splitRight', 'splitBottom' }) do
-        frames[name] = Kit.make(ui, 'Button', { name = name, zIndex = 7 }, ui.content, 'splitter')
+        frames[name] = Kit.makeButton(ui, { name = name, zIndex = 7 }, ui.content, 'splitter')
     end
 
     state.panels = {}

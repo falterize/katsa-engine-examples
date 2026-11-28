@@ -288,7 +288,7 @@ function Catalog.prepare(scene, name)
         maxTextSize = 13,
     }, root)
     do
-        local node = scene.root:find('World3D/World2D'):button({
+        local node = scene.root:find('World3D/World2D'):labelButton({
             position = { 0, 8, 0, 58 },
             size = { 0.5, -12, 0, 38 },
             text = 'Select sample',
@@ -306,7 +306,7 @@ function Catalog.prepare(scene, name)
         end)
     end
     do
-        local node = scene.root:find('World3D/World2D'):button({
+        local node = scene.root:find('World3D/World2D'):labelButton({
             position = { 0.5, 4, 0, 58 },
             size = { 0.5, -12, 0, 38 },
             text = 'Node catalog',
@@ -323,7 +323,7 @@ function Catalog.prepare(scene, name)
             label.text = 'Node sample event count: ' .. count
         end)
         do
-            local node = scene.root:find('World3D/World2D'):button({
+            local node = scene.root:find('World3D/World2D'):labelButton({
                 position = { 0, 8, 0, 102 },
                 size = { 1, -16, 0, 38 },
                 text = 'Emit event',

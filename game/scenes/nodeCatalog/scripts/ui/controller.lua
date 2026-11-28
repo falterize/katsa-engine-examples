@@ -28,7 +28,7 @@ function Scene:load()
         maxTextSize = 26,
     }, self.panel)
     do
-        local node = self._ui:button({
+        local node = self._ui:labelButton({
             position = { 0, 16, 0, 64 },
             size = { 1, -32, 0, 38 },
             text = 'Back to scenes',
@@ -56,7 +56,7 @@ function Scene:load()
     self.tabButtons = {}
     local tabs = Samples.TABS
     for i, name in ipairs(tabs) do
-        self.tabButtons[name] = self._ui:button({
+        self.tabButtons[name] = self._ui:labelButton({
             position = { (i - 1) / #tabs, (i == 1) and 16 or 2, 0, 152 },
             size = { 1 / #tabs, (i == 1 or i == #tabs) and -18 or -4, 0, 32 },
             text = name,
@@ -95,7 +95,7 @@ function Scene:refill()
             shown = shown + 1
             local label = entry.name .. ' / ' .. (entry.plugin and ('plugin ' .. entry.plugin .. ' / ') or '') .. entry.zone
             do
-                local node = self._ui:button({
+                local node = self._ui:labelButton({
                     position = { 0, 0, 0, (shown - 1) * 46 },
                     size = { 1, 0, 0, 42 },
                     text = label,

@@ -12,7 +12,7 @@ function Controls.build(lab)
         size = { 0, 310, 1, -206 },
         backgroundColor = { 0.025, 0.05, 0.08 },
     }, ui.content)
-    lab.collapse = ui:button({
+    lab.collapse = ui:labelButton({
         _viewportAuthored = true,
         position = { 0, 12, 0, 74 },
         size = { 0, 210, 0, 32 },
@@ -47,7 +47,7 @@ function Controls.build(lab)
     lab.buttons = {}
     lab.sliders = {}
     for i, e in ipairs(lab.emitters) do
-        lab.tabs[i] = ui:button({
+        lab.tabs[i] = ui:labelButton({
             position = { (i - 1) % 3 / 3, 3, 0, math.floor((i - 1) / 3) * 34 },
             size = { 1 / 3, -6, 0, 30 },
             text = e.name,
@@ -65,7 +65,7 @@ function Controls.build(lab)
     -- `columns` buttons share one row (the ImGui window keeps rows that share a top).
     local function button(key, fn, column, columns)
         column, columns = column or 1, columns or 1
-        local b = ui:button({
+        local b = ui:labelButton({
             position = { (column - 1) / columns, 3, 0, y },
             size = { 1 / columns, -6, 0, 30 },
             text = key,

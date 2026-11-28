@@ -47,7 +47,7 @@ function Panel.create(state, ui)
                 interactable = false,
             }, self.root)
         else
-            self.nodes[name] = Kit.make(ui, 'Button', {
+            self.nodes[name] = Kit.makeButton(ui, {
                 name = 'Touch' .. name,
                 size = { 0, 56, 0, 56 },
                 text = Layout.LABEL[name],
@@ -84,7 +84,7 @@ function Panel.create(state, ui)
             self:finishEditing()
         end },
     }) do
-        local button = Kit.button(ui, self.bar, spec[1], 52, 24, spec[2], 'tool')
+        local button = Kit.labelButton(ui, self.bar, spec[1], 52, 24, spec[2], 'tool')
         button.position = { 0, x, 0, 6 }
         x = x + 56
     end

@@ -21,7 +21,7 @@ function Interface.create(lab)
     local actions = { 'Jump', 'Dash', 'Slide' }
     for i, action in ipairs(actions) do
         do
-            local node = ui:button({
+            local node = ui:labelButton({
                 _viewportAuthored = true,
                 name = action .. 'Action',
                 position = { 1, -12, 1, -18 - (i - 1) * 52 },
@@ -62,7 +62,7 @@ function Interface.create(lab)
         backgroundTransparency = 1,
     }, panel)
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 8, 0, 68 },
             size = { 1, -16, 0, 30 },
             fontSize = 13,
@@ -92,7 +92,7 @@ function Interface.create(lab)
         end)
     end
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 8, 0, 104 },
             size = { 1, -16, 0, 30 },
             fontSize = 13,
@@ -106,7 +106,7 @@ function Interface.create(lab)
         end)
     end
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 8, 0, 140 },
             size = { 1, -16, 0, 26 },
             fontSize = 13,

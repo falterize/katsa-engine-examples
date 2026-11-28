@@ -13,7 +13,7 @@ function Interface.create(self)
     local row = 0
 
     local function button(text, x, callback)
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 8, 0, row * 52 + 6 },
             size = { 1, -16, 0, 44 },
             text = text,
@@ -73,7 +73,7 @@ function Interface.create(self)
         align = 'left',
     }, self.toolbar)
     self.toolbar.length = 326
-    self.jumpButton = ui:create('Button', {
+    self.jumpButton = ui:labelButton({
         _viewportAuthored = true,
         position = { 1, -14, 1, -150 },
         size = { 0, 90, 0, 48 },
@@ -88,7 +88,7 @@ function Interface.create(self)
         scene.input:trigger('Jump')
     end)
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             _viewportAuthored = true,
             position = { 1, -14, 1, -204 },
             size = { 0, 90, 0, 42 },

@@ -12,7 +12,7 @@ function Menubar.create(state, ui, parent)
     local x = 6
     for index, menu in ipairs(Menus.list) do
         local width = #menu.title * 7 + 20
-        local button = Kit.button(ui, parent, menu.title, width, 24, function()
+        local button = Kit.labelButton(ui, parent, menu.title, width, 24, function()
             if self.open == index then
                 state.panels.popup:close()
             else

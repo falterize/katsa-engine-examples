@@ -88,7 +88,7 @@ function BillboardDemo.build(scene)
     button.subtitle.size = { 0, 240, 0, 24 }
     local clicks = 0
     do
-        local node = button.ui:create('Button', {
+        local node = button.ui:labelButton({
             position = { 0, 16, 0, 40 },
             size = { 0, 208, 0, 50 },
 

@@ -66,7 +66,7 @@ function Menu:load()
         align = 'left',
     }, panel)
     self.searchBox = searchBox
-    local tagButton = self._ui:button({
+    local tagButton = self._ui:labelButton({
         name = 'SceneTags',
         position = { 1, -180, 0, 88 },
         size = { 0, 164, 0, 36 },
@@ -97,7 +97,7 @@ function Menu:load()
             if Tags.matches(entry, self.selectedTags, words) then
                 i = i + 1
                 local y = (i - 1) * ROW + 4
-                local button = self._ui:button({
+                local button = self._ui:labelButton({
                     position = { 0, 8, 0, y },
                     size = { 1, -16, 0, ROW - 8 },
                     text = '',
@@ -163,7 +163,7 @@ function Menu:load()
         end
     end
     do
-        local node = self._ui:button({
+        local node = self._ui:labelButton({
             position = { 0, 4, 0, 0 },
             size = { 1, -8, 0, 32 },
             text = 'Clear tags',
@@ -177,7 +177,7 @@ function Menu:load()
         end)
     end
     for i, item in ipairs(all) do
-        local chip = self._ui:button({
+        local chip = self._ui:labelButton({
             position = { 0, 4, 0, i * 36 },
             size = { 1, -8, 0, 32 },
             text = item.tag,

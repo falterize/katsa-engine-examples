@@ -63,7 +63,7 @@ function Scene.new(scene)
         maxDistance = 250,
     })
     do
-        local node = b.ui:create('Button', {
+        local node = b.ui:labelButton({
             position = { 0, 0, 0, 0 },
             size = { 0, 360, 0, 100 },
 

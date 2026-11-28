@@ -34,7 +34,7 @@ function Tree.create(state, ui, frame)
     Kit.label(ui, frame, 'Workspace', { position = { 0, 8, 0, 4 }, size = { 1, -16, 0, 20 } }, 'title')
     self.actions, self.items = {}, {}
     local function action(text, width, run)
-        local button = Kit.button(ui, frame, text, width, 22, run, 'tool')
+        local button = Kit.labelButton(ui, frame, text, width, 22, run, 'tool')
         self.actions[#self.actions + 1] = button
         self.items[#self.items + 1] = { w = width }
     end
@@ -139,7 +139,7 @@ function Tree:rebuild()
         local selected = state.selection:has(node)
         local x = row.depth * INDENT
         if row.hasChildren then
-            local expander = add(Kit.button(ui, self.scroll, row.expanded and '-' or '+', EXPANDER, ROW, function()
+            local expander = add(Kit.labelButton(ui, self.scroll, row.expanded and '-' or '+', EXPANDER, ROW, function()
                 self:toggle(node)
             end, 'icon'))
             expander.position = { 0, x, 0, y }
@@ -148,7 +148,7 @@ function Tree:rebuild()
         local label = (node.name or node.className)
             .. (hidden and '  (hidden)' or '')
             .. (ops:isLocked(node) and '  (locked)' or '')
-        local name = add(Kit.make(ui, 'Button', {
+        local name = add(Kit.makeButton(ui, {
             position = { 0, x + EXPANDER, 0, y },
             size = { 1, -(x + EXPANDER + 52 + CLASS_WIDTH), 0, ROW },
             text = label,
@@ -167,7 +167,7 @@ function Tree:rebuild()
                 fontSize = 11,
             }, 'classTag'))
             kind.interactable = false
-            local eye = add(Kit.button(ui, self.scroll, '', 24, ROW, function()
+            local eye = add(Kit.labelButton(ui, self.scroll, '', 24, ROW, function()
                 local ok, message = ops:setProperty({ node }, 'visible', nil, hidden)
                 if not ok then
                     state:notify(message)
@@ -176,7 +176,7 @@ function Tree:rebuild()
             eye.position = { 1, -50, 0, y }
             state.panels.tooltip:register(eye, hidden and 'Hidden: click to show the object' or 'Visible: click to hide the object')
             Icons.add(ui, eye, hidden and 'eyeOff' or 'eye', 4, (ROW - 16) / 2)
-            local lock = add(Kit.button(ui, self.scroll, '', 24, ROW, function()
+            local lock = add(Kit.labelButton(ui, self.scroll, '', 24, ROW, function()
                 ops:setLocked({ node }, not ops:isLocked(node))
             end, 'icon'))
             lock.position = { 1, -25, 0, y }

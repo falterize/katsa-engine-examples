@@ -35,7 +35,7 @@ function Interface.create(self)
         end)
     end
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 14, 0, 18 + count * 58 },
             size = { 1, -28, 0, 40 },
             text = 'Wave (animate from code)',

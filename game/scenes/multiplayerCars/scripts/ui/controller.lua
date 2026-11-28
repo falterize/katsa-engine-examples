@@ -105,7 +105,7 @@ function Social.create(scene, callbacks)
     }
     for index, tool in ipairs(tools) do
         do
-            local node = ui:button({
+            local node = ui:labelButton({
                 position = { (index - 1) / 4, (index > 1 and 2 or 0), 0, 0 },
                 size = { 0.25, -4, 1, 0 },
                 text = tool[1],
@@ -123,7 +123,7 @@ function Social.create(scene, callbacks)
         size = { 1, -24, 0, 44 },
         backgroundTransparency = 1,
     }, self.players)
-    self.netClient = ui:button({
+    self.netClient = ui:labelButton({
         position = { 0, 0, 0, 0 },
         size = { 0.5, -4, 1, 0 },
         text = '',
@@ -133,7 +133,7 @@ function Social.create(scene, callbacks)
     self.netClient:connect('press', function()
         callbacks.cycleClientNet()
     end)
-    self.netServer = ui:button({
+    self.netServer = ui:labelButton({
         position = { 0.5, 2, 0, 0 },
         size = { 0.5, -2, 1, 0 },
         text = '',
@@ -299,7 +299,7 @@ function Social:setPlayers(players, hostId, myId)
         }, self.list)
         if myId == hostId and player.id ~= myId then
             do
-                local node = ui:button({
+                local node = ui:labelButton({
                     position = { 1, -96, 0, y },
                     size = { 0, 90, 0, 34 },
                     text = 'Kick',

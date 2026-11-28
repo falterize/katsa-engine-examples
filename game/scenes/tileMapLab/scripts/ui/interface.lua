@@ -67,7 +67,7 @@ function Interface.create(state)
     local y = 8
     local function button(text, press)
         do
-            local node = ui:button({
+            local node = ui:labelButton({
                 position = { 0, 8, 0, y },
                 size = { 1, -16, 0, 34 },
                 text = text,

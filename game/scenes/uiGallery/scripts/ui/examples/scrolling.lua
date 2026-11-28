@@ -14,7 +14,7 @@ function Scrolling.create(ui, parent)
         backgroundColor = { 0.025, 0.045, 0.08 },
     }, parent)
     local directions, index = { 'XY', 'X', 'Y' }, 1
-    local button = ui:button({
+    local button = ui:labelButton({
         position = { 0, 12, 0, 398 },
         size = { 1, -24, 0, 42 },
         text = 'Scroll: XY / click to cycle',

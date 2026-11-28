@@ -10,7 +10,7 @@ function Interface.create(state)
         fontSize = 22,
     }, ui.content)
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 20, 0, 80 },
             size = { 0, 220, 0, 44 },
             text = 'Save score +1',
@@ -31,7 +31,7 @@ function Interface.create(state)
         end)
     end
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 20, 0, 136 },
             size = { 0, 220, 0, 44 },
             text = 'Toggle rotation',

@@ -16,8 +16,16 @@ local function make(ui, kind, props, parent, ...)
     return node
 end
 
+local function makeButton(ui, props, parent, ...)
+    local node = ui:labelButton(props, parent)
+    for _, tag in ipairs({ ... }) do
+        node:addTag(tag)
+    end
+    return node
+end
+
 local function toolButton(ui, parent, x, label, icon, onPress)
-    local button = make(ui, 'Button', {
+    local button = makeButton(ui, {
         position = { 0, x, 0, 4 },
         size = { 0, 100, 1, -8 },
         text = label,
@@ -110,7 +118,7 @@ function Interface.create(state)
         for _, instance in ipairs(group.instances) do
             index = index + 1
             local entry = { index = index, instance = instance }
-            local row = make(ui, 'Button', {
+            local row = makeButton(ui, {
                 position = { 0, 6, 0, y },
                 size = { 1, -12, 0, 44 },
                 text = '',
@@ -185,7 +193,7 @@ function Interface.create(state)
     }
     local top = 134
     for _, spec in ipairs(names) do
-        make(ui, 'Button', {
+        makeButton(ui, {
             position = { 0, 12, 0, top },
             size = { 1, -24, 0, 30 },
             text = spec[1],

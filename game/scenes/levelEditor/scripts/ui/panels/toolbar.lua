@@ -43,7 +43,7 @@ function Toolbar.create(state, ui, parent)
     -- A big button: the icon on top, the caption under it.
     local function big(text, icon, action, hint, width, gap)
         width = width or BIG
-        local button = Kit.button(ui, parent, '', width, ROW - 6, action, 'tool')
+        local button = Kit.labelButton(ui, parent, '', width, ROW - 6, action, 'tool')
         Icons.add(ui, button, icon, (width - ICON) / 2, 6, ICON)
         local caption = Kit.label(ui, button, text, {
             position = { 0, 0, 0, ROW - 6 - 20 },
@@ -98,7 +98,7 @@ function Toolbar.create(state, ui, parent)
     -- Tab buttons.
     for index, entry in ipairs(Toolbar.TABS) do
         local name = entry[1]
-        local button = Kit.button(ui, parent, entry[2], 72, TABS - 2, function()
+        local button = Kit.labelButton(ui, parent, entry[2], 72, TABS - 2, function()
             self.tab = name
             state.dock.barWidth = nil -- the ribbon may change height: lay the dock out again
         end, 'tab')

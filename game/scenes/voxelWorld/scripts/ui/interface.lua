@@ -95,7 +95,7 @@ local function picker(state, ui)
         text = 'Click a block to put it in the selected slot (E closes)',
     }, panel)
     for index, block in ipairs(blocks.list) do
-        local button = ui:button({
+        local button = ui:labelButton({
             position = {
                 0, GAP + ((index - 1) % columns) * (SLOT + GAP),
                 0, 30 + math.floor((index - 1) / columns) * (SLOT + GAP),

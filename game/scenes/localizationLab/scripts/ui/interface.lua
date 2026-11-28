@@ -46,7 +46,7 @@ function Interface.create(state)
         maxTextSize = 20,
     }, panel)
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0, 16, 0, 180 },
             size = { 0.5, -24, 0, 36 },
             textKey = 'lab.more',
@@ -57,7 +57,7 @@ function Interface.create(state)
         end)
     end
     do
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { 0.5, 8, 0, 180 },
             size = { 0.5, -24, 0, 36 },
             textKey = 'lab.less',
@@ -77,7 +77,7 @@ function Interface.create(state)
     local x = 16
     for _, code in ipairs(service:locales()) do
         do
-            local node = ui:button({
+            local node = ui:labelButton({
                 position = { 0, x, 0, 262 },
                 size = { 0, 150, 0, 36 },
                 text = service:getMeta(code).name or code,

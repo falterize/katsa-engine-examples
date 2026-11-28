@@ -69,7 +69,7 @@ function Interface.create(self)
         { 'Group reverb', 'Group' },
     }
     for i, preset in ipairs(presets) do
-        local button = ui:button({
+        local button = ui:labelButton({
             position = { ((i - 1) % 3) / 3, 4, 0, math.floor((i - 1) / 3) * 54 },
             size = { 1 / 3, -8, 0, 44 },
             text = preset[1],
@@ -93,7 +93,7 @@ function Interface.create(self)
     end
 
     local function button(text, x, callback)
-        local node = ui:button({
+        local node = ui:labelButton({
             position = { (x - 18) / 688, 4, 0, 168 },
             size = { 1 / 4, -8, 0, 42 },
             text = text,

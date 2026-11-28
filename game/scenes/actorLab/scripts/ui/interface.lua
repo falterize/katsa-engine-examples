@@ -1,7 +1,7 @@
 local Interface = {}
 
 local function button(ui, parent, y, text, color, onPress)
-    local node = ui:button({
+    local node = ui:labelButton({
         position = { 0, 10, 0, y },
         size = { 1, -20, 0, 40 },
         text = text,
