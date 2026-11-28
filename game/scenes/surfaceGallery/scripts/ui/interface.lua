@@ -110,12 +110,15 @@ function Interface.create(self)
         self.videoBillboard
     )
     self.videoBillboard.ui:create('UICorner', { radius = { 0, 18 } }, floating)
-    addVideo(floating, {
+    -- Inset by 8 inside an 18 radius frame: a 14 radius reads as rounded at the canvas resolution.
+    local inner = addVideo(floating, {
         name = 'BillboardVideo',
         position = { 0, 8, 0, 8 },
         size = { 1, -16, 1, -16 },
         volume = 0,
+        clip = true,
     })
+    self.videoBillboard.ui:create('UICorner', { radius = { 0, 14 } }, inner)
     local ui = self.scene.root:find('World3D/World2D')
     local controls = ui:container({
         _viewportAuthored = true,
