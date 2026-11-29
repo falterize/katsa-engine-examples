@@ -92,7 +92,7 @@ function Interface.create(self)
     end
     -- VideoFrame on a SurfaceUI (the TV), a BillboardUI (floating) and the screen (corner). One
     -- clip, one sound: the TV plays it with sound, the others are muted.
-    local clip = 'scene://video/demo.webm'
+    local clip = 'scene://video/demo.ogv'
     self.videos = {}
     local function addVideo(parent, settings)
         settings.source, settings.looped, settings.playing = clip, true, true
