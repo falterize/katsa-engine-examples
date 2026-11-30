@@ -54,9 +54,10 @@ function EngineSound.new(world, parent, netId)
         lastSpeed = 0,
         sounding = false,
     }, EngineSound)
-    self.source = world:create('AudioSource', {
+    self.source = world:create('Sound', {
         name = 'Engine' .. netId,
-        resource = EngineSound.PATH,
+        source = EngineSound.PATH,
+        spatial = true,
         looped = true,
         volume = 0,
         playbackSpeed = IDLE_PITCH,

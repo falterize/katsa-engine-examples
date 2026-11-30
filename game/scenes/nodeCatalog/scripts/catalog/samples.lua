@@ -45,7 +45,6 @@ local routes = {
     AnimationTree = 'animationTreeLab',
     AnimationGraphNode = 'animationTreeLab',
     AnimationTransition = 'animationTreeLab',
-    AudioSource = 'audioNodes',
     AudioListener = 'audioNodes',
     ParticleEmitter2D = 'physics2D',
     Camera2D = 'physics2D',
@@ -240,7 +239,7 @@ function Catalog.prepare(scene, name)
                 position = { 0, 140, 1, -220 },
                 size = { 0, 160, 0, 160 },
             }, scene.root:find('World3D/World2D').content)
-        elseif name == 'AudioListener' or name == 'AudioSource' then
+        elseif name == 'AudioListener' then
             node = scene.world:create(name, { name = 'Catalog' .. name })
         elseif name:find('Constraint2D$') then
             node = constraint2D(scene, name)
