@@ -91,7 +91,7 @@ function Interface.create(self)
         end)
     end
     -- VideoFrame on a SurfaceUI (the TV), a BillboardUI (floating) and the screen (corner). One
-    -- clip, one sound: the TV plays it with sound, the others are muted.
+    -- clip, one sound: the TV plays it through a Sound node, the others have no `sound` and are silent.
     local clip = 'scene://video/demo.ogv'
     self.videos = {}
     local function addVideo(parent, settings)
@@ -104,7 +104,8 @@ function Interface.create(self)
         { size = { 1, 0, 1, 0 }, backgroundColor = { 0, 0, 0 } },
         self.videoScreen
     )
-    self.tvVideo = addVideo(screen, { name = 'TvVideo', size = { 1, 0, 1, 0 }, volume = 0.6 })
+    local tvSound = self.scene.world:create('Sound', { name = 'TvSound', volume = 0.6 })
+    self.tvVideo = addVideo(screen, { name = 'TvVideo', size = { 1, 0, 1, 0 }, sound = tvSound })
     local floating = self.videoBillboard.ui:container(
         { size = { 1, 0, 1, 0 }, backgroundColor = { 0.04, 0.11, 0.16 }, clip = true },
         self.videoBillboard
@@ -115,7 +116,6 @@ function Interface.create(self)
         name = 'BillboardVideo',
         position = { 0, 8, 0, 8 },
         size = { 1, -16, 1, -16 },
-        volume = 0,
         clip = true,
     })
     self.videoBillboard.ui:create('UICorner', { radius = { 0, 14 } }, inner)
@@ -168,7 +168,6 @@ function Interface.create(self)
             source = clip,
             looped = true,
             playing = true,
-            volume = 0,
             fitMode = 'Fit',
             backgroundColor = { 0, 0, 0 },
         }, ui.content)
