@@ -155,9 +155,6 @@ function GameClient.new(context, options)
     self.botInputs = {}
     client:remote('collisions'):onClient(function(mode)
         self.collisionMode = mode
-        if self.options.world then
-            PhysicsCar.configure(self.options.world, mode)
-        end
     end)
     client:remote('botInput'):onClient(function(netId, throttle, steer, nitro)
         self.botInputs[netId] = {
@@ -166,13 +163,6 @@ function GameClient.new(context, options)
             nitro = nitro == 1,
             stamp = katsa.timer.getTime(),
         }
-    end)
-    -- The server decided a car-to-car hit: this client's own car takes its share of it.
-    client:remote('bump'):onClient(function(netId, dx, dz, speed)
-        local body = self.bodies[netId]
-        if body then
-            body:bump(dx, dz, speed)
-        end
     end)
     client:remote('dents'):onClient(function(netId, list, detached)
         local car = self.cars[netId]
@@ -242,8 +232,22 @@ end
 
 -- After the physics step: read the cars this client owns and report what they hit.
 function GameClient:afterPhysics()
+    -- A car that meets a stand-in (another driver's car) gets an equal-mass collision result.
+    local pushers
+    if self.collisionMode ~= 'classic' then
+        pushers = {}
+        for _, body in pairs(self.bodies) do
+            if body.mode == 'follow' then
+                pushers[#pushers + 1] = body
+            end
+        end
+    end
+    local now = katsa.timer.getTime()
     for netId, body in pairs(self.bodies) do
         if body.mode == 'dynamic' then
+            if pushers and #pushers > 0 then
+                body:meetStandIns(pushers)
+            end
             body:readState()
             if body:needsReset(1 / 60) then
                 local point = CarEntity.spawnPoint(netId)

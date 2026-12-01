@@ -23,13 +23,13 @@ function Menu.create(scene, callbacks)
     -- ON: hosting starts the server in its own process with its own console window.
     self.separate = callbacks.canSeparate == true
     -- How cars hit each other in the game this menu hosts (see PhysicsCar.COLLISIONS).
-    self.collisions = 'server'
+    self.collisions = 'soft'
     do
-        local names = { server = 'Server decides', owner = 'Driver owns', classic = 'Classic' }
+        local names = { soft = 'Soft', owner = 'Driver owns', classic = 'Classic' }
         self.collisionToggle = ui:labelButton({
             position = { 1, -214, 0, 130 },
             size = { 0, 194, 0, 30 },
-            text = 'Car hits: ' .. names.server,
+            text = 'Car hits: ' .. names.soft,
             fontSize = 14,
             backgroundColor = BUTTON,
         }, self.panel)

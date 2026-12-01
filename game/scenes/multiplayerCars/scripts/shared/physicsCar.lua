@@ -11,27 +11,15 @@ local CarHull = require('./carHull')
 local PhysicsCar = {}
 PhysicsCar.__index = PhysicsCar
 
--- How cars collide with each other (chosen when the game is hosted, see GameServer):
---   'server'  no solver contact between cars; the server finds overlapping chassis, applies one
---             equal-mass collision (GameServer:hitCars) and the driver's client gets a `bump`.
---   'owner'   a car that is simulated here (group 'Car') collides for real with other such cars;
---             the server lends a server-driven car to the client of a player driving close to it,
---             so that pair is simulated in one world. Stand-ins (group 'Ghost') never touch cars:
---             hits against them are resolved by the server like in 'server'.
---   'classic' every car is a solid body in every process (a stand-in is an immovable wall).
-PhysicsCar.COLLISIONS = { 'server', 'owner', 'classic' }
-
--- Sets the collision matrix of a world's cars. A car body is in group 'Car' while it is simulated
--- here and in group 'Ghost' while it is a stand-in of a car simulated elsewhere.
-function PhysicsCar.configure(world, mode)
-    if not world.physics then
-        return
-    end
-    world.carCollisions = mode
-    local physics = world.physics
-    physics:setGroupsCollidable('Car', 'Car', mode ~= 'server')
-    physics:setGroupsCollidable('Car', 'Ghost', mode == 'classic')
-end
+-- How cars collide with each other (chosen when the game is hosted, see GameServer). A car is
+-- simulated by one process only; every other process knows it as a stand-in (a kinematic body,
+-- an immovable wall to the solver) that lags behind it.
+--   'soft'    cars are solid everywhere, but a hit against a stand-in is resolved like a collision
+--             of two equal masses (PhysicsCar:meetStandIns), by each process for its own cars.
+--   'owner'   like 'soft', and the server lends a server-driven car to the client of a player
+--             driving close to it, so that pair is simulated in one world (GameServer:shareCars).
+--   'classic' no correction: the stand-in is a wall (the struck car leaves at the pusher's speed).
+PhysicsCar.COLLISIONS = { 'soft', 'owner', 'classic' }
 
 local TUNING = {
     mass = 1300,
@@ -117,10 +105,9 @@ function PhysicsCar.new(world, model, netId, options)
         mode = options.mode or 'dynamic',
         angles = {},
         axes = { right = {}, up = {}, forward = {} },
+        hitTimes = setmetatable({}, { __mode = 'k' }), -- stand-in body -> time of its last hit
     }, PhysicsCar)
-    PhysicsCar.configure(world, world.carCollisions or 'server')
     self:buildHull()
-    node:update(0) -- the body takes its collision group from the hull pieces
     if self.mode == 'follow' then
         node.bodyType = 'Kinematic'
         node:update(0)
@@ -148,7 +135,6 @@ function PhysicsCar:setMode(mode)
     end
     self.mode = mode
     self.drawn = nil
-    self:applyGroup()
     if mode == 'dynamic' then
         local model = self.model
         self.node.bodyType = 'Dynamic'
@@ -162,6 +148,27 @@ function PhysicsCar:setMode(mode)
     else
         self.node.bodyType = 'Kinematic'
         self.node:update(0)
+    end
+end
+
+-- The replicated velocity of a stand-in for the last HISTORY seconds. The car it stands for may
+-- already have been slowed by the very hit this process is about to see (the hit happens here one
+-- latency later), so the speed it had on the way in is what the collision has to use.
+local HISTORY = 0.5
+
+function PhysicsCar:remember(velocity)
+    local now = katsa.timer.getTime()
+    local history = self.history
+    if not history then
+        history = {}
+        self.history = history
+    end
+    local last = history[#history]
+    if not last or now - last[1] >= 1 / 60 then
+        history[#history + 1] = { now, velocity[1], velocity[3] }
+    end
+    while history[1] and now - history[1][1] > HISTORY do
+        table.remove(history, 1)
     end
 end
 
@@ -182,6 +189,7 @@ function PhysicsCar:follow(dt, source)
         velocity[1], velocity[2], velocity[3] =
             math.sin(heading) * model.speed, model.vertical or 0, math.cos(heading) * model.speed
         self.node.physics:setVelocity(velocity)
+        self:remember(velocity)
     end
     local angles = orientation(model.heading, model.pitch or 0, model.roll or 0, self.angles)
     self.node.position = { model.x, model.y, model.z }
@@ -205,16 +213,8 @@ function PhysicsCar:buildHull()
             name = 'Hull' .. index,
             shape = 'Points',
             collisionLevel = 'Single Convex',
-            collisionGroup = self.mode == 'follow' and 'Ghost' or 'Car',
             points = points,
         }, self.node)
-    end
-end
-
-function PhysicsCar:applyGroup()
-    local group = self.mode == 'follow' and 'Ghost' or 'Car'
-    for _, collider in ipairs(self.colliders or {}) do
-        collider.collisionGroup = group
     end
 end
 
@@ -493,28 +493,62 @@ function PhysicsCar:queueImpact(nx, ny, nz, speed)
     }
 end
 
--- Horizontal velocity of the car as this process knows it: the body's own, or the replicated
--- speed of a stand-in.
-function PhysicsCar:planarVelocity()
-    if self.mode == 'follow' then
-        local v = self.followVelocity
-        return v and v[1] or 0, v and v[3] or 0
-    end
-    local v = self.node.physics:getVelocity(self.velocity)
-    return v[1], v[3]
-end
+local RESTITUTION = 0.1 -- bounce of a hit between two cars
+local HIT_COOLDOWN = 0.3 -- seconds before the same pair counts a new hit
+local HIT_MAX_CHANGE = 25 -- m/s a single hit can change a car's velocity by
 
--- Adds the result of a car-to-car hit decided by the server.
-function PhysicsCar:bump(dx, dz, speed)
+-- A stand-in is a kinematic body: to the solver it has infinite mass and keeps its speed whatever
+-- it hits, while the car it stands for is stopped by the same hit in its own process. The same
+-- impact would be counted twice and the struck car left at the pusher's speed. After the step,
+-- the car that meets a stand-in gets the velocity change of a collision of two equal masses,
+-- computed from the speeds before the step (the replicated speed for the stand-in); the solver
+-- has only separated the bodies. `pushers` are the follow-mode bodies of this process.
+function PhysicsCar:meetStandIns(pushers)
     if self.mode ~= 'dynamic' then
         return
     end
+    local now = katsa.timer.getTime()
     local body = self.node.physics
+    local contacts = body:getContacts()
+    if next(contacts) == nil then
+        return
+    end
+    local previous = self.previous
     local v = body:getVelocity(self.velocity)
-    body:setVelocity({ v[1] + dx, v[2], v[3] + dz })
-    self:pose()
-    local length = math.max(math.sqrt(dx * dx + dz * dz), 1e-4)
-    self:queueImpact(dx / length, 0, dz / length, speed)
+    local px, _, pz = self:pose()
+    local changed = false
+    for _, other in ipairs(contacts) do
+        for _, pusher in ipairs(pushers) do
+            local u = pusher.followVelocity
+            if u and pusher.node.physics == other then
+                local dx, dz = px - pusher.model.x, pz - pusher.model.z
+                local distance = math.sqrt(dx * dx + dz * dz)
+                local last = self.hitTimes[pusher]
+                if distance > 0.1 and (not last or now - last > HIT_COOLDOWN) then
+                    local nx, nz = dx / distance, dz / distance
+                    local closing = (previous[1] - u[1]) * nx + (previous[3] - u[3]) * nz
+                    for _, sample in ipairs(pusher.history or {}) do
+                        closing = math.min(closing, (previous[1] - sample[2]) * nx + (previous[3] - sample[3]) * nz)
+                    end
+                    if closing < -0.3 then
+                        local change = math.min(HIT_MAX_CHANGE, (1 + RESTITUTION) * -closing * 0.5)
+                        self.hitTimes[pusher] = now
+                        -- The new velocity replaces the solver's wall response on the horizontal plane.
+                        v[1], v[3] = previous[1] + nx * change, previous[3] + nz * change
+                        changed = true
+                        if change >= self.tuning.impactSpeed then
+                            self:queueImpact(nx, 0, nz, change)
+                        end
+                    end
+                end
+            end
+        end
+    end
+    if changed then
+        body:setVelocity(v)
+        -- The change is accounted for: readState must not read it as one more collision.
+        previous[1], previous[2], previous[3] = v[1], v[2], v[3]
+    end
 end
 
 -- Refreshes the replicated model from the body and queues collision impacts.
