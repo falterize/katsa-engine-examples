@@ -404,7 +404,7 @@ function Session:host(name, port, options)
             port = port,
             name = (name or 'Player') .. "'s game",
             console = options.console,
-            extra = self.simulationArguments(),
+            extra = self.simulationArguments(options.collisions),
         })
         if process then
             self.serverProcess = process
@@ -415,13 +415,16 @@ function Session:host(name, port, options)
         end
         katsa.log.warn('Server process unavailable (' .. tostring(reason) .. '); hosting in this process', 'multiplayerCars')
     end
-    self:hostHere(name, port)
+    self:hostHere(name, port, options.collisions)
 end
 
 -- The --sim-* launch options as arguments for a child server (the host's own connection uses them
 -- too, see startClient).
-function Session.simulationArguments()
+function Session.simulationArguments(collisions)
     local list = {}
+    if collisions then
+        list[1], list[2] = '--collisions', collisions
+    end
     local arguments = katsa.launchArguments or {}
     for index, argument in ipairs(arguments) do
         if argument:find('^%-%-sim%-') and arguments[index + 1] then
@@ -433,7 +436,7 @@ function Session.simulationArguments()
 end
 
 -- A server inside this process, with a physics world of its own.
-function Session:hostHere(name, port)
+function Session:hostHere(name, port, collisions)
     local ok, problem = pcall(function()
         -- The server runs in this process with a physics world of its own; the hosting player
         -- joins it over the loopback like everybody else and is its admin (the first client).
@@ -441,6 +444,7 @@ function Session:hostHere(name, port)
             port = port,
             name = (name or 'Player') .. "'s game",
             hostsPlayer = true,
+            collisions = collisions,
             profiler = self.scene.manager.profiler,
         })
         self.server:start()

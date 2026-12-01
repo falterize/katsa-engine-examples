@@ -11,6 +11,28 @@ local CarHull = require('./carHull')
 local PhysicsCar = {}
 PhysicsCar.__index = PhysicsCar
 
+-- How cars collide with each other (chosen when the game is hosted, see GameServer):
+--   'server'  no solver contact between cars; the server finds overlapping chassis, applies one
+--             equal-mass collision (GameServer:hitCars) and the driver's client gets a `bump`.
+--   'owner'   a car that is simulated here (group 'Car') collides for real with other such cars;
+--             the server lends a server-driven car to the client of a player driving close to it,
+--             so that pair is simulated in one world. Stand-ins (group 'Ghost') never touch cars:
+--             hits against them are resolved by the server like in 'server'.
+--   'classic' every car is a solid body in every process (a stand-in is an immovable wall).
+PhysicsCar.COLLISIONS = { 'server', 'owner', 'classic' }
+
+-- Sets the collision matrix of a world's cars. A car body is in group 'Car' while it is simulated
+-- here and in group 'Ghost' while it is a stand-in of a car simulated elsewhere.
+function PhysicsCar.configure(world, mode)
+    if not world.physics then
+        return
+    end
+    world.carCollisions = mode
+    local physics = world.physics
+    physics:setGroupsCollidable('Car', 'Car', mode ~= 'server')
+    physics:setGroupsCollidable('Car', 'Ghost', mode == 'classic')
+end
+
 local TUNING = {
     mass = 1300,
     size = { 1.9, 0.9, 5.1 }, -- chassis box: width, height, length (the Duke 69 hull)
@@ -96,7 +118,9 @@ function PhysicsCar.new(world, model, netId, options)
         angles = {},
         axes = { right = {}, up = {}, forward = {} },
     }, PhysicsCar)
+    PhysicsCar.configure(world, world.carCollisions or 'server')
     self:buildHull()
+    node:update(0) -- the body takes its collision group from the hull pieces
     if self.mode == 'follow' then
         node.bodyType = 'Kinematic'
         node:update(0)
@@ -124,6 +148,7 @@ function PhysicsCar:setMode(mode)
     end
     self.mode = mode
     self.drawn = nil
+    self:applyGroup()
     if mode == 'dynamic' then
         local model = self.model
         self.node.bodyType = 'Dynamic'
@@ -180,8 +205,16 @@ function PhysicsCar:buildHull()
             name = 'Hull' .. index,
             shape = 'Points',
             collisionLevel = 'Single Convex',
+            collisionGroup = self.mode == 'follow' and 'Ghost' or 'Car',
             points = points,
         }, self.node)
+    end
+end
+
+function PhysicsCar:applyGroup()
+    local group = self.mode == 'follow' and 'Ghost' or 'Car'
+    for _, collider in ipairs(self.colliders or {}) do
+        collider.collisionGroup = group
     end
 end
 
@@ -437,6 +470,53 @@ function PhysicsCar:autoFlip(dt, up, forward, grounded)
     body:applyForce({ 0, mass * 9.81 * 0.5, 0 })
 end
 
+-- Records a collision that pushed the car along the world direction (nx, ny, nz) by `speed` m/s.
+-- The push direction goes into car space (x right, y up, z forward) and the contact sits on the
+-- opposite side of the hull, at the box surface. Needs the axes of the last `pose` call.
+function PhysicsCar:queueImpact(nx, ny, nz, speed)
+    local a = self.axes
+    local forward, right, up = a.forward, a.right, a.up
+    local lx = nx * right[1] + ny * right[2] + nz * right[3]
+    local ly = nx * up[1] + ny * up[2] + nz * up[3]
+    local lz = nx * forward[1] + ny * forward[2] + nz * forward[3]
+    local size = self.tuning.size
+    local hw, hh, hl = size[1] * 0.5, size[2] * 0.5, size[3] * 0.5
+    local reach = math.max(math.abs(lx) / hw, math.abs(ly) / hh, math.abs(lz) / hl, 1e-4)
+    self.impacts[#self.impacts + 1] = {
+        x = -lx / reach,
+        y = self.config.rideHeight - ly / reach, -- the hull's centre above the ground plane
+        z = -lz / reach,
+        nx = lx,
+        ny = ly,
+        nz = lz,
+        speed = speed,
+    }
+end
+
+-- Horizontal velocity of the car as this process knows it: the body's own, or the replicated
+-- speed of a stand-in.
+function PhysicsCar:planarVelocity()
+    if self.mode == 'follow' then
+        local v = self.followVelocity
+        return v and v[1] or 0, v and v[3] or 0
+    end
+    local v = self.node.physics:getVelocity(self.velocity)
+    return v[1], v[3]
+end
+
+-- Adds the result of a car-to-car hit decided by the server.
+function PhysicsCar:bump(dx, dz, speed)
+    if self.mode ~= 'dynamic' then
+        return
+    end
+    local body = self.node.physics
+    local v = body:getVelocity(self.velocity)
+    body:setVelocity({ v[1] + dx, v[2], v[3] + dz })
+    self:pose()
+    local length = math.max(math.sqrt(dx * dx + dz * dz), 1e-4)
+    self:queueImpact(dx / length, 0, dz / length, speed)
+end
+
 -- Refreshes the replicated model from the body and queues collision impacts.
 function PhysicsCar:readState()
     if self.mode == 'follow' then
@@ -464,22 +544,7 @@ function PhysicsCar:readState()
         if dv > self.tuning.impactSpeed then
             -- The push direction (into the body) in car space: x right, y up, z forward. The
             -- contact sits on the opposite side of the hull, at the box surface.
-            local nx, ny, nz = dvx / dv, dvy / dv, dvz / dv
-            local lx = nx * right[1] + ny * right[2] + nz * right[3]
-            local ly = nx * up[1] + ny * up[2] + nz * up[3]
-            local lz = nx * forward[1] + ny * forward[2] + nz * forward[3]
-            local size = self.tuning.size
-            local hw, hh, hl = size[1] * 0.5, size[2] * 0.5, size[3] * 0.5
-            local reach = math.max(math.abs(lx) / hw, math.abs(ly) / hh, math.abs(lz) / hl, 1e-4)
-            self.impacts[#self.impacts + 1] = {
-                x = -lx / reach,
-                y = self.config.rideHeight - ly / reach, -- the hull's centre above the ground plane
-                z = -lz / reach,
-                nx = lx,
-                ny = ly,
-                nz = lz,
-                speed = dv,
-            }
+            self:queueImpact(dvx / dv, dvy / dv, dvz / dv, dv)
         end
     end
     prev[1], prev[2], prev[3] = v[1], v[2], v[3]

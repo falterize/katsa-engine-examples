@@ -1,12 +1,14 @@
 -- Interface of the scene: the start menu (host, LAN list, join) and the in-game HUD.
 -- Start screen: host a game, pick a server from the LAN list or type an address.
+local PhysicsCar = require('../shared.physicsCar')
+
 local Menu = {}
 Menu.__index = Menu
 
 local PANEL = { 0.035, 0.065, 0.105 }
 local BUTTON = { 0.085, 0.135, 0.19 }
 
--- callbacks: host(name, { separate }), join(address, port, name); canSeparate: a server window is possible
+-- callbacks: host(name, { separate, collisions }), join(address, port, name); canSeparate: a server window is possible
 function Menu.create(scene, callbacks)
     local ui = scene.root:find('World3D/World2D')
     local self = setmetatable({ ui = ui, callbacks = callbacks, rows = {} }, Menu)
@@ -20,6 +22,28 @@ function Menu.create(scene, callbacks)
     ui:create('UICorner', { radius = { 0, 14 } }, self.panel)
     -- ON: hosting starts the server in its own process with its own console window.
     self.separate = callbacks.canSeparate == true
+    -- How cars hit each other in the game this menu hosts (see PhysicsCar.COLLISIONS).
+    self.collisions = 'server'
+    do
+        local names = { server = 'Server decides', owner = 'Driver owns', classic = 'Classic' }
+        self.collisionToggle = ui:labelButton({
+            position = { 1, -214, 0, 130 },
+            size = { 0, 194, 0, 30 },
+            text = 'Car hits: ' .. names.server,
+            fontSize = 14,
+            backgroundColor = BUTTON,
+        }, self.panel)
+        self.collisionToggle:connect('press', function()
+            local order = PhysicsCar.COLLISIONS
+            for index, mode in ipairs(order) do
+                if mode == self.collisions then
+                    self.collisions = order[index % #order + 1]
+                    break
+                end
+            end
+            self.collisionToggle.text = 'Car hits: ' .. names[self.collisions]
+        end)
+    end
     if callbacks.canSeparate then
         self.windowToggle = ui:labelButton({
             position = { 1, -214, 0, 14 },
@@ -65,7 +89,11 @@ function Menu.create(scene, callbacks)
             backgroundColor = { 0.12, 0.35, 0.22 },
         }, self.panel)
         node:connect('press', function()
-            callbacks.host(self.name.text, { separate = self.separate, console = self.separate })
+            callbacks.host(self.name.text, {
+                separate = self.separate,
+                console = self.separate,
+                collisions = self.collisions,
+            })
         end)
     end
     ui:text({
