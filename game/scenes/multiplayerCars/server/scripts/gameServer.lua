@@ -27,7 +27,7 @@ local SEATS = 4
 -- sightRadius, world (a World3D with physics: cars become Body3D rigid bodies stepped by it),
 -- hostsPlayer (the first client is the host), adminToken (the client presenting it is the host),
 -- closeWithHost + onShutdown() (stop the process when the host leaves or asks for it),
--- collisions ('server' (default), 'owner' or 'classic': how cars hit each other, see PhysicsCar).
+-- collisions ('soft' (default), 'owner' or 'classic': how cars hit each other, see PhysicsCar).
 function GameServer.new(context, options)
     options = options or {}
     local server = Net.Server.new(context, {
@@ -49,7 +49,6 @@ function GameServer.new(context, options)
         nextSpawn = 1,
         bot = nil,
         bots = {},
-        hitTimes = {}, -- pair key -> server time of its last car-to-car hit
         loans = {}, -- netId -> { player, near }: a server car lent to a nearby driver ('owner' mode)
     }, GameServer)
     CarEntity.define(server)
@@ -113,13 +112,10 @@ function GameServer:getCollisions()
             return mode
         end
     end
-    return 'server'
+    return 'soft'
 end
 
 function GameServer:start()
-    if self.options.world then
-        PhysicsCar.configure(self.options.world, self:getCollisions())
-    end
     self.server:start()
     -- Another server on this machine may already own the discovery port; the game still runs.
     local advertised, problem = pcall(self.server.advertise, self.server, {
@@ -632,73 +628,12 @@ function GameServer:broadcastBotPath(now)
     end
 end
 
--- Car against car. A car is simulated by one process only (its driver's client, or this server
--- when it has no driver) and every other process knows it as a stand-in that lags behind, so a
--- solver contact would be decided twice and differently. The solver is switched off between cars
--- (group 'Car'); instead the server finds overlapping chassis here and applies one equal-mass
--- collision: its own bodies take the velocity change at once, a client-driven car gets it as a
--- `bump` for its driver's client.
-local HIT_RESTITUTION = 0.1
-local HIT_MAX_CHANGE = 25 -- m/s a single hit can change a car's velocity by
-local SEPARATION_SPEED = 8 -- 1/s: velocity along the hit normal per metre of overlap
-local SEPARATION_MAX = 4
-local HIT_COOLDOWN = 0.3 -- seconds before the same pair can collide again
-
--- Penetration depth and the unit normal (from `b` to `a`) of two chassis rectangles on the
--- ground plane, or nil when they do not overlap.
-local function overlap(a, b)
-    local ma, mb = a.model, b.model
-    local sa, sb = a.tuning.size, b.tuning.size
-    local ha, hb = math.rad(ma.heading), math.rad(mb.heading)
-    local fa = { math.sin(ha), math.cos(ha) }
-    local ra = { fa[2], -fa[1] }
-    local fb = { math.sin(hb), math.cos(hb) }
-    local rb = { fb[2], -fb[1] }
-    local dx, dz = ma.x - mb.x, ma.z - mb.z
-    local depth, nx, nz = math.huge, 0, 0
-    for _, axis in ipairs({ fa, ra, fb, rb }) do
-        local ax, az = axis[1], axis[2]
-        local reachA = math.abs(fa[1] * ax + fa[2] * az) * sa[3] * 0.5
-            + math.abs(ra[1] * ax + ra[2] * az) * sa[1] * 0.5
-        local reachB = math.abs(fb[1] * ax + fb[2] * az) * sb[3] * 0.5
-            + math.abs(rb[1] * ax + rb[2] * az) * sb[1] * 0.5
-        local distance = dx * ax + dz * az
-        local gap = reachA + reachB - math.abs(distance)
-        if gap <= 0 then
-            return nil
-        end
-        if gap < depth then
-            depth = gap
-            local sign = distance >= 0 and 1 or -1
-            nx, nz = ax * sign, az * sign
-        end
-    end
-    return depth, nx, nz
-end
-
-function GameServer:applyHit(netId, body, dx, dz, speed)
-    if body.mode == 'dynamic' then
-        local v = body.node.physics:getVelocity(body.velocity)
-        body.node.physics:setVelocity({ v[1] + dx, v[2], v[3] + dz })
-        if speed >= body.tuning.impactSpeed then
-            body:pose()
-            local length = math.max(math.sqrt(dx * dx + dz * dz), 1e-4)
-            body:queueImpact(dx / length, 0, dz / length, speed)
-        end
-        return
-    end
-    local owner = self.server:getAuthority(netId)
-    if owner then
-        self.server:remote('bump'):fireClient(owner, netId, dx, dz, speed)
-    end
-end
-
 -- 'owner' mode: a car the server simulates (a bot, an empty car) is lent to the client of a player
 -- who drives close to it, so the pair collides in one world instead of a car against a stand-in.
 -- The bot keeps thinking here; its input is sent to the client that simulates it. The car goes
 -- back to the server once nobody is near it any more.
-local LEND_RANGE = 16 -- m between chassis centres
-local LEND_KEEP = 1.0 -- seconds without a driver nearby before the car is taken back
+local LEND_RANGE = 40 -- m between chassis centres: a car at 25 m/s covers it in 1.6 s, enough for the hand-over
+local LEND_KEEP = 1.5 -- seconds without a driver nearby before the car is taken back
 
 function GameServer:endLoan(netId)
     local loan = self.loans[netId]
@@ -760,52 +695,6 @@ function GameServer:shareCars(now)
     end
 end
 
-function GameServer:hitCars()
-    local mode = self:getCollisions()
-    if mode == 'classic' then
-        return
-    end
-    local order = self.order
-    for i = 1, #order - 1 do
-        local idA = order[i]
-        local a = self.bodies[idA]
-        for j = i + 1, #order do
-            local idB = order[j]
-            local b = self.bodies[idB]
-            -- In 'owner' mode two cars simulated here collide in the solver.
-            local resolved = mode == 'server' or a and b and (a.mode == 'follow' or b.mode == 'follow')
-            if resolved and a and b and math.abs(a.model.y - b.model.y) < 1.5 then
-                local depth, nx, nz = overlap(a, b)
-                if depth then
-                    local ax, az = a:planarVelocity()
-                    local bx, bz = b:planarVelocity()
-                    local approach = (ax - bx) * nx + (az - bz) * nz
-                    local key = idA * 4096 + idB
-                    local last = self.hitTimes[key]
-                    local change = 0
-                    -- One collision per contact: the next one counts once the pair has been
-                    -- apart or HIT_COOLDOWN has passed (the cars keep overlapping for a moment).
-                    if approach < -0.3 and (not last or self.server.time - last > HIT_COOLDOWN) then
-                        change = math.min(HIT_MAX_CHANGE, (1 + HIT_RESTITUTION) * -approach * 0.5)
-                        self.hitTimes[key] = self.server.time
-                    end
-                    -- Overlapping cars that no longer close in are pushed apart (while they still
-                    -- close in, the collision above is what changes their speed), unless they
-                    -- already separate fast enough.
-                    local push = 0
-                    if approach >= -0.3 then
-                        local wanted = math.min(SEPARATION_MAX, depth * SEPARATION_SPEED)
-                        push = math.max(0, wanted - math.max(0, approach)) * 0.5
-                    end
-                    local along = change + push
-                    self:applyHit(idA, a, nx * along, nz * along, change)
-                    self:applyHit(idB, b, -nx * along, -nz * along, change)
-                end
-            end
-        end
-    end
-end
-
 function GameServer:onTick(dt)
     local now = self.server.time
     local models = {}
@@ -829,7 +718,24 @@ function GameServer:onTick(dt)
     end
     self:broadcastBotPath(now)
     self:shareCars(now)
-    self:hitCars()
+    -- A car that meets a stand-in (a client-driven car) gets an equal-mass collision result.
+    if self:getCollisions() ~= 'classic' then
+        local pushers = {}
+        for _, netId in ipairs(self.order) do
+            local body = self.bodies[netId]
+            if body and body.mode == 'follow' then
+                pushers[#pushers + 1] = body
+            end
+        end
+        if #pushers > 0 then
+            for _, netId in ipairs(self.order) do
+                local body = self.bodies[netId]
+                if body then
+                    body:meetStandIns(pushers)
+                end
+            end
+        end
+    end
     local removed
     for _, netId in ipairs(self.order) do
         local car = self.cars[netId]
