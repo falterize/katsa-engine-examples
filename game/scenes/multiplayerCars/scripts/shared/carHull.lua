@@ -37,9 +37,10 @@ end
 
 -- Point lists in chassis space, one per hull piece. `lift` is the model origin's distance below
 -- the chassis centre; `floor` the lowest allowed chassis-space height (the underside is flattened
--- there so a dent never drags a hull under the wheels' ground clearance).
+-- there so a dent never drags a hull under the wheels' ground clearance). The second result marks
+-- the pieces a dent has crushed away (their collider is disabled).
 function CarHull.pieces(hulls, dents, lift, floor)
-    local pieces = {}
+    local pieces, gone = {}, {}
     for _, hull in ipairs(hulls) do
         local points = {}
         for i, v in ipairs(hull) do
@@ -50,15 +51,23 @@ function CarHull.pieces(hulls, dents, lift, floor)
             end
             points[i] = { x, math.max(y - lift, floor), z }
         end
-        -- A dent can flatten a thin piece completely; keep its rest shape then.
+        -- A dent can flatten a thin piece: a flat sheet gets a little thickness, a piece pressed
+        -- to a line or a point is switched off. It must never return to its rest shape, which
+        -- would leave an invisible bumper floating in front of the crumpled car.
         if Hull.classify(points) ~= 'solid' then
-            for i, v in ipairs(hull) do
-                points[i] = { v[1], math.max(v[2] - lift, floor), v[3] }
+            local thick = Hull.thicken(points, 0.03)
+            if thick then
+                points = thick
+            else
+                gone[#pieces + 1] = true
+                for i, v in ipairs(hull) do
+                    points[i] = { v[1], math.max(v[2] - lift, floor), v[3] }
+                end
             end
         end
         pieces[#pieces + 1] = points
     end
-    return pieces
+    return pieces, gone
 end
 
 return CarHull
