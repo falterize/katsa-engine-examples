@@ -74,6 +74,7 @@ function GameClient.new(context, options)
         for netId, car in pairs(self.cars) do
             if car == object and self.bodies[netId] then
                 self.bodies[netId]:setMode(owned and 'dynamic' or 'follow')
+                self.botInputs[netId] = nil
             end
         end
     end)
@@ -149,6 +150,30 @@ function GameClient.new(context, options)
     client:remote('botPath'):onClient(function(mode, x, z, flat, y, netId)
         self.botRoutes[netId or 0] = { mode = mode, x = x, y = y, z = z, points = flat }
     end)
+    -- How cars collide in this game (chosen by the host); `owner` mode also lends this client
+    -- server-driven cars, which it steers with the input the server sends.
+    self.botInputs = {}
+    client:remote('collisions'):onClient(function(mode)
+        self.collisionMode = mode
+        if self.options.world then
+            PhysicsCar.configure(self.options.world, mode)
+        end
+    end)
+    client:remote('botInput'):onClient(function(netId, throttle, steer, nitro)
+        self.botInputs[netId] = {
+            throttle = throttle,
+            steer = steer,
+            nitro = nitro == 1,
+            stamp = katsa.timer.getTime(),
+        }
+    end)
+    -- The server decided a car-to-car hit: this client's own car takes its share of it.
+    client:remote('bump'):onClient(function(netId, dx, dz, speed)
+        local body = self.bodies[netId]
+        if body then
+            body:bump(dx, dz, speed)
+        end
+    end)
     client:remote('dents'):onClient(function(netId, list, detached)
         local car = self.cars[netId]
         if car then
@@ -187,14 +212,27 @@ function GameClient:attachBody(netId, model, owned)
             if self.previousBeforeStep then
                 self.previousBeforeStep(self_, dt)
             end
-            for _, body in pairs(self.bodies) do
+            for netId, body in pairs(self.bodies) do
                 if body.mode == 'dynamic' then
-                    body:setInput(self.input())
+                    body:setInput(self:inputFor(netId))
                     body:step(dt)
                 end
             end
         end
     end
+end
+
+-- The input of a car this client simulates: the player's own for the car they drive, the server's
+-- for a lent bot (coasting when its input stops arriving).
+function GameClient:inputFor(netId)
+    if netId == self:getCar() then
+        return self.input()
+    end
+    local lent = self.botInputs[netId]
+    if lent and katsa.timer.getTime() - lent.stamp < 0.5 then
+        return lent
+    end
+    return {}
 end
 
 -- True when this client runs physics for cars (it needs the world stepped every frame).

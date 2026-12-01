@@ -27,6 +27,8 @@ function Dedicated.parse(arguments)
                 options.name = value
             elseif argument == '--max-players' and tonumber(value) then
                 options.maxPlayers = tonumber(value)
+            elseif argument == '--collisions' and value then
+                options.collisions = value
             elseif argument == '--no-bot' then
                 options.bot = false
             elseif argument == '--port' and tonumber(value) then
@@ -61,6 +63,7 @@ function Dedicated.new(scene, options)
         name = options.name,
         maxPlayers = options.maxPlayers,
         bot = options.bot,
+        collisions = options.collisions,
         simulate = options.simulate,
         adminToken = options.adminToken,
         closeWithHost = options.closeWithHost,
