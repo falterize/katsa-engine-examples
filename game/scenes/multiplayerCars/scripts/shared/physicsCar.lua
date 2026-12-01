@@ -206,8 +206,11 @@ function PhysicsCar:syncCollision()
         return
     end
     self.hullSignature = signature
-    for index, points in ipairs(self:hullPieces(dents)) do
-        self.colliders[index].points = points
+    local pieces, gone = self:hullPieces(dents)
+    for index, points in ipairs(pieces) do
+        local collider = self.colliders[index]
+        collider.points = points
+        collider.enabled = not gone[index]
     end
     self.hullRevision = (self.hullRevision or 0) + 1
 end
