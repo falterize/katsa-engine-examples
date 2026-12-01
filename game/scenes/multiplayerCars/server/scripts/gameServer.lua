@@ -720,12 +720,17 @@ function GameServer:onTick(dt)
     self:shareCars(now)
     -- A car that meets a stand-in (a client-driven car) gets an equal-mass collision result.
     if self:getCollisions() ~= 'classic' then
-        local pushers = {}
+        local pushers, dynamic = {}, {}
         for _, netId in ipairs(self.order) do
             local body = self.bodies[netId]
             if body and body.mode == 'follow' then
                 pushers[#pushers + 1] = body
+            elseif body and body.mode == 'dynamic' then
+                dynamic[#dynamic + 1] = body
             end
+        end
+        if #dynamic > 1 then
+            PhysicsCar.meetCars(dynamic)
         end
         if #pushers > 0 then
             for _, netId in ipairs(self.order) do
