@@ -174,8 +174,26 @@ end
 
 -- Moves a follow-mode body to a replicated pose: its own model, or `source` (the model that is
 -- drawn, for example the interpolated replica a hosting client shows).
+-- Lets cars pass through this stand-in for a moment. The hit has been settled by the car that
+-- met it; a kinematic body stays a wall to the solver and would stop that car a second time.
+function PhysicsCar:ghostFor(seconds)
+    if not self.colliders then
+        return
+    end
+    self.ghostUntil = katsa.timer.getTime() + seconds
+    for _, collider in ipairs(self.colliders) do
+        collider.enabled = false
+    end
+end
+
 function PhysicsCar:follow(dt, source)
-    self:syncCollision()
+    if self.ghostUntil and katsa.timer.getTime() > self.ghostUntil then
+        self.ghostUntil = nil
+        self.hullSignature = nil -- syncCollision enables the pieces that still exist again
+    end
+    if not self.ghostUntil then
+        self:syncCollision()
+    end
     local model = source or self.model
     -- A teleported kinematic body has no velocity of its own, and a collision uses it as the
     -- pusher's speed (Body3D:getPointVelocity reads it for characters standing on the car too).
@@ -535,6 +553,7 @@ function PhysicsCar:meetStandIns(pushers)
                         self.hitTimes[pusher] = now
                         -- The new velocity replaces the solver's wall response on the horizontal plane.
                         v[1], v[3] = previous[1] + nx * change, previous[3] + nz * change
+                        pusher:ghostFor(HIT_COOLDOWN + 0.1)
                         changed = true
                         if change >= self.tuning.impactSpeed then
                             self:queueImpact(nx, 0, nz, change)
@@ -548,6 +567,58 @@ function PhysicsCar:meetStandIns(pushers)
         body:setVelocity(v)
         -- The change is accounted for: readState must not read it as one more collision.
         previous[1], previous[2], previous[3] = v[1], v[2], v[3]
+    end
+end
+
+-- Two dynamic cars of one world: the solver resolves their contact softly (deep at speed, spread
+-- over several steps), so the struck car leaves slower than the hit deserves and the dent is
+-- small. Both get the equal-mass result from the speeds before the step instead.
+function PhysicsCar.meetCars(bodies)
+    local now = katsa.timer.getTime()
+    for i = 1, #bodies - 1 do
+        local a = bodies[i]
+        for j = i + 1, #bodies do
+            local b = bodies[j]
+            if a.mode == 'dynamic' and b.mode == 'dynamic' and a.hasPrevious and b.hasPrevious then
+                local contacts = a.node.physics:getContacts()
+                local touching = false
+                for _, other in ipairs(contacts) do
+                    if other == b.node.physics then
+                        touching = true
+                        break
+                    end
+                end
+                local last = a.hitTimes[b]
+                if touching and (not last or now - last > HIT_COOLDOWN) then
+                    local ax, az = a:pose()
+                    local bx, bz = b:pose()
+                    local dx, dz = bx - ax, bz - az
+                    local distance = math.sqrt(dx * dx + dz * dz)
+                    local pa, pb = a.previous, b.previous
+                    if distance > 0.1 then
+                        local nx, nz = dx / distance, dz / distance
+                        local closing = (pa[1] - pb[1]) * nx + (pa[3] - pb[3]) * nz
+                        if closing > 0.3 then
+                            local change = math.min(HIT_MAX_CHANGE, (1 + RESTITUTION) * closing * 0.5)
+                            a.hitTimes[b], b.hitTimes[a] = now, now
+                            local va = a.node.physics:getVelocity(a.velocity)
+                            va[1], va[3] = pa[1] - nx * change, pa[3] - nz * change
+                            a.node.physics:setVelocity(va)
+                            local vb = b.node.physics:getVelocity(b.velocity)
+                            vb[1], vb[3] = pb[1] + nx * change, pb[3] + nz * change
+                            b.node.physics:setVelocity(vb)
+                            if change >= a.tuning.impactSpeed then
+                                a:queueImpact(-nx, 0, -nz, change)
+                                b:queueImpact(nx, 0, nz, change)
+                            end
+                            -- Accounted for: readState must not count the change again.
+                            pa[1], pa[2], pa[3] = va[1], va[2], va[3]
+                            pb[1], pb[2], pb[3] = vb[1], vb[2], vb[3]
+                        end
+                    end
+                end
+            end
+        end
     end
 end
 

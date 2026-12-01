@@ -243,6 +243,18 @@ function GameClient:afterPhysics()
         end
     end
     local now = katsa.timer.getTime()
+    if pushers then
+        -- Cars simulated here (the driver's own and cars lent to this client) hit each other.
+        local dynamic = {}
+        for _, body in pairs(self.bodies) do
+            if body.mode == 'dynamic' then
+                dynamic[#dynamic + 1] = body
+            end
+        end
+        if #dynamic > 1 then
+            PhysicsCar.meetCars(dynamic)
+        end
+    end
     for netId, body in pairs(self.bodies) do
         if body.mode == 'dynamic' then
             if pushers and #pushers > 0 then
