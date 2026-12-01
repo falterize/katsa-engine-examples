@@ -35,10 +35,7 @@ local TUNING = {
     flipAfter = 0.7, -- seconds on the side or roof before the car rights itself
     flipTorque = 38, -- righting acceleration (1/s^2) and ...
     flipDamping = 5, -- ... spin damping (1/s) of the automatic flip
-    impactSpeed = 3.5,
-    pushRestitution = 0.1, -- bounce of a hit by a stand-in car, for the momentum share below
-    maxHitSpeed = 40, -- a collision never sends a car faster than this (m/s) ...
-    maxHitLift = 8, -- ... or upward faster than this -- sudden velocity change that counts as a collision
+    impactSpeed = 3.5, -- sudden velocity change that counts as a collision
 }
 
 local function approach(value, target, rate, dt)
@@ -407,7 +404,6 @@ function PhysicsCar:step(dt)
     model.drift = approach(model.drift or 0, drift, drift > (model.drift or 0) and 6 or 3, dt)
     self:autoFlip(dt, up, forward, grounded)
     self.boosting = boosting
-    self.lastSpeed = speed
 end
 
 -- Rights a car that rests on its side or roof: after flipAfter seconds a torque turns the chassis
@@ -439,55 +435,6 @@ function PhysicsCar:autoFlip(dt, up, forward, grounded)
     local k = (sign * t.flipTorque - along * t.flipDamping) * inertia
     body:applyTorque({ forward[1] * k, forward[2] * k, forward[3] * k })
     body:applyForce({ 0, mass * 9.81 * 0.5, 0 })
-end
-
--- A stand-in (follow-mode body) is kinematic: to the solver it has infinite mass and keeps its
--- speed whatever it hits, while the car it stands for was stopped by the same hit in its own
--- process. The same impact is thus counted twice and the struck car left much faster than two
--- cars of equal mass could leave each other. After the step, the speed this car gained along a
--- pusher's direction is limited to the equal-mass collision result, and no hit sends a car
--- beyond maxHitSpeed or maxHitLift (a client running at a high time scale reports a speed
--- several times the real one).
-function PhysicsCar:limitPush(pushers)
-    if self.mode ~= 'dynamic' then
-        return
-    end
-    local t = self.tuning
-    local body = self.node.physics
-    local v = body:getVelocity(self.velocity)
-    local changed = false
-    local contacts = body:getContacts()
-    for _, other in ipairs(contacts) do
-        for _, pusher in ipairs(pushers) do
-            local u = pusher.followVelocity
-            if u and pusher.node.physics == other then
-                local length = math.sqrt(u[1] * u[1] + u[3] * u[3])
-                if length > 1 then
-                    local nx, nz = u[1] / length, u[3] / length
-                    local along = v[1] * nx + v[3] * nz
-                    local e = t.pushRestitution
-                    local allowed = (length * (1 + e) + along * (1 - e)) / 2
-                    if along > allowed then
-                        v[1], v[3] = v[1] - nx * (along - allowed), v[3] - nz * (along - allowed)
-                        changed = true
-                    end
-                end
-            end
-        end
-    end
-    if #contacts > 0 then
-        local flat = math.sqrt(v[1] * v[1] + v[3] * v[3])
-        if flat > t.maxHitSpeed and self.lastSpeed and flat > math.abs(self.lastSpeed) + 2 then
-            local k = math.max(t.maxHitSpeed, math.abs(self.lastSpeed)) / flat
-            v[1], v[3], changed = v[1] * k, v[3] * k, true
-        end
-        if v[2] > t.maxHitLift then
-            v[2], changed = t.maxHitLift, true
-        end
-    end
-    if changed then
-        body:setVelocity(v)
-    end
 end
 
 -- Refreshes the replicated model from the body and queues collision impacts.
