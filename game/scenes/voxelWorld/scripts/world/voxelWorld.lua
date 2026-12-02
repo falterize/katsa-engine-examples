@@ -21,7 +21,7 @@ function VoxelWorld.new(scene, context, blocks, settings)
         centre = nil,
         order = {},
         size = blocks.CHUNK * blocks.CHUNK * blocks.HEIGHT,
-        stats = { chunks = 0, faces = 0, meshes = 0 },
+        stats = { chunks = 0, faces = 0, meshes = 0, generateMs = 0, meshMs = 0, uploadMs = 0 },
     }, VoxelWorld)
     local world = scene.world
     -- The block shader (occlusion shade, tile repeat) applies to every chunk mesh below it.
@@ -41,6 +41,11 @@ function VoxelWorld.new(scene, context, blocks, settings)
         },
     })
     return self
+end
+
+-- Running average of a request's round trip (ask to answer), in ms.
+local function smooth(average, sample)
+    return average == 0 and sample or average * 0.9 + sample * 0.1
 end
 
 local function key(cx, cz)
@@ -130,8 +135,10 @@ function VoxelWorld:requestChunk(cx, cz)
         return
     end
     self.generating = self.generating + 1
+    local asked = katsa.timer.getTime()
     self.actor:request('generate', { cx = cx, cz = cz, seed = self.settings.seed }, function(ok, data)
         self.generating = self.generating - 1
+        self.stats.generateMs = smooth(self.stats.generateMs, (katsa.timer.getTime() - asked) * 1000)
         if not ok then
             error('Chunk generation failed: ' .. tostring(data))
         end
@@ -178,8 +185,10 @@ function VoxelWorld:requestMesh(chunk)
     local seq = chunk.seq
     chunk.dirty, chunk.meshing, chunk.queued = false, true, true
     self.meshing = self.meshing + 1
+    local asked = katsa.timer.getTime()
     self.actor:request('mesh', request, function(ok, result)
         self.meshing = self.meshing - 1
+        self.stats.meshMs = smooth(self.stats.meshMs, (katsa.timer.getTime() - asked) * 1000)
         chunk.meshing = false
         if not ok then
             error('Chunk meshing failed: ' .. tostring(result))
@@ -305,6 +314,7 @@ function VoxelWorld:update(px, pz)
         end
     end
     self.stats.chunks = loaded
+    local uploadStart = katsa.timer.getTime()
     for _ = 1, settings.meshesPerFrame do
         local entry = table.remove(self.pending, 1)
         if not entry then
@@ -312,6 +322,26 @@ function VoxelWorld:update(px, pz)
         end
         upload(self, entry)
     end
+    self.stats.uploadMs = (katsa.timer.getTime() - uploadStart) * 1000
+end
+
+-- One status line about the Actor: threads or main-thread fallback, queue, round trips, uploads.
+function VoxelWorld:actorLine()
+    local pool = self.actor._pool
+    if not pool then
+        return 'Actor: not started'
+    end
+    local queued, outstanding = 0, 0
+    for index, worker in ipairs(pool.workers) do
+        queued = queued + (worker:getPending(true) or 0)
+        outstanding = outstanding + (pool.outstanding[index] or 0)
+    end
+    local stats = self.stats
+    local where = pool.threaded and ('%d worker threads'):format(#pool.workers)
+        or 'NO THREADS, running on the main thread (' .. tostring(pool.fallbackReason) .. ')'
+    return ('Actor: %s, in flight %d, queued %d | generate %.0f ms, mesh %.0f ms | upload %.1f ms/frame, %d waiting'):format(
+        where, outstanding, queued, stats.generateMs, stats.meshMs, stats.uploadMs, #self.pending
+    )
 end
 
 -- True once the chunk around (x, z) is drawn, so the player can safely start there.
