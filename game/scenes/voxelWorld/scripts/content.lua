@@ -82,13 +82,14 @@ function Content:updateStatus()
     if not status then
         return
     end
-    local text = ('%s   XYZ %.1f %.1f %.1f\nChunks %d, faces %d (only visible ones), generating %d, meshing %d\nWASD move, Space jump (double tap or F: fly), Shift down, Ctrl sprint\nLMB break, RMB place, MMB pick, wheel/1-9 slot, E blocks, Tab menu'):format(
+    local text = ('%s   XYZ %.1f %.1f %.1f\nChunks %d, faces %d (only visible ones), generating %d, meshing %d\n%s\nWASD move, Space jump (double tap or F: fly), Shift down, Ctrl sprint\nLMB break, RMB place, MMB pick, wheel/1-9 slot, E blocks, Tab menu'):format(
         walker.flying and 'Flying' or 'Walking',
         walker.x, walker.y, walker.z,
-        stats.chunks, stats.faces, self.voxels.generating, self.voxels.meshing
+        stats.chunks, stats.faces, self.voxels.generating, self.voxels.meshing,
+        self.voxels:actorLine()
     )
     if not self.spawned then
-        text = 'Generating the world...'
+        text = 'Generating the world...\n' .. self.voxels:actorLine()
     end
     if text ~= status.text then
         status.text = text
