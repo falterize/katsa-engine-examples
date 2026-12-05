@@ -47,7 +47,7 @@ function Nodes.build(self, scene)
         { layerGroup = 'Player', color = { 0.2, 0.5, 1, 1 } }
     )
     scene.camera.layerGroup = 'Default'
-    self.alternate = scene.world:addCamera({
+    self.alternate = scene.world:create('Camera3D', {
         name = 'SideCamera',
         position = { -180, 80, 90 },
         rotation = { -12, 90, 0 },

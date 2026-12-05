@@ -7,7 +7,8 @@ local systemSettings = {
 }
 
 function Scene.create(scene, context)
-    scene.world:addCamera()
+    local world3D = scene.root:find('World3D')
+    world3D.currentCamera = world3D:create('Camera3D', {})
     scene.resources:define('bricks', { path = 'shared://textures/surfaces/bricks.jpg' })
     scene.resources:define('deltarune', { path = 'scene://textures/deltarune.jpg', filter = 'nearest' })
     scene.resources:define('dirt', { path = 'shared://textures/surfaces/dirt.jpg' })
