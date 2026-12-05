@@ -1,5 +1,5 @@
 -- The choreography of the showcase, as timeline steps over the main window: it shrinks from
--- borderless fullscreen to a small window, its title, icon and data flicker, it jumps and
+-- fullscreen to a small borderless window, its title, icon and data flicker, it jumps and
 -- stretches, fades in and out, and finally the pointer is led onto the close button, which closes
 -- the application. Only public katsa.window / katsa.app / katsa.mouse calls are used.
 local Timeline = require('scene.scripts.animation.timeline')
@@ -19,8 +19,10 @@ local function icon(color)
     return data
 end
 
--- `show` provides: identities (list), readout(identity), closeCenter() -> x, y in window units,
--- press(), quit(). The returned steps restore nothing; WindowShow.save/restore do.
+-- `show` provides: identities (list), desktop rectangle, readout(identity), closeCenter() -> x, y
+-- in window units, press() (highlight), closed() and quit(). The pointer is moved and clicked
+-- with katsa.mouse, so the close button gets a real press at its own position. The returned steps
+-- restore nothing; WindowShow.save/restore do.
 function WindowShow.steps(show)
     local window, mouse = katsa.window, katsa.mouse
     local identities = show.identities
@@ -116,7 +118,7 @@ function WindowShow.steps(show)
             update = function(progress)
                 local t = Timeline.smooth(progress)
                 local targetX, targetY = show.closeCenter()
-                mouse.setPosition(
+                mouse.move(
                     Timeline.lerp(mouseFrom[1], targetX, t),
                     Timeline.lerp(mouseFrom[2], targetY, t)
                 )
@@ -127,12 +129,15 @@ function WindowShow.steps(show)
             duration = 0.6,
             enter = function()
                 show.press()
-            end,
-            update = function()
-                mouse.setPosition(show.closeCenter())
+                mouse.click(show.closeCenter())
             end,
             leave = function()
-                show.quit()
+                -- The click above closes the application through the button. If it ever missed,
+                -- say so instead of hiding it, and still end the show.
+                if not show.closed() then
+                    katsa.log.warn('appShowcase: the click did not reach the close button')
+                    show.quit()
+                end
             end,
         },
     }
@@ -165,14 +170,25 @@ function WindowShow.restore(saved)
     end
 end
 
--- Borderless window over the whole primary display (what the showcase starts from).
-function WindowShow.enterBorderlessFullscreen()
+-- Makes the window fullscreen (one mode change, nothing else). Returns the display rectangle
+-- { x, y, width, height } that the show shrinks from.
+function WindowShow.enterFullscreen()
+    if not katsa.window.getFullscreen() then
+        katsa.window.setFullscreen('desktop')
+    end
+    return { katsa.window.getDisplayBounds(0) }
+end
+
+-- Leaves fullscreen into a borderless window over the same rectangle, so the picture does not
+-- change. SDL keeps the windowed rectangle set during fullscreen for the way out, but ignores the
+-- frame flag until fullscreen is over, so the order is: rectangle, leave, drop the frame. All
+-- three happen in one frame, before anything is drawn, instead of the window showing a frame and
+-- a half-way size one step after another.
+function WindowShow.leaveFullscreen(rect)
+    katsa.window.setPosition(rect[1], rect[2])
+    katsa.window.setSize(rect[3], rect[4])
     katsa.window.setFullscreen(false)
     katsa.window.setBorderless(true)
-    local x, y, width, height = katsa.window.getDisplayBounds(0)
-    katsa.window.setPosition(x, y)
-    katsa.window.setSize(width, height)
-    return { x, y, width, height }
 end
 
 return WindowShow
