@@ -23,8 +23,7 @@ local function icon(color)
     return data
 end
 
--- `show` provides: identities (list), desktop and cover rectangles (the display and the window
--- that covers it), readout(identity), closeRect() -> x, y,
+-- `show` provides: identities (list), the desktop rectangle, readout(identity), closeRect() -> x, y,
 -- width, height of the close button in window units, press() (highlight), closed() and quit(). The pointer is moved and clicked
 -- with katsa.mouse, so the close button gets a real press at its own position. The returned steps
 -- restore nothing; WindowShow.save/restore do.
@@ -35,11 +34,10 @@ function WindowShow.steps(show)
     for index, identity in ipairs(identities) do
         icons[index] = icon(identity.color)
     end
-    local rect = show.cover -- { x, y, width, height } of the borderless starting window
-    local display = show.desktop -- the display itself: the small window is centred on it
+    local rect = show.desktop -- { x, y, width, height } of the borderless starting window
     local small = {
-        math.floor(display[1] + (display[3] - SMALL[1]) / 2),
-        math.floor(display[2] + (display[4] - SMALL[2]) / 2),
+        math.floor(rect[1] + (rect[3] - SMALL[1]) / 2),
+        math.floor(rect[2] + (rect[4] - SMALL[2]) / 2),
         SMALL[1],
         SMALL[2],
     }
@@ -211,37 +209,26 @@ function WindowShow.restore(saved, closing)
     end
 end
 
--- Makes the window a borderless one that covers the whole display, which is what a fullscreen
+-- Makes the window a borderless one of exactly the display's size, which is what a fullscreen
 -- picture is. The show then only resizes and moves it, so it never goes through the system's
--- fullscreen switch (a black frame showed there). The window overhangs the display by COVER
--- pixels on every side: it still hides the taskbar, but is not exactly screen sized, which is what
--- lets the system treat a window as a direct-to-screen "fullscreen" one and switch paths on its
--- first resize. If the application began in fullscreen, the one switch happens here, when the
--- scene opens. Returns the display rectangle and the window rectangle { x, y, width, height }.
-local COVER = 2
-
+-- fullscreen switch (a black frame showed there). The system decides about the taskbar itself:
+-- hidden while the window fills the display, back as soon as it gets smaller. If the application
+-- began in fullscreen, the one switch happens here, when the scene opens. Returns the display
+-- rectangle { x, y, width, height }.
 function WindowShow.fillDisplay()
     local window = katsa.window
     local display = { window.getDisplayBounds(0) }
-    local cover = {
-        display[1] - COVER,
-        display[2] - COVER,
-        display[3] + COVER * 2,
-        display[4] + COVER * 2,
-    }
     if window.getFullscreen() then
         -- SDL keeps the windowed rectangle set during fullscreen for the way out, but ignores the
         -- frame flag until fullscreen is over: rectangle, leave, drop the frame.
-        window.setPosition(cover[1], cover[2])
-        window.setSize(cover[3], cover[4])
+        window.setBounds(display[1], display[2], display[3], display[4])
         window.setFullscreen(false)
         window.setBorderless(true)
     else
         window.setBorderless(true)
-        window.setPosition(cover[1], cover[2])
-        window.setSize(cover[3], cover[4])
+        window.setBounds(display[1], display[2], display[3], display[4])
     end
-    return display, cover
+    return display
 end
 
 return WindowShow

@@ -13,7 +13,7 @@ function Content.new(scene)
     local self = setmetatable({ scene = scene }, Content)
     self.onQuit = katsa.event.quit -- replaceable, so tests do not end the run
     self.saved = WindowShow.save()
-    self.desktop, self.cover = WindowShow.fillDisplay()
+    self.desktop = WindowShow.fillDisplay()
     scene.world.environment.debug.gizmos.enabled = false
     self.widgets = Interface.create(scene, {
         start = function()
@@ -35,7 +35,6 @@ function Content:start()
     self.timeline = Timeline.new(WindowShow.steps({
         identities = Identities,
         desktop = self.desktop,
-        cover = self.cover,
         readout = function(identity)
             self.widgets.readout.text = ('%s\n%s   v%s'):format(
                 identity.product,
