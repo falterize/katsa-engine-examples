@@ -46,15 +46,25 @@ function WindowShow.steps(show)
     local ticker, which = 0, 0
 
     -- Only what changed goes to the OS: a size or position call with the current value still
-    -- makes the system resize or move the window, and a frame can be lost to that.
+    -- makes the system resize or move the window, and a frame can be lost to that. Size and
+    -- position are two calls, so the window is briefly half-changed in between. While it shrinks
+    -- the position goes first, which keeps the window over the whole display for as long as the
+    -- final rectangle does (growing does the opposite); the other order made it stop covering the
+    -- display for an instant on every frame, and Windows showed the taskbar each time.
     local placed = {}
     local function place(x, y, width, height)
         width, height = math.max(math.floor(width), 160), math.max(math.floor(height), 120)
         x, y = math.floor(x), math.floor(y)
-        if width ~= placed.width or height ~= placed.height then
+        local moves = x ~= placed.x or y ~= placed.y
+        local resizes = width ~= placed.width or height ~= placed.height
+        local shrinking = width + height < (placed.width or math.huge) + (placed.height or math.huge)
+        if moves and shrinking then
+            window.setPosition(x, y)
+        end
+        if resizes then
             window.setSize(width, height)
         end
-        if x ~= placed.x or y ~= placed.y then
+        if moves and not shrinking then
             window.setPosition(x, y)
         end
         placed.x, placed.y, placed.width, placed.height = x, y, width, height
