@@ -7,6 +7,7 @@ local systemSettings = {
 }
 
 function Scene.create(scene, context)
+    scene.world:addCamera()
     scene.resources:define('bricks', { path = 'shared://textures/surfaces/bricks.jpg' })
     scene.resources:define('deltarune', { path = 'scene://textures/deltarune.jpg', filter = 'nearest' })
     scene.resources:define('dirt', { path = 'shared://textures/surfaces/dirt.jpg' })

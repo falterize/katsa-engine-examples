@@ -8,9 +8,6 @@ Content.COLUMNS, Content.ROWS, Content.CELL = 30, 15, 32
 function Content.new(scene)
     scene.root:find('World3D/World2D').layoutMode = 'Viewport'
     scene.showStats = false
-    scene.camera.position = { 0, 30, -80 }
-    -- A screen-space scene: no active 3D camera means no 3D render, joystick or UP/DOWN buttons.
-    scene.root:find('World3D').currentCamera = nil
     scene.world.environment.debug.gizmos.enabled = false
     return setmetatable({ scene = scene, brush = 'ground', overlay = {}, snapshot = nil }, Content)
 end

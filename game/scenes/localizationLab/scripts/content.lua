@@ -6,7 +6,6 @@ Content.__index = Content
 function Content.new(scene)
     scene.root:find('World3D/World2D').layoutMode = 'Viewport'
     scene.showStats = false
-    scene.camera.position = { 0, 30, -80 }
     scene.world.environment.debug.gizmos.enabled = false
     local service = Localization.get()
     service:loadDirectory(scene.resources, 'scene://locales')

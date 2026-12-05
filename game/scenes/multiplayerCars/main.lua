@@ -4,6 +4,7 @@
 local Scene = {}
 
 function Scene.create(scene, context)
+    scene.world:addCamera()
     local Session = context:require('scripts.content')
     -- Esc opens the pause menu without stopping time: the host's server must keep simulating.
     require('source.runtime.pauseMenu').attach(scene, true)

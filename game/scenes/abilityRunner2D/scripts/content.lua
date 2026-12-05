@@ -19,7 +19,6 @@ function Content.create(scene)
         fixedDelta = 1 / 60,
         interpolate = true,
     })
-    scene.root:find('World3D').currentCamera = nil
     scene.statsHelp = 'A/D or touch: move; Space: double jump; Shift: dash; C: slide; R: respawn.'
     scene.package:require('scripts.builders.level').create(state)
     state.player = ui:create('Body2D', {
