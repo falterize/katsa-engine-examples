@@ -60,7 +60,7 @@ function NightPlayer.build(self, scene)
     self.first = scene.camera
     self.first.parent = scene.world.folders.Cameras
     self.first.position = { 0, 0, 0 }
-    self.third = scene.world:addCamera({
+    self.third = scene.world:create('Camera3D', {
         name = 'ThirdPerson',
         position = { 0, 60, -140 },
         rotation = { 0, 0, 0 },
@@ -68,7 +68,7 @@ function NightPlayer.build(self, scene)
         pitchLimit = 85,
         drawDistance = 1000,
     })
-    scene.world:setCamera(self.first)
+    scene.root:find('World3D').currentCamera = self.first
     scene.character = Character.new(
         self.player.physics,
         scene.camera,

@@ -187,7 +187,7 @@ function Session.new(scene)
         rotation = { -30, 0, 0 },
         drawDistance = 400,
     })
-    scene.camera = scene.world:setCamera(self.camera)
+    scene.root:find('World3D').currentCamera = self.camera
     -- The StareShooter orbit camera: dragging (mouse or touch) orbits, the wheel zooms.
     self.orbit = Orbit.new(scene, self.camera)
     scene.input = Input.new(scene, self)

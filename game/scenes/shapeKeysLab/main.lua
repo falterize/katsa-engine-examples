@@ -6,7 +6,8 @@ local systemSettings = {
 }
 
 function Scene.create(scene, context)
-    scene.world:addCamera()
+    local world3D = scene.root:find('World3D')
+    world3D.currentCamera = world3D:create('Camera3D', {})
     local Content = context:require('scripts.content')
     local state = Content.new(scene)
     state.scene = scene

@@ -33,12 +33,12 @@ function Interface.create(self)
     end
     button('First person', 250, function()
         inheritLook(self.first)
-        scene.camera = scene.world:setCamera(self.first, 0.25)
+        scene.world:setCamera(self.first, 0.25)
         scene.character.camera = scene.camera
     end)
     button('Third person', 450, function()
         inheritLook(self.third)
-        scene.camera = scene.world:setCamera(self.third, 0.25)
+        scene.world:setCamera(self.third, 0.25)
         scene.character.camera = scene.camera
     end)
     button('Flashlight', 650, function()
