@@ -210,6 +210,7 @@ end
 -- in the last moment before the close).
 function WindowShow.restore(saved, closing)
     katsa.window.setOpacity(1)
+    katsa.window.setCoversTaskbar(true)
     katsa.app.setIcon()
     katsa.app.setTitle(saved.title)
     if closing then
