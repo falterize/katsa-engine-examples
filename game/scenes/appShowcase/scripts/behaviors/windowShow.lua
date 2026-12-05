@@ -9,6 +9,10 @@ local WindowShow = {}
 local SMALL = { 520, 320 } -- raw pixels
 local TICK = 0.12 -- seconds between two identity changes
 
+local function centerOf(x, y, width, height)
+    return x + width / 2, y + height / 2
+end
+
 local function icon(color)
     local data = katsa.image.newImageData(32, 32)
     data:mapPixel(function(x, y)
@@ -19,8 +23,8 @@ local function icon(color)
     return data
 end
 
--- `show` provides: identities (list), desktop rectangle, readout(identity), closeCenter() -> x, y
--- in window units, press() (highlight), closed() and quit(). The pointer is moved and clicked
+-- `show` provides: identities (list), desktop rectangle, readout(identity), closeRect() -> x, y,
+-- width, height of the close button in window units, press() (highlight), closed() and quit(). The pointer is moved and clicked
 -- with katsa.mouse, so the close button gets a real press at its own position. The returned steps
 -- restore nothing; WindowShow.save/restore do.
 function WindowShow.steps(show)
@@ -113,11 +117,13 @@ function WindowShow.steps(show)
             name = 'pointer',
             duration = 2.5,
             enter = function()
-                mouseFrom = { mouse.getPosition() }
+                -- Where the pointer really is: getPosition is only what the window last saw,
+                -- which is out of date once the pointer has been outside the window.
+                mouseFrom = { mouse.getRealPosition() }
             end,
             update = function(progress)
                 local t = Timeline.smooth(progress)
-                local targetX, targetY = show.closeCenter()
+                local targetX, targetY = centerOf(show.closeRect())
                 mouse.move(
                     Timeline.lerp(mouseFrom[1], targetX, t),
                     Timeline.lerp(mouseFrom[2], targetY, t)
@@ -129,7 +135,17 @@ function WindowShow.steps(show)
             duration = 0.6,
             enter = function()
                 show.press()
-                mouse.click(show.closeCenter())
+                local x, y, width, height = show.closeRect()
+                local px, py = mouse.getRealPosition()
+                if px < x or px > x + width or py < y or py > y + height then
+                    katsa.log.warn(
+                        ('appShowcase: the pointer is at %.0f, %.0f, the close button spans '
+                            .. '%.0f..%.0f, %.0f..%.0f (window %dx%d)'):format(
+                            px, py, x, x + width, y, y + height, katsa.window.getSize()
+                        )
+                    )
+                end
+                mouse.click(centerOf(x, y, width, height))
             end,
             leave = function()
                 -- The click above closes the application through the button. If it ever missed,
@@ -170,25 +186,28 @@ function WindowShow.restore(saved)
     end
 end
 
--- Makes the window fullscreen (one mode change, nothing else). Returns the display rectangle
+-- Makes the window a borderless one over the whole display, which is what a fullscreen picture
+-- is. The show then only resizes and moves it: a window that stays a window never goes through
+-- the system's fullscreen switch, whose frame (a black or half-sized one) is what showed when the
+-- shrinking started from real fullscreen. If the application began in fullscreen, the one switch
+-- happens here, when the scene opens, hidden by the scene change. Returns the display rectangle
 -- { x, y, width, height } that the show shrinks from.
-function WindowShow.enterFullscreen()
-    if not katsa.window.getFullscreen() then
-        katsa.window.setFullscreen('desktop')
+function WindowShow.fillDisplay()
+    local rect = { katsa.window.getDisplayBounds(0) }
+    local window = katsa.window
+    if window.getFullscreen() then
+        -- SDL keeps the windowed rectangle set during fullscreen for the way out, but ignores the
+        -- frame flag until fullscreen is over: rectangle, leave, drop the frame.
+        window.setPosition(rect[1], rect[2])
+        window.setSize(rect[3], rect[4])
+        window.setFullscreen(false)
+        window.setBorderless(true)
+    else
+        window.setBorderless(true)
+        window.setPosition(rect[1], rect[2])
+        window.setSize(rect[3], rect[4])
     end
-    return { katsa.window.getDisplayBounds(0) }
-end
-
--- Leaves fullscreen into a borderless window over the same rectangle, so the picture does not
--- change. SDL keeps the windowed rectangle set during fullscreen for the way out, but ignores the
--- frame flag until fullscreen is over, so the order is: rectangle, leave, drop the frame. All
--- three happen in one frame, before anything is drawn, instead of the window showing a frame and
--- a half-way size one step after another.
-function WindowShow.leaveFullscreen(rect)
-    katsa.window.setPosition(rect[1], rect[2])
-    katsa.window.setSize(rect[3], rect[4])
-    katsa.window.setFullscreen(false)
-    katsa.window.setBorderless(true)
+    return rect
 end
 
 return WindowShow
