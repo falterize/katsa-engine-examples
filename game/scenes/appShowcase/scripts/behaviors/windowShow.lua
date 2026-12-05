@@ -1,0 +1,178 @@
+-- The choreography of the showcase, as timeline steps over the main window: it shrinks from
+-- borderless fullscreen to a small window, its title, icon and data flicker, it jumps and
+-- stretches, fades in and out, and finally the pointer is led onto the close button, which closes
+-- the application. Only public katsa.window / katsa.app / katsa.mouse calls are used.
+local Timeline = require('scene.scripts.animation.timeline')
+
+local WindowShow = {}
+
+local SMALL = { 520, 320 } -- raw pixels
+local TICK = 0.12 -- seconds between two identity changes
+
+local function icon(color)
+    local data = katsa.image.newImageData(32, 32)
+    data:mapPixel(function(x, y)
+        local inner = x >= 8 and x < 24 and y >= 8 and y < 24
+        local shade = inner and 0.35 or 1
+        return color[1] * shade, color[2] * shade, color[3] * shade, 1
+    end)
+    return data
+end
+
+-- `show` provides: identities (list), readout(identity), closeCenter() -> x, y in window units,
+-- press(), quit(). The returned steps restore nothing; WindowShow.save/restore do.
+function WindowShow.steps(show)
+    local window, mouse = katsa.window, katsa.mouse
+    local identities = show.identities
+    local icons = {}
+    for index, identity in ipairs(identities) do
+        icons[index] = icon(identity.color)
+    end
+    local rect = show.desktop -- { x, y, width, height } of the borderless starting window
+    local small = {
+        math.floor(rect[1] + (rect[3] - SMALL[1]) / 2),
+        math.floor(rect[2] + (rect[4] - SMALL[2]) / 2),
+        SMALL[1],
+        SMALL[2],
+    }
+    local ticker, which = 0, 0
+
+    local function place(x, y, width, height)
+        window.setSize(math.max(math.floor(width), 160), math.max(math.floor(height), 120))
+        window.setPosition(math.floor(x), math.floor(y))
+    end
+
+    -- Changes title, icon, process name and the readout to the next identity every TICK seconds.
+    local function flicker(dt)
+        ticker = ticker + dt
+        if ticker < TICK then
+            return
+        end
+        ticker = ticker - TICK
+        which = which % #identities + 1
+        local identity = identities[which]
+        katsa.app.setTitle(identity.product .. ' ' .. identity.version)
+        katsa.app.setIcon(icons[which])
+        katsa.app.setProcessName(identity.process)
+        show.readout(identity)
+    end
+
+    local mouseFrom
+    return {
+        {
+            name = 'shrink',
+            duration = 4,
+            update = function(progress)
+                local t = Timeline.smooth(progress)
+                place(
+                    Timeline.lerp(rect[1], small[1], t),
+                    Timeline.lerp(rect[2], small[2], t),
+                    Timeline.lerp(rect[3], small[3], t),
+                    Timeline.lerp(rect[4], small[4], t)
+                )
+            end,
+        },
+        { name = 'data', duration = 3, update = function(_, _, dt) flicker(dt) end },
+        {
+            name = 'jump',
+            duration = 3,
+            update = function(progress, time, dt)
+                flicker(dt)
+                -- Fast, unrelated sines: the window hops about its place and its proportions
+                -- stretch and squash; the amplitude dies away at the end of the step.
+                local fade = 1 - Timeline.smooth(math.max(progress - 0.8, 0) / 0.2)
+                local dx = math.sin(time * 23) * 70 + math.sin(time * 41) * 30
+                local dy = math.cos(time * 19) * 50 + math.sin(time * 37) * 25
+                local sx = 1 + math.sin(time * 11) * 0.35
+                local sy = 1 + math.cos(time * 13) * 0.35
+                place(
+                    small[1] + (small[3] - small[3] * sx) / 2 + dx * fade,
+                    small[2] + (small[4] - small[4] * sy) / 2 + dy * fade,
+                    small[3] * (1 + (sx - 1) * fade),
+                    small[4] * (1 + (sy - 1) * fade)
+                )
+            end,
+            leave = function()
+                place(small[1], small[2], small[3], small[4])
+            end,
+        },
+        {
+            name = 'fade',
+            duration = 3,
+            update = function(progress)
+                -- Three slow pulses between solid and nearly see-through; ends solid.
+                window.setOpacity(0.6 + 0.4 * math.cos(progress * 3 * 2 * math.pi))
+            end,
+            leave = function()
+                window.setOpacity(1)
+            end,
+        },
+        {
+            name = 'pointer',
+            duration = 2.5,
+            enter = function()
+                mouseFrom = { mouse.getPosition() }
+            end,
+            update = function(progress)
+                local t = Timeline.smooth(progress)
+                local targetX, targetY = show.closeCenter()
+                mouse.setPosition(
+                    Timeline.lerp(mouseFrom[1], targetX, t),
+                    Timeline.lerp(mouseFrom[2], targetY, t)
+                )
+            end,
+        },
+        {
+            name = 'press',
+            duration = 0.6,
+            enter = function()
+                show.press()
+            end,
+            update = function()
+                mouse.setPosition(show.closeCenter())
+            end,
+            leave = function()
+                show.quit()
+            end,
+        },
+    }
+end
+
+-- The state the showcase changes, taken before it starts and put back when the scene ends.
+function WindowShow.save()
+    local x, y = katsa.window.getPosition()
+    local width, height = katsa.window.getSize()
+    return {
+        x = x,
+        y = y,
+        width = width,
+        height = height,
+        borderless = katsa.window.isBorderless(),
+        fullscreen = katsa.window.getFullscreen(),
+        title = katsa.window.getTitle(),
+    }
+end
+
+function WindowShow.restore(saved)
+    katsa.window.setOpacity(1)
+    katsa.app.setIcon()
+    katsa.app.setTitle(saved.title)
+    katsa.window.setBorderless(saved.borderless)
+    katsa.window.setSize(saved.width, saved.height)
+    katsa.window.setPosition(saved.x, saved.y)
+    if saved.fullscreen then
+        katsa.window.setFullscreen(saved.fullscreen)
+    end
+end
+
+-- Borderless window over the whole primary display (what the showcase starts from).
+function WindowShow.enterBorderlessFullscreen()
+    katsa.window.setFullscreen(false)
+    katsa.window.setBorderless(true)
+    local x, y, width, height = katsa.window.getDisplayBounds(0)
+    katsa.window.setPosition(x, y)
+    katsa.window.setSize(width, height)
+    return { x, y, width, height }
+end
+
+return WindowShow

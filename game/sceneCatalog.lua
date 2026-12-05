@@ -35,6 +35,7 @@ local Catalog = {
         { id = 'voxelWorld', path = 'game/scenes/voxelWorld' },
         { id = 'levelEditor', path = 'game/scenes/levelEditor' },
         { id = 'windowsLab', path = 'game/scenes/windowsLab' },
+        { id = 'appShowcase', path = 'game/scenes/appShowcase' },
         { id = 'nodes', path = 'game/scenes/nodes' },
         { id = 'collisionBox', path = 'game/scenes/collisionBox' },
         { id = 'surfaceGallery', path = 'game/scenes/surfaceGallery' },
