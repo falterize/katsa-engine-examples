@@ -10,7 +10,6 @@ function Content.create(scene)
     scene.root:find('World3D/World2D').layoutMode = 'Fit'
     local state = { scene = scene, physics = physics }
     scene.package:require('scripts.builders.playground').create(state)
-    scene.root:find('World3D').currentCamera = nil
     state.emitter = scene.root:find('World3D/World2D'):create('ParticleEmitter2D', {
         name = 'Physics2DParticleFountain',
         position = { 180, -380 },
