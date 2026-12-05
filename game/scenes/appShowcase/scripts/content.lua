@@ -32,9 +32,6 @@ function Content:start()
         return
     end
     self.widgets.start.visible = false
-    -- The window is about to stop being a full-display one: tell the shell once, so the taskbar
-    -- comes back cleanly instead of being re-decided on every size change of the shrink.
-    katsa.window.setCoversTaskbar(false)
     self.timeline = Timeline.new(WindowShow.steps({
         identities = Identities,
         desktop = self.desktop,

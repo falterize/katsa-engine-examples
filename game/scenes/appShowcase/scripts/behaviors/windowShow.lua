@@ -45,35 +45,23 @@ function WindowShow.steps(show)
     }
     local ticker, which = 0, 0
 
-    -- Only what changed goes to the OS: a size or position call with the current value still
-    -- makes the system resize or move the window, and a frame can be lost to that. Size and
-    -- position are two calls, so the window is briefly half-changed in between. While it shrinks
-    -- the position goes first, which keeps the window over the whole display for as long as the
-    -- final rectangle does (growing does the opposite); the other order made it stop covering the
-    -- display for an instant on every frame, and Windows showed the taskbar each time.
+    -- One call per frame, and only when something changed: setBounds places the window in a
+    -- single operation (setSize + setPosition re-applied the z-order twice a frame and left the
+    -- window half-moved in between, which made the taskbar come and go). `monotone` keeps the
+    -- edges moving inwards only: rounding makes an edge wobble by a pixel while it moves slowly,
+    -- and each wobble across the display's edge would show and hide the taskbar again.
     local placed = {}
     local function place(x, y, width, height, monotone)
         width, height = math.max(math.floor(width), 160), math.max(math.floor(height), 120)
         x, y = math.floor(x), math.floor(y)
         if monotone and placed.x then
-            -- Rounding makes an edge wobble by a pixel while it moves slowly; each wobble across
-            -- the display's edge would show and hide the taskbar. Edges only ever move inwards.
             local right = math.min(x + width, placed.x + placed.width)
             local bottom = math.min(y + height, placed.y + placed.height)
             x, y = math.max(x, placed.x), math.max(y, placed.y)
             width, height = right - x, bottom - y
         end
-        local moves = x ~= placed.x or y ~= placed.y
-        local resizes = width ~= placed.width or height ~= placed.height
-        local shrinking = width + height < (placed.width or math.huge) + (placed.height or math.huge)
-        if moves and shrinking then
-            window.setPosition(x, y)
-        end
-        if resizes then
-            window.setSize(width, height)
-        end
-        if moves and not shrinking then
-            window.setPosition(x, y)
+        if x ~= placed.x or y ~= placed.y or width ~= placed.width or height ~= placed.height then
+            window.setBounds(x, y, width, height)
         end
         placed.x, placed.y, placed.width, placed.height = x, y, width, height
     end
@@ -210,7 +198,6 @@ end
 -- in the last moment before the close).
 function WindowShow.restore(saved, closing)
     katsa.window.setOpacity(1)
-    katsa.window.setCoversTaskbar(true)
     katsa.app.setIcon()
     katsa.app.setTitle(saved.title)
     if closing then
