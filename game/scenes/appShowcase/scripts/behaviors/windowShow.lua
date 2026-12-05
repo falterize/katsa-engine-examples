@@ -52,9 +52,17 @@ function WindowShow.steps(show)
     -- final rectangle does (growing does the opposite); the other order made it stop covering the
     -- display for an instant on every frame, and Windows showed the taskbar each time.
     local placed = {}
-    local function place(x, y, width, height)
+    local function place(x, y, width, height, monotone)
         width, height = math.max(math.floor(width), 160), math.max(math.floor(height), 120)
         x, y = math.floor(x), math.floor(y)
+        if monotone and placed.x then
+            -- Rounding makes an edge wobble by a pixel while it moves slowly; each wobble across
+            -- the display's edge would show and hide the taskbar. Edges only ever move inwards.
+            local right = math.min(x + width, placed.x + placed.width)
+            local bottom = math.min(y + height, placed.y + placed.height)
+            x, y = math.max(x, placed.x), math.max(y, placed.y)
+            width, height = right - x, bottom - y
+        end
         local moves = x ~= placed.x or y ~= placed.y
         local resizes = width ~= placed.width or height ~= placed.height
         local shrinking = width + height < (placed.width or math.huge) + (placed.height or math.huge)
@@ -96,7 +104,8 @@ function WindowShow.steps(show)
                     Timeline.lerp(rect[1], small[1], t),
                     Timeline.lerp(rect[2], small[2], t),
                     Timeline.lerp(rect[3], small[3], t),
-                    Timeline.lerp(rect[4], small[4], t)
+                    Timeline.lerp(rect[4], small[4], t),
+                    true
                 )
             end,
         },
@@ -196,10 +205,16 @@ function WindowShow.save()
     }
 end
 
-function WindowShow.restore(saved)
+-- `closing` is true when the application is quitting: the window is about to vanish, so its size
+-- and mode stay as they are (putting the old rectangle back showed as a flash of a bigger window
+-- in the last moment before the close).
+function WindowShow.restore(saved, closing)
     katsa.window.setOpacity(1)
     katsa.app.setIcon()
     katsa.app.setTitle(saved.title)
+    if closing then
+        return
+    end
     katsa.window.setBorderless(saved.borderless)
     katsa.window.setSize(saved.width, saved.height)
     katsa.window.setPosition(saved.x, saved.y)

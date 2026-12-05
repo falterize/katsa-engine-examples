@@ -20,8 +20,7 @@ function Content.new(scene)
             self:start()
         end,
         quit = function()
-            self.closed = true
-            self.onQuit()
+            self:quit()
         end,
     })
     self.escapeWasDown = false
@@ -54,18 +53,23 @@ function Content:start()
             self.widgets.close.backgroundColor = { 1, 0.25, 0.25 }
         end,
         quit = function()
-            self.closed = true
-            self.onQuit()
+            self:quit()
         end,
     }))
     self.timeline:start()
+end
+
+-- Every way out (close button, Escape, the show's own fallback) ends here.
+function Content:quit()
+    self.closed = true
+    self.onQuit()
 end
 
 function Content:update(dt)
     self.scene.world:updateNodes(dt)
     local escape = katsa.keyboard.isDown('escape')
     if escape and not self.escapeWasDown then
-        self.onQuit()
+        self:quit()
     end
     self.escapeWasDown = escape
     if self.timeline then
@@ -74,7 +78,7 @@ function Content:update(dt)
 end
 
 function Content:release()
-    WindowShow.restore(self.saved)
+    WindowShow.restore(self.saved, self.closed)
 end
 
 return Content
