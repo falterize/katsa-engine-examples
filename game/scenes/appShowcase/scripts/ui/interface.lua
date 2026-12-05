@@ -7,7 +7,7 @@ local Interface = {}
 local CLOSE = { size = 36, margin = 8, top = 108 }
 
 local TEXT = 'Application info showcase\n\n'
-    .. 'Start shrinks this borderless fullscreen window into a small one.\n'
+    .. 'Start shrinks this fullscreen window into a small one.\n'
     .. 'Then its title, icon and data change quickly, it jumps and stretches,\n'
     .. 'fades in and out, and the pointer is taken to the close button.\n\n'
     .. 'Escape or the red button quits at any moment.'
@@ -53,10 +53,11 @@ function Interface.create(scene, callbacks)
     return widgets
 end
 
--- Centre of the close button in window units (the pointer is led there).
-function Interface.closeCenter()
-    local half = CLOSE.size / 2
-    return katsa.window.getWidth() - CLOSE.margin - half, CLOSE.top + half
+-- Centre of a node in window units (where a click on it must land), whatever the window size.
+function Interface.centerOf(node)
+    local x, y = node:getPixelPosition()
+    local width, height = node:getPixelSize()
+    return x + width / 2, y + height / 2
 end
 
 return Interface
