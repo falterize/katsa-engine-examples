@@ -11,8 +11,7 @@ local TEXT = 'Application info showcase\n\n'
     .. 'Then its title, icon and data change quickly, it jumps and stretches,\n'
     .. 'fades in and out, and the pointer is taken to the close button.\n\n'
     .. 'Escape or the red button quits at any moment.\n'
-    .. 'Overscan: the fullscreen window is 2 px wider than the display and clipped back (as Godot\n'
-    .. 'does) so Windows does not treat it as exclusive fullscreen: no black frame at the start.'
+    .. 'Overscan (before Start): 2 extra pixels on the full-display window, as in Godot.'
 
 -- Returns { readout, start, overscan, close } (nodes). `callbacks.start`, `callbacks.overscan` and
 -- `callbacks.quit` run on press.
@@ -39,7 +38,7 @@ function Interface.create(scene, callbacks)
         textColor = { 0.6, 0.9, 0.7 },
     }, card)
     widgets.start = ui:labelButton({
-        position = { 0.5, -90, 1, -62 },
+        position = { 1, -196, 1, -62 },
         size = { 0, 180, 0, 44 },
         text = 'Start',
         backgroundColor = { 0.1, 0.32, 0.45 },
@@ -47,7 +46,7 @@ function Interface.create(scene, callbacks)
     widgets.start:connect('press', callbacks.start)
     widgets.overscan = ui:labelButton({
         position = { 0, 16, 1, -62 },
-        size = { 0, 150, 0, 44 },
+        size = { 0, 210, 0, 44 },
         text = 'Overscan: off',
         backgroundColor = { 0.2, 0.2, 0.28 },
     }, card)
