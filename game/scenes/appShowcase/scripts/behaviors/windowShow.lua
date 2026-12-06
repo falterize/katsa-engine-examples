@@ -162,9 +162,13 @@ function WindowShow.steps(show)
                 end
                 pixels.stage = stage
                 local spec = PIXEL_STAGES[stage]
+                local width = spec.width or math.floor(pixels.width * spec.fraction)
                 window.setContentScale({
-                    width = spec.width or math.floor(pixels.width * spec.fraction),
+                    width = width,
                     height = spec.height or math.floor(pixels.height * spec.fraction),
+                    -- The layout keeps the size it has in the full window: the same screen is
+                    -- drawn in fewer pixels (a coarser picture), not laid out afresh in a tiny area.
+                    uiScale = width / pixels.width,
                     mode = 'viewport',
                     aspect = 'keep',
                     scaleMode = spec.scaleMode or 'fractional',
