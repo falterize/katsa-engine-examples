@@ -168,7 +168,7 @@ function WindowShow.steps(show)
                     height = spec.height or math.floor(pixels.height * spec.fraction),
                     -- The layout keeps the size it has in the full window: the same screen is
                     -- drawn in fewer pixels (a coarser picture), not laid out afresh in a tiny area.
-                    uiScale = width / pixels.width,
+                    layoutScale = width / pixels.width,
                     mode = 'viewport',
                     aspect = 'keep',
                     scaleMode = spec.scaleMode or 'fractional',
