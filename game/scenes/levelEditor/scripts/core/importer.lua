@@ -87,16 +87,19 @@ end
 
 -- Opens the system file dialog; falls back to the Assets tab when there is none.
 function Importer.dialog(state)
-    local paths, reason = katsa.system.openFileDialog({
-        title = 'Import assets into the level files',
-        multiple = true,
-        filters = {
-            { 'All files', '*' },
-            { 'Models', 'glb;gltf;obj;blend' },
-            { 'Images', 'png;jpg;jpeg;bmp;tga' },
-            { 'Audio', 'wav;ogg;mp3;flac' },
-        },
-    })
+    local paths, reason = katsa.window.fileDialogShow(
+        'Import assets into the level files',
+        '',
+        '',
+        false,
+        'openFiles',
+        {
+            '*; All files',
+            '*.glb, *.gltf, *.obj, *.blend ; Models',
+            '*.png, *.jpg, *.jpeg, *.bmp, *.tga ; Images',
+            '*.wav, *.ogg, *.mp3, *.flac ; Audio',
+        }
+    )
     if not paths then
         state:notify(tostring(reason or 'No file dialog here') .. ' - copy files into the level folder shown in Assets, or drop them on the window')
         state.panels.browser:openAssets()
