@@ -5,6 +5,8 @@ local Identities = require('scene.scripts.data.identities')
 local Interface = require('scene.scripts.ui.interface')
 local Timeline = require('scene.scripts.animation.timeline')
 local WindowShow = require('scene.scripts.behaviors.windowShow')
+local Backdrop = require('scene.scripts.builders.backdrop3D')
+local BounceWorld = require('scene.scripts.builders.bounceWorld')
 
 local Content = {}
 Content.__index = Content
@@ -15,6 +17,12 @@ function Content.new(scene)
     self.saved = WindowShow.save()
     self.desktop = WindowShow.fillDisplay()
     scene.world.environment.debug.gizmos.enabled = false
+    -- The 3D backdrop is not flown about: no touch joystick over the show.
+    scene.controls.joystick.blocked = true
+    self.backdrop = Backdrop.create(scene)
+    self.bounce = BounceWorld.create(scene)
+    self.ui = scene.root:find('World3D/World2D')
+    self.bounce:fit(self.ui.width, self.ui.height)
     self.widgets = Interface.create(scene, {
         start = function()
             self:start()
@@ -80,6 +88,8 @@ end
 
 function Content:update(dt)
     self.scene.world:updateNodes(dt)
+    self.backdrop:update(dt)
+    self.bounce:fit(self.ui.width, self.ui.height)
     local escape = katsa.keyboard.isDown('escape')
     if escape and not self.escapeWasDown then
         self:quit()
@@ -91,6 +101,8 @@ function Content:update(dt)
 end
 
 function Content:release()
+    self.bounce:release()
+    self.backdrop:release()
     WindowShow.restore(self.saved, self.closed)
 end
 
