@@ -60,14 +60,10 @@ function Bounce.create(scene)
     -- The scene steps the simulation itself (systems/simulation.lua), exactly once per frame.
     ui.autoUpdatePhysics = false
     self.width, self.height = 0, 0
-    -- The scene hears of every resize through its module list (after the 2D layer was fitted).
-    scene.moduleList = scene.moduleList or {}
-    scene.moduleList[#scene.moduleList + 1] = {
-        name = 'appShowcaseBounce',
-        resize = function()
-            self:fit(ui.width, ui.height)
-        end,
-    }
+    -- The 2D layer is fitted before the scene hears of a resize.
+    scene:onResize(function()
+        self:fit(ui.width, ui.height)
+    end)
     return self
 end
 
