@@ -103,29 +103,33 @@ function Bounce:spawn(width, height)
     end
 end
 
--- Lays the world out for a screen of `width` x `height` units (the 2D layer's own size).
-function Bounce:fit(width, height)
-    if width == self.width and height == self.height then
-        return
-    end
-    local first = self.width == 0
-    self.width, self.height = width, height
-    self.camera.referenceHeight = height
-    self.camera.position = { width / 2, -height / 2 }
-    self:buildBounds(width, height)
-    if first then
-        self:spawn(width, height)
-        return
-    end
-    -- Bodies the new bounds left outside are put back, still falling.
-    for _, item in ipairs(self.items) do
+-- A body that left the screen (the boundary is rebuilt while the window jumps about, and a fast
+-- body can pass through a wall that is not there for a step) is dropped back in from the top.
+function Bounce:rescue()
+    local width, height = self.width, self.height
+    for index, item in ipairs(self.items) do
         local x, y = item.position[1], -item.position[2]
-        local nx = math.max(20, math.min(width - 20, x))
-        local ny = math.max(20, math.min(height - FLOOR_HEIGHT - 30, y))
-        if nx ~= x or ny ~= y then
-            item.position = { nx, -ny }
+        if x < 0 or x > width or y < 0 or y > height then
+            item.position = { width * ((index * 0.137) % 0.8 + 0.1), -height * 0.12 }
+            item.velocity = { 0, 0 }
         end
     end
+end
+
+-- Lays the world out for a screen of `width` x `height` units (the 2D layer's own size); called
+-- every frame, it only acts when the size changed.
+function Bounce:fit(width, height)
+    if width ~= self.width or height ~= self.height then
+        local first = self.width == 0
+        self.width, self.height = width, height
+        self.camera.referenceHeight = height
+        self.camera.position = { width / 2, -height / 2 }
+        self:buildBounds(width, height)
+        if first then
+            self:spawn(width, height)
+        end
+    end
+    self:rescue()
 end
 
 function Bounce:release() end
