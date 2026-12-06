@@ -49,11 +49,15 @@ local function drawPanel(panel, time, fps, width, height)
     g.print(string.format('%d fps', fps), 10, height - 20)
 end
 
+-- Background of the main window: a dark tint the desktop shows through, or opaque (Y).
+Lab.TRANSPARENT = { 0.03, 0.04, 0.06, 0.35 }
+Lab.SOLID = { 0.03, 0.04, 0.06, 1 }
+
 function Lab.new(scene)
     local self = setmetatable({ scene = scene, time = 0, windows = {}, wasDown = {} }, Lab)
     local world = scene.world
     world.environment.debug.gizmos.enabled = false
-    scene.clearColor = { 0, 0, 0, 0 }
+    scene.clearColor = Lab.TRANSPARENT
     katsa.window.setTransparent(true)
     local ui = scene.root:find('World3D/World2D')
     local card = ui:container({
@@ -121,6 +125,8 @@ function Lab:update(dt)
     if self:pressed('y') then
         self.flat = not self.flat
         katsa.window.setTransparent(not self.flat)
+        -- The background decides what is seen: translucent when transparent, solid when not.
+        self.scene.clearColor = self.flat and Lab.SOLID or Lab.TRANSPARENT
     end
     if self:pressed('o') then
         self.free = not self.free
