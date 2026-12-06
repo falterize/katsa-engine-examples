@@ -8,6 +8,7 @@ Bounce.__index = Bounce
 local THICKNESS = 40
 local FLOOR_HEIGHT = 26
 local COUNT = 14
+local WATCH = 1.5 -- seconds the bodies are watched after a resize
 local GRAVITY = -627.84
 
 local function colorOf(index)
@@ -49,7 +50,7 @@ end
 
 function Bounce.create(scene)
     local ui = scene.root:find('World3D/World2D')
-    local self = setmetatable({ scene = scene, ui = ui, bounds = {}, items = {} }, Bounce)
+    local self = setmetatable({ scene = scene, ui = ui, bounds = {}, items = {}, watch = 0 }, Bounce)
     self.camera = ui:create('Camera2D', { name = 'BounceCamera', position = { 0, 0 }, zoom = 1 })
     self.physics = scene:createPhysics2D({
         units = 64,
@@ -59,6 +60,14 @@ function Bounce.create(scene)
     -- The scene steps the simulation itself (systems/simulation.lua), exactly once per frame.
     ui.autoUpdatePhysics = false
     self.width, self.height = 0, 0
+    -- The scene hears of every resize through its module list (after the 2D layer was fitted).
+    scene.moduleList = scene.moduleList or {}
+    scene.moduleList[#scene.moduleList + 1] = {
+        name = 'appShowcaseBounce',
+        resize = function()
+            self:fit(ui.width, ui.height)
+        end,
+    }
     return self
 end
 
@@ -105,7 +114,7 @@ end
 
 -- A body that left the screen (the boundary is rebuilt while the window jumps about, and a fast
 -- body can pass through a wall that is not there for a step) is dropped back in from the top.
-function Bounce:rescue()
+local function rescue(self)
     local width, height = self.width, self.height
     for index, item in ipairs(self.items) do
         local x, y = item.position[1], -item.position[2]
@@ -116,20 +125,29 @@ function Bounce:rescue()
     end
 end
 
--- Lays the world out for a screen of `width` x `height` units (the 2D layer's own size); called
--- every frame, it only acts when the size changed.
+-- Lays the world out for a screen of `width` x `height` units (the 2D layer's own size). It runs
+-- when the scene hears of a resize, not every frame.
 function Bounce:fit(width, height)
-    if width ~= self.width or height ~= self.height then
-        local first = self.width == 0
-        self.width, self.height = width, height
-        self.camera.referenceHeight = height
-        self.camera.position = { width / 2, -height / 2 }
-        self:buildBounds(width, height)
-        if first then
-            self:spawn(width, height)
-        end
+    if width == self.width and height == self.height then
+        return
     end
-    self:rescue()
+    local first = self.width == 0
+    self.width, self.height = width, height
+    self.camera.referenceHeight = height
+    self.camera.position = { width / 2, -height / 2 }
+    self:buildBounds(width, height)
+    if first then
+        self:spawn(width, height)
+    end
+    self.watch = WATCH
+end
+
+-- Only after a resize, for a short time, are the bodies checked against the screen.
+function Bounce:update(dt)
+    if self.watch > 0 then
+        self.watch = self.watch - dt
+        rescue(self)
+    end
 end
 
 function Bounce:release() end

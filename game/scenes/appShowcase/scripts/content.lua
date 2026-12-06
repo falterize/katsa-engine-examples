@@ -89,7 +89,7 @@ end
 function Content:update(dt)
     self.scene.world:updateNodes(dt)
     self.backdrop:update(dt)
-    self.bounce:fit(self.ui.width, self.ui.height)
+    self.bounce:update(dt)
     local escape = katsa.keyboard.isDown('escape')
     if escape and not self.escapeWasDown then
         self:quit()
