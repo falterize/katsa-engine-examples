@@ -7,6 +7,7 @@ local Timeline = require('scene.scripts.animation.timeline')
 local WindowShow = {}
 
 local SMALL = { 520, 320 } -- raw pixels
+local OVERSCAN = 2 -- pixels added to the width of the display-sized window (Godot's FS_TRANSP_BORDER)
 local TICK = 0.12 -- seconds between two identity changes
 
 local function centerOf(x, y, width, height)
@@ -84,6 +85,9 @@ function WindowShow.steps(show)
         {
             name = 'shrink',
             duration = 4,
+            enter = function()
+                window.setRegion() -- the overscan clip, if any, goes with the first resize
+            end,
             update = function(progress)
                 local t = Timeline.smooth(progress)
                 place(
@@ -195,6 +199,7 @@ end
 -- and mode stay as they are (putting the old rectangle back showed as a flash of a bigger window
 -- in the last moment before the close).
 function WindowShow.restore(saved, closing)
+    katsa.window.setRegion()
     katsa.window.setOpacity(1)
     katsa.app.setIcon()
     katsa.app.setTitle(saved.title)
@@ -214,19 +219,26 @@ end
 -- fullscreen switch (a black frame showed there). The system decides about the taskbar itself:
 -- hidden while the window fills the display, back as soon as it gets smaller. If the application
 -- began in fullscreen, the one switch happens here, when the scene opens. Returns the display
--- rectangle { x, y, width, height }.
-function WindowShow.fillDisplay()
+-- rectangle { x, y, width, height }. With `overscan` the window is two pixels wider than the display
+-- and clipped back to it (katsa.window.setRegion), which is how Godot keeps Windows from switching
+-- a display-sized window to exclusive fullscreen; the clip goes when the show starts to shrink it.
+function WindowShow.fillDisplay(overscan)
     local window = katsa.window
     local display = { window.getDisplayBounds(0) }
+    local extra = overscan and OVERSCAN or 0
+    window.setRegion()
     if window.getFullscreen() then
         -- SDL keeps the windowed rectangle set during fullscreen for the way out, but ignores the
         -- frame flag until fullscreen is over: rectangle, leave, drop the frame.
-        window.setBounds(display[1], display[2], display[3], display[4])
+        window.setBounds(display[1], display[2], display[3] + extra, display[4])
         window.setFullscreen(false)
         window.setBorderless(true)
     else
         window.setBorderless(true)
-        window.setBounds(display[1], display[2], display[3], display[4])
+        window.setBounds(display[1], display[2], display[3] + extra, display[4])
+    end
+    if extra > 0 then
+        window.setRegion(0, 0, display[3], display[4])
     end
     return display
 end

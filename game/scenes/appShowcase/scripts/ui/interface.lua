@@ -10,10 +10,12 @@ local TEXT = 'Application info showcase\n\n'
     .. 'Start shrinks this full-display window into a small one.\n'
     .. 'Then its title, icon and data change quickly, it jumps and stretches,\n'
     .. 'fades in and out, and the pointer is taken to the close button.\n\n'
-    .. 'Escape or the red button quits at any moment.'
+    .. 'Escape or the red button quits at any moment.\n'
+    .. 'Overscan: the fullscreen window is 2 px wider than the display and clipped back (as Godot\n'
+    .. 'does) so Windows does not treat it as exclusive fullscreen: no black frame at the start.'
 
--- Returns { readout = node, start = node, close = node }. `callbacks.start` and `callbacks.quit`
--- run on press.
+-- Returns { readout, start, overscan, close } (nodes). `callbacks.start`, `callbacks.overscan` and
+-- `callbacks.quit` run on press.
 function Interface.create(scene, callbacks)
     local ui = scene.root:find('World3D/World2D')
     local card = ui:container({
@@ -43,6 +45,13 @@ function Interface.create(scene, callbacks)
         backgroundColor = { 0.1, 0.32, 0.45 },
     }, card)
     widgets.start:connect('press', callbacks.start)
+    widgets.overscan = ui:labelButton({
+        position = { 0, 16, 1, -62 },
+        size = { 0, 150, 0, 44 },
+        text = 'Overscan: off',
+        backgroundColor = { 0.2, 0.2, 0.28 },
+    }, card)
+    widgets.overscan:connect('press', callbacks.overscan)
     widgets.close = ui:labelButton({
         position = { 1, -(CLOSE.size + CLOSE.margin), 0, CLOSE.top },
         size = { 0, CLOSE.size, 0, CLOSE.size },

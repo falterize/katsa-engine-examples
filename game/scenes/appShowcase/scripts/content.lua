@@ -19,12 +19,26 @@ function Content.new(scene)
         start = function()
             self:start()
         end,
+        overscan = function()
+            self:setOverscan(not self.overscan)
+        end,
         quit = function()
             self:quit()
         end,
     })
     self.escapeWasDown = false
     return self
+end
+
+-- Overscan on: the display-sized window is made two pixels wider and clipped back to the display,
+-- the way Godot's fullscreen window is, so the system does not treat it as exclusive fullscreen.
+function Content:setOverscan(enabled)
+    if self.timeline and self.timeline:isRunning() then
+        return
+    end
+    self.overscan = enabled
+    self.desktop = WindowShow.fillDisplay(enabled)
+    self.widgets.overscan.text = enabled and 'Overscan: on' or 'Overscan: off'
 end
 
 function Content:start()
