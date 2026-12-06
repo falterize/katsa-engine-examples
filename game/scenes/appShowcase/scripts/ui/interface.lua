@@ -9,7 +9,8 @@ local CLOSE = { size = 36, margin = 8, top = 108 }
 local TEXT = 'Application info showcase\n\n'
     .. 'Start shrinks this full-display window into a small one.\n'
     .. 'Then its title, icon and data change quickly, it jumps and stretches,\n'
-    .. 'fades in and out, and the pointer is taken to the close button.\n\n'
+    .. 'fades in and out, the game turns pixelated and back (it is drawn in a smaller size and\n'
+    .. 'scaled up, even as a 256x320 game), and the pointer is taken to the close button.\n\n'
     .. 'Escape or the red button quits at any moment.\n'
     .. 'Overscan (before Start): 2 extra pixels on the full-display window, as in Godot.'
 

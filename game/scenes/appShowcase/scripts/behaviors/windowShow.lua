@@ -7,7 +7,22 @@ local Timeline = require('scene.scripts.animation.timeline')
 local WindowShow = {}
 
 local SMALL = { 520, 320 } -- raw pixels
-local TICK = 0.12 -- seconds between two identity changes
+local TICK = 0.12
+-- The project's own size, as opposed to the window's: the game is drawn in a smaller size and
+-- scaled up (katsa.window.setContentScale, viewport mode). `fraction` is of the window size; the
+-- last stage is a portrait 256x320 game in the landscape window, bars at the sides.
+local PIXEL_STAGES = {
+    { fraction = 1 },
+    { fraction = 1 / 2 },
+    { fraction = 1 / 4 },
+    { fraction = 1 / 8 },
+    { fraction = 1 / 4 },
+    { fraction = 1 / 2 },
+    { width = 256, height = 320, scaleMode = 'integer' },
+    { width = 256, height = 320, scaleMode = 'integer' },
+    { fraction = 1 },
+}
+local STAGE_TIME = 0.55 -- seconds per stage (a stage makes a new canvas, so they are not continuous) -- seconds between two identity changes
 
 local function centerOf(x, y, width, height)
     return x + width / 2, y + height / 2
@@ -79,7 +94,7 @@ function WindowShow.steps(show)
         show.readout(identity)
     end
 
-    local mouseFrom
+    local mouseFrom, pixels
     return {
         {
             name = 'shrink',
@@ -131,6 +146,33 @@ function WindowShow.steps(show)
             end,
             leave = function()
                 window.setOpacity(1)
+            end,
+        },
+        {
+            name = 'pixels',
+            duration = #PIXEL_STAGES * STAGE_TIME,
+            enter = function()
+                pixels = { stage = 0, width = window.getSize() }
+                pixels.height = select(2, window.getSize())
+            end,
+            update = function(progress)
+                local stage = math.min(#PIXEL_STAGES, math.floor(progress * #PIXEL_STAGES) + 1)
+                if stage == pixels.stage then
+                    return
+                end
+                pixels.stage = stage
+                local spec = PIXEL_STAGES[stage]
+                window.setContentScale({
+                    width = spec.width or math.floor(pixels.width * spec.fraction),
+                    height = spec.height or math.floor(pixels.height * spec.fraction),
+                    mode = 'viewport',
+                    aspect = 'keep',
+                    scaleMode = spec.scaleMode or 'fractional',
+                    filter = 'nearest',
+                })
+            end,
+            leave = function()
+                WindowShow.clearContent()
             end,
         },
         {
@@ -197,8 +239,14 @@ end
 -- `closing` is true when the application is quitting: the window is about to vanish, so its size
 -- and mode stay as they are (putting the old rectangle back showed as a flash of a bigger window
 -- in the last moment before the close).
+-- Back to the window's own size as the game's size.
+function WindowShow.clearContent()
+    katsa.window.setContentScale({ width = 0, height = 0, mode = 'disabled', aspect = 'keep', scaleMode = 'fractional' })
+end
+
 function WindowShow.restore(saved, closing)
     katsa.window.setOverscan(0)
+    WindowShow.clearContent()
     katsa.window.setOpacity(1)
     katsa.app.setIcon()
     katsa.app.setTitle(saved.title)
