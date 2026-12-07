@@ -30,7 +30,7 @@ function Demo.new(scene)
             w[1],
             w[2],
             w[3],
-            { color = { 0.22, 0.32, 0.44, 1 } },
+            { color = { 0.22, 0.32, 0.44 } },
             { type = 'Static', friction = 0.7 }
         )
     end
@@ -65,7 +65,7 @@ function Demo:spawn()
             50 + math.cos(self.serial * 1.7) * 38,
         },
         { 12, 12, 12 },
-        { kind = kind, color = { 0.3 + (self.serial % 3) * 0.2, 0.65, 0.9, 1 } },
+        { kind = kind, color = { 0.3 + (self.serial % 3) * 0.2, 0.65, 0.9 } },
         { collider = collider, friction = 0.55, restitution = 0.15 }
     )
     self.items[#self.items + 1] = mesh

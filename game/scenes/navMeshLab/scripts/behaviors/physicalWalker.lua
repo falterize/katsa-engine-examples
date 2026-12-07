@@ -51,12 +51,7 @@ local function tint(root, color)
     for _, node in ipairs(root:getDescendants()) do
         if node:isA('Mesh3D') and node.color then
             local base = node.color
-            node.color = {
-                base[1] * (1 - TINT) + color[1] * TINT,
-                base[2] * (1 - TINT) + color[2] * TINT,
-                base[3] * (1 - TINT) + color[3] * TINT,
-                base[4] or 1,
-            }
+            node.color = { base[1] * (1 - TINT) + color[1] * TINT, base[2] * (1 - TINT) + color[2] * TINT, base[3] * (1 - TINT) + color[3] * TINT }
         end
     end
 end

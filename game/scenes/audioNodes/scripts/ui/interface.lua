@@ -31,7 +31,7 @@ function Interface.create(self)
     }, panel)
     ui:create(
         'UIStroke',
-        { target = 'Border', thickness = { 0, 2 }, color = { 0.25, 0.7, 0.95, 1 } },
+        { target = 'Border', thickness = { 0, 2 }, color = { 0.25, 0.7, 0.95 } },
         panel
     )
     local title = ui:text({
@@ -77,7 +77,7 @@ function Interface.create(self)
             textScaled = true,
             maxTextSize = 20,
             backgroundColor = { 0.12, 0.25, 0.34 },
-            backgroundTransparency = 1 - 1,
+            backgroundTransparency = 0,
         }, body)
         button:connect('press', function()
             self:choose(unpack(preset))
@@ -87,7 +87,7 @@ function Interface.create(self)
         ui:create('UICorner', { radius = { 0, 10 } }, button)
         ui:create(
             'UIStroke',
-            { target = 'Border', thickness = { 0, 1 }, color = { 0.3, 0.55, 0.65, 1 } },
+            { target = 'Border', thickness = { 0, 1 }, color = { 0.3, 0.55, 0.65 } },
             button
         )
     end
@@ -101,7 +101,7 @@ function Interface.create(self)
             textScaled = true,
             maxTextSize = 19,
             backgroundColor = { 0.12, 0.25, 0.34 },
-            backgroundTransparency = 1 - 1,
+            backgroundTransparency = 0,
         }, body)
         if callback then
             node:connect('press', callback)

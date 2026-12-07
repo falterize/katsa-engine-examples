@@ -8,7 +8,7 @@ local UiText = require('../core.uiText')
 
 local Catalog = {}
 
-local GREY = { 0.75, 0.76, 0.8, 1 }
+local GREY = { 0.75, 0.76, 0.8 }
 
 local function lifted(position, height)
     return { position[1], position[2] + height / 2, position[3] }
@@ -24,7 +24,7 @@ local function primitive(label, kind, size)
                 name = Clone.uniqueName(world, label),
                 position = lifted(position, size[2]),
                 size = { size[1], size[2], size[3] },
-                color = { GREY[1], GREY[2], GREY[3], 1 },
+                color = { GREY[1], GREY[2], GREY[3] },
             }
             local attributes
             if kind == 'cylinder' or kind == 'cone' then
@@ -60,7 +60,8 @@ local function volume(label, trigger)
         make = function(content, position)
             local ops, undo, world = content.ops, content.undo, content.world
             local name = Clone.uniqueName(world, label)
-            local color = trigger and { 0.2, 0.9, 0.45, 0.25 } or { 0.6, 0.6, 0.65, 0.35 }
+            local color = trigger and { 0.2, 0.9, 0.45 } or { 0.6, 0.6, 0.65 }
+            local transparency = trigger and 0.75 or 0.65
             undo:begin('Create ' .. label)
             local body = ops:create('Body3D', {
                 name = name,
@@ -68,7 +69,7 @@ local function volume(label, trigger)
                 position = lifted(position, 3),
             })
             ops:create('Collider3D', { name = name .. 'Collider', shape = 'Box', size = { 3, 3, 3 }, isTrigger = trigger }, body)
-            ops:create('Mesh3D', { name = name .. 'View', kind = 'cube', size = { 3, 3, 3 }, color = color }, body)
+            ops:create('Mesh3D', { name = name .. 'View', kind = 'cube', size = { 3, 3, 3 }, color = color, transparency = transparency }, body)
             undo:commit()
             content.selection:set({ body })
             return body
@@ -115,7 +116,7 @@ local function surfaceNode(group, label, class, extra, child, needsHost, text)
                     kind = 'cube',
                     position = lifted(position, 2),
                     size = { 2, 2, 2 },
-                    color = { GREY[1], GREY[2], GREY[3], 1 },
+                    color = { GREY[1], GREY[2], GREY[3] },
                 })
             end
             local properties = { name = Clone.uniqueName(world, label) }
@@ -158,7 +159,8 @@ function Catalog.items()
                     kind = 'capsule',
                     position = lifted(position, 1.8),
                     size = { 0.9, 0.9, 0.9 },
-                    color = { 0.2, 0.85, 0.35, 0.8 },
+                    color = { 0.2, 0.85, 0.35 },
+                    transparency = 0.2,
                 }, nil, { SpawnPoint = true })
             end,
         },

@@ -27,12 +27,7 @@ function Demo.new(scene)
         name = 'Speaker',
         position = { 0, 16, 25 },
         size = { 12, 24, 12 },
-        color = {
-            0.15,
-            0.6,
-            0.9,
-            1,
-        },
+        color = { 0.15, 0.6, 0.9 },
     })
     self.group = world:create('SoundGroup', { name = 'LabMix', volume = 0.8 })
     self.groupReverb = world:create(
@@ -76,12 +71,12 @@ function Demo.new(scene)
         text = 'NODE AUDIO',
         fontSize = 24,
         backgroundColor = { 0.08, 0.15, 0.22 },
-        backgroundTransparency = 1 - 1,
+        backgroundTransparency = 0,
     }, board)
     board.ui:create('UICorner', { radius = { 0, 12 } }, label)
     board.ui:create(
         'UIStroke',
-        { target = 'Border', color = { 0.2, 0.8, 1, 1 }, thickness = { 0, 2 } },
+        { target = 'Border', color = { 0.2, 0.8, 1 }, thickness = { 0, 2 } },
         label
     )
     board.ui:create('UIStroke', { target = 'Text', thickness = { 0, 1 } }, label)

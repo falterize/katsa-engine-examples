@@ -57,7 +57,7 @@ function Interaction.new(scene, world, walker, hotbar, camera, settings)
     self.outline = Mesh.create(scene.world, {
         name = 'Selection',
         geometry = outlineGeometry(),
-        color = { 0, 0, 0, 1 },
+        color = { 0, 0, 0 },
         visible = false,
     })
     return self

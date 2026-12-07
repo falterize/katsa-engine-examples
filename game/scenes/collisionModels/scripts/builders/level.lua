@@ -15,7 +15,7 @@ function CollisionModels.build(self, scene)
             'Pyramid.' .. label,
             { (i - 3) * 70, 0, 65 },
             { 32, 32, 32 },
-            { geometry = model.parts[1].geometry, color = { i / 5, 0.6, 1 - i / 6, 1 } }
+            { geometry = model.parts[1].geometry, color = { i / 5, 0.6, 1 - i / 6 } }
         )
         local body = scene.world:create('Body3D', {
             name = 'PyramidBody.' .. label,
@@ -47,7 +47,7 @@ function CollisionModels.build(self, scene)
                 'TestBall' .. i .. '.' .. n,
                 { (i - 3) * 70 + (n - 2) * 12, 100 + n * 25, 65 },
                 { 12, 12, 12 },
-                { kind = 'sphere', color = { 1, 0.7, 0.2, 1 } },
+                { kind = 'sphere', color = { 1, 0.7, 0.2 } },
                 { collider = { shape = 'Sphere', radius = 6 }, restitution = 0.35 }
             )
         end
@@ -67,7 +67,7 @@ function CollisionModels.build(self, scene)
             text = level:upper() .. ' COLLISION',
             fontSize = 22,
             backgroundColor = { 0.03, 0.08, 0.13 },
-            backgroundTransparency = 1 - 0.92,
+            backgroundTransparency = 0.08,
         }, board.ui.content)
     end
     local converted = Models.load('assets/models/examples/converted.glb', scene.resources)

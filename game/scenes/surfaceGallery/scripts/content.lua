@@ -28,7 +28,7 @@ function Demo.new(scene)
         position = { -55, 30, 40 },
         size = { 45, 55, 45 },
         rotation = { 0, -20, 0 },
-        color = { 0.25, 0.3, 0.4, 1 },
+        color = { 0.25, 0.3, 0.4 },
     })
     for _, face in ipairs({ 'Front', 'Back', 'Left', 'Right', 'Top', 'Bottom' }) do
         local panel = world:create('SurfaceUI', {
@@ -44,7 +44,7 @@ function Demo.new(scene)
         position = { 45, 32, 50 },
         rotation = { 0, -15, 0 },
         size = { 60, 40, 5 },
-        color = { 0.18, 0.24, 0.3, 1 },
+        color = { 0.18, 0.24, 0.3 },
     })
     local socket =
         world:create('Attachment3D', { name = 'SignSocket', position = { 0, 0, -4 } }, sign)
@@ -60,12 +60,7 @@ function Demo.new(scene)
         name = 'LitterTile',
         position = { 0, 0.5, 10 },
         size = { 42, 1, 30 },
-        color = {
-            0.35,
-            0.4,
-            0.45,
-            1,
-        },
+        color = { 0.35, 0.4, 0.45 },
     })
     self.litter = world:create('Decal3D', {
         size = { 0.75, 0, 0.75, 0 },
@@ -116,7 +111,7 @@ function Demo.new(scene)
         name = 'MovingSupport',
         position = { 35, 85, 120 },
         size = { 12, 12, 12 },
-        color = { 0.3, 0.8, 0.5, 1 },
+        color = { 0.3, 0.8, 0.5 },
     })
     local attachment = world:create(
         'Attachment3D',
@@ -144,7 +139,7 @@ function Demo.new(scene)
         position = { -105, 25, 100 },
         rotation = { 0, 15, 0 },
         size = { 64, 36, 6 },
-        color = { 0.04, 0.05, 0.07, 1 },
+        color = { 0.04, 0.05, 0.07 },
     })
     self.videoScreen = world:create('SurfaceUI', {
         name = 'VideoScreen',
@@ -168,18 +163,13 @@ function Demo.new(scene)
         name = 'ClickTarget',
         position = { 0, 18, 0 },
         size = { 24, 36, 24 },
-        color = {
-            0.8,
-            0.35,
-            0.12,
-            1,
-        },
+        color = { 0.8, 0.35, 0.12 },
     })
     self.detector =
         world:create('Button3D', { name = 'CubeClick', radius = 300 }, clickTarget)
     self.detector:connect('click', function()
         self.clicks = self.clicks + 1
-        clickTarget.color = { 0.2, 0.7, 0.4, 1 }
+        clickTarget.color = { 0.2, 0.7, 0.4 }
     end)
     self.attachment = attachment
     self.elapsed = 0

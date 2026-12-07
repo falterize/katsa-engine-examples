@@ -59,7 +59,7 @@ function Interface.create(self)
         max = 24,
         value = self.dayHour,
         backgroundColor = { 0.04, 0.1, 0.16 },
-        backgroundTransparency = 1 - 0.9,
+        backgroundTransparency = 0.1,
     }, self.toolbar)
     self.daySlider:connect('changed', function(value)
         self:setTimeOfDay(value)
@@ -82,7 +82,7 @@ function Interface.create(self)
         text = 'JUMP',
         fontSize = 24,
         backgroundColor = { 0.12, 0.3, 0.45 },
-        backgroundTransparency = 1 - 0.95,
+        backgroundTransparency = 0.05,
     }, ui.content)
     self.jumpButton:connect('press', function()
         scene.input:trigger('Jump')

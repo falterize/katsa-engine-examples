@@ -46,7 +46,7 @@ function Lab.new(scene)
         name = 'Heartbeat',
         kind = 'cube',
         size = { 3, 3, 3 },
-        color = { 0.9, 0.5, 0.2, 1 },
+        color = { 0.9, 0.5, 0.2 },
         position = { 0, 0, 0 },
     })
     -- The Actor node: `workers` threads run the script; requests go to the least busy one.

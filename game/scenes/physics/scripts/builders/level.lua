@@ -11,7 +11,7 @@ function PhysicsExample.build(self, scene)
                 'Stack' .. x .. '.' .. y,
                 { (x - 2.5) * 22, y * 22, 70 },
                 { 20, 20, 20 },
-                { color = { 0.2 + x * 0.15, 0.4, y / 5, 1 } },
+                { color = { 0.2 + x * 0.15, 0.4, y / 5 } },
                 {
                     density = 1 + x,
                     friction = 0.45,
@@ -27,7 +27,7 @@ function PhysicsExample.build(self, scene)
         'Ball',
         { -65, 95, 25 },
         { 28, 28, 28 },
-        { kind = 'sphere', color = { 1, 0.5, 0.15, 1 } },
+        { kind = 'sphere', color = { 1, 0.5, 0.15 } },
         {
             collider = { shape = 'Sphere', radius = 14 },
             density = 1,
@@ -40,7 +40,7 @@ function PhysicsExample.build(self, scene)
         'Capsule',
         { 70, 90, 30 },
         { 20, 20, 20 },
-        { kind = 'capsule', color = { 0.3, 0.8, 1, 1 } },
+        { kind = 'capsule', color = { 0.3, 0.8, 1 } },
         { collider = { height = 20, shape = 'Capsule', radius = 10 }, density = 2, friction = 0.6 }
     )
     local anchor = object.create(
@@ -48,7 +48,7 @@ function PhysicsExample.build(self, scene)
         'Anchor',
         { -100, 100, 130 },
         { 12, 12, 12 },
-        { color = { 1, 0.8, 0.1, 1 } },
+        { color = { 1, 0.8, 0.1 } },
         { type = 'Static' }
     )
     local weight = object.create(
@@ -56,7 +56,7 @@ function PhysicsExample.build(self, scene)
         'Pendulum',
         { -100, 45, 130 },
         { 24, 24, 24 },
-        { color = { 0.8, 0.2, 0.3, 1 } },
+        { color = { 0.8, 0.2, 0.3 } },
         { velocity = { 35, 0, 0 } }
     )
     scene.physics:createJoint(
@@ -85,7 +85,7 @@ function PhysicsExample.build(self, scene)
         name = 'IndependentVisual',
         kind = 'sphere',
         size = { 16, 16, 16 },
-        color = { 0.9, 0.45, 0.15, 1 },
+        color = { 0.9, 0.45, 0.15 },
     }, self.independentBody)
     local trigger = world:create('Body3D', {
         name = 'TriggerVolume',
@@ -98,18 +98,18 @@ function PhysicsExample.build(self, scene)
     local indicator = Mesh.create(world, {
         name = 'TriggerVisual',
         size = { 44, 14, 44 },
-        color = { 0.2, 0.65, 0.9, 1 },
+        color = { 0.2, 0.65, 0.9 },
         transparency = 0.7,
         castShadow = false,
     }, trigger)
     trigger:connect('triggerEnter', function(other)
         if other == self.independentBody then
-            indicator.color = { 0.2, 1, 0.25, 1 }
+            indicator.color = { 0.2, 1, 0.25 }
         end
     end)
     trigger:connect('triggerExit', function(other)
         if other == self.independentBody then
-            indicator.color = { 0.2, 0.65, 0.9, 1 }
+            indicator.color = { 0.2, 0.65, 0.9 }
         end
     end)
 end

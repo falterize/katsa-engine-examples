@@ -11,16 +11,19 @@ Gizmo.__index = Gizmo
 
 Gizmo.PIXELS = 120 -- gizmo radius on screen
 
+-- The plane handles are translucent.
+local PLANE_TRANSPARENCY = { xy = 0.45, yz = 0.45, xz = 0.45 }
+
 local COLORS = {
-    x = { 0.9, 0.22, 0.22, 1 },
-    y = { 0.3, 0.8, 0.3, 1 },
-    z = { 0.28, 0.45, 0.95, 1 },
-    xy = { 0.28, 0.45, 0.95, 0.55 },
-    yz = { 0.9, 0.22, 0.22, 0.55 },
-    xz = { 0.3, 0.8, 0.3, 0.55 },
-    all = { 0.9, 0.9, 0.9, 1 },
+    x = { 0.9, 0.22, 0.22 },
+    y = { 0.3, 0.8, 0.3 },
+    z = { 0.28, 0.45, 0.95 },
+    xy = { 0.28, 0.45, 0.95 },
+    yz = { 0.9, 0.22, 0.22 },
+    xz = { 0.3, 0.8, 0.3 },
+    all = { 0.9, 0.9, 0.9 },
 }
-local HOT = { 1, 0.95, 0.35, 1 }
+local HOT = { 1, 0.95, 0.35 }
 local AXIS = { { 1, 0, 0 }, { 0, 1, 0 }, { 0, 0, 1 } }
 local NAMES = { 'x', 'y', 'z' }
 
@@ -70,6 +73,7 @@ function Gizmo.new(world)
                 name = 'Gizmo' .. tool .. name,
                 geometry = Geometry.mesh(build(tool, name)),
                 color = COLORS[name],
+                transparency = PLANE_TRANSPARENCY[name],
                 lightInfluence = 0,
                 canQuery = false,
                 castShadow = false,

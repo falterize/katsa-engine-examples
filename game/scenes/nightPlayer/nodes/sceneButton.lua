@@ -1,7 +1,7 @@
 local SceneButton = { base = 'Mesh3D' }
 
 function SceneButton.initialize(self)
-    self.color = self.color or { 0.95, 0.3, 0.2, 1 }
+    self.color = self.color or { 0.95, 0.3, 0.2 }
 end
 
 function SceneButton:bindPhysics(physics, player, manager, factory, zone)

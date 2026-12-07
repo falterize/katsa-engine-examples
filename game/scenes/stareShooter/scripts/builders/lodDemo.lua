@@ -22,9 +22,9 @@ LodDemo.maxReach = 120
 
 -- Crown detail per level: sphere segments and rings, and a tint.
 local LEVELS = {
-    { segments = 28, rings = 18, color = { 0.18, 0.62, 0.22, 1 } },
-    { segments = 10, rings = 6, color = { 0.78, 0.82, 0.2, 1 } },
-    { segments = 5, rings = 3, color = { 0.92, 0.5, 0.14, 1 } },
+    { segments = 28, rings = 18, color = { 0.18, 0.62, 0.22 } },
+    { segments = 10, rings = 6, color = { 0.78, 0.82, 0.2 } },
+    { segments = 5, rings = 3, color = { 0.92, 0.5, 0.14 } },
 }
 local ROWS = {
     { name = 'Hard', title = 'Hard switch', x = -7, fadeTime = 0 },
@@ -49,7 +49,7 @@ local function level(world, name, index, crowns, parent)
         name = name .. 'Trunk',
         size = { 0.45, 1.8, 0.45 },
         position = { 0, 0.9, 0 },
-        color = { 0.4, 0.26, 0.14, 1 },
+        color = { 0.4, 0.26, 0.14 },
         castShadow = index == 1,
     }, node)
     Mesh.create(world, {

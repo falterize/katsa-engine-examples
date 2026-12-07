@@ -44,7 +44,7 @@ function Lab.new(scene)
         name = 'Ball',
         kind = 'sphere',
         size = { 1, 1, 1 },
-        color = { 1, 0.3, 0.2, 1 },
+        color = { 1, 0.3, 0.2 },
         position = { -6, 2, 0 },
     })
     self.single = world:create('Trail3D', {
@@ -63,7 +63,7 @@ function Lab.new(scene)
     Mesh.create(world, {
         name = 'BladeMesh',
         size = { 0.15, 3.2, 0.15 },
-        color = { 0.8, 0.85, 0.95, 1 },
+        color = { 0.8, 0.85, 0.95 },
         position = { 0, 1.6, 0 },
     }, self.blade)
     local tip = world:create('Node3D', { name = 'Tip', position = { 0, 3.2, 0 } }, self.blade)
@@ -82,8 +82,8 @@ function Lab.new(scene)
     })
 
     -- Beam: curved, texture repeats every 2 units and scrolls.
-    local a = post(world, 'PostA', { -8, 4, -6 }, { 0.3, 0.6, 1, 1 })
-    local b = post(world, 'PostB', { 8, 4, -6 }, { 0.3, 0.6, 1, 1 })
+    local a = post(world, 'PostA', { -8, 4, -6 }, { 0.3, 0.6, 1 })
+    local b = post(world, 'PostB', { 8, 4, -6 }, { 0.3, 0.6, 1 })
     -- The curve leaves along each node's X axis: turn the posts so it bows upward.
     a.rotation = { 0, 0, 90 }
     b.rotation = { 0, 0, 90 }

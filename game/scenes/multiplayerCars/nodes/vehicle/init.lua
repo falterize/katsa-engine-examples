@@ -20,7 +20,7 @@ local Car = {
 function Car.initialize(self)
     self.car = Model.new(self.carConfig, self.ground)
     self.dents = Deformation.new()
-    self.color = self.color or { 0.9, 0.25, 0.2, 1 }
+    self.color = self.color or { 0.9, 0.25, 0.2 }
 end
 
 -- Copies the simulated pose onto the visual node: position, yaw and spring tilt.

@@ -9,7 +9,7 @@ function FlyingAudio.build(self, scene)
         'FlyingSpeaker',
         { 0, 65, 80 },
         { 24, 24, 24 },
-        { color = { 0.2, 0.85, 1, 1 } },
+        { color = { 0.2, 0.85, 1 } },
         { type = 'Kinematic', collider = { shape = 'Sphere', radius = 12 } }
     )
     self.emitter = self.flying:attachment({ name = 'StereoEmitter', position = { 0, 8, 0 } })
@@ -38,7 +38,7 @@ function FlyingAudio.build(self, scene)
         text = 'MOVING STEREO EMITTER\nFull volume 35 / silent 260',
         fontSize = 23,
         backgroundColor = { 0.05, 0.15, 0.22 },
-        backgroundTransparency = 1 - 0.9,
+        backgroundTransparency = 0.1,
     }, self.board.ui.content)
 end
 

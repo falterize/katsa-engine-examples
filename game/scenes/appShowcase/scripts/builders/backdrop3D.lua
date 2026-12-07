@@ -33,18 +33,13 @@ function Backdrop.create(scene)
     for x = -3, 3 do
         for z = -3, 3 do
             local shade = (x + z) % 2 == 0 and 0.2 or 0.12
-            solid(scene, 'Tile' .. x .. '_' .. z, 'cube', { x * 4, -1, z * 4 }, { 4, 0.4, 4 }, { shade, shade + 0.04, shade + 0.1, 1 })
+            solid(scene, 'Tile' .. x .. '_' .. z, 'cube', { x * 4, -1, z * 4 }, { 4, 0.4, 4 }, { shade, shade + 0.04, shade + 0.1 })
         end
     end
-    solid(scene, 'Pillar', 'cube', { 0, 2, 0 }, { 1.6, 6, 1.6 }, { 0.85, 0.85, 0.9, 1 })
+    solid(scene, 'Pillar', 'cube', { 0, 2, 0 }, { 1.6, 6, 1.6 }, { 0.85, 0.85, 0.9 })
     for index = 1, SOLIDS do
         local hue = index / SOLIDS
-        local color = {
-            0.5 + 0.5 * math.sin(hue * 6.28),
-            0.5 + 0.5 * math.sin(hue * 6.28 + 2.1),
-            0.5 + 0.5 * math.sin(hue * 6.28 + 4.2),
-            1,
-        }
+        local color = { 0.5 + 0.5 * math.sin(hue * 6.28), 0.5 + 0.5 * math.sin(hue * 6.28 + 2.1), 0.5 + 0.5 * math.sin(hue * 6.28 + 4.2) }
         self.solids[index] = solid(scene, 'Solid' .. index, index % 2 == 0 and 'sphere' or 'cube', { 0, 1, 0 }, { 2, 2, 2 }, color)
     end
     self:update(0)

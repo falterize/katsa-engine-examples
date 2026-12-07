@@ -15,10 +15,10 @@ end
 
 function Assign.color(node, color)
     local current = node.color
-    if current and current[1] == color[1] and current[2] == color[2] and current[3] == color[3] and current[4] == color[4] then
+    if current and current[1] == color[1] and current[2] == color[2] and current[3] == color[3] then
         return false
     end
-    node.color = { color[1], color[2], color[3], color[4] }
+    node.color = { color[1], color[2], color[3] }
     return true
 end
 

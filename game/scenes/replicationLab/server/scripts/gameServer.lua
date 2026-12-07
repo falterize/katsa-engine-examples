@@ -58,7 +58,7 @@ function GameServer:buildPlatform()
         name = 'Platform',
         position = { 0, 0.2, 14 },
         size = { 6, 0.4, 6 },
-        color = { 0.27, 0.63, 0.86, 1 },
+        color = { 0.27, 0.63, 0.86 },
         replicated = true,
         replicatedProperties = { 'position', 'size', 'color' },
     })

@@ -49,7 +49,8 @@ function Scene.new(scene)
         name = 'Glass',
         position = { 0, 2, 5 },
         size = { 18, 24, 1 },
-        color = { 0.3, 0.7, 1, 0.3 },
+        color = { 0.3, 0.7, 1 },
+        transparency = 0.7,
         blend = true,
     })
     local b = require('source.engine.ui.spatial.billboard').new(scene.world, {
@@ -68,7 +69,7 @@ function Scene.new(scene)
             size = { 0, 360, 0, 100 },
 
             backgroundColor = { 0.15, 0.25, 0.4 },
-            backgroundTransparency = 1 - 1,
+            backgroundTransparency = 0,
             text = 'ANIMATED GLB\nTap to play spatial stereo',
             fontSize = 26,
         }, b.ui.content)

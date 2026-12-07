@@ -157,7 +157,7 @@ function Lab.new(scene)
             name = name .. 'Stand',
             position = { (i - 3) * 60, 2, 80 },
             size = { 20, 4, 20 },
-            color = { 0.2, 0.35, 0.5, 1 },
+            color = { 0.2, 0.35, 0.5 },
         })
     end
     self.selected = 1

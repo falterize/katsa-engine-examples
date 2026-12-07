@@ -47,7 +47,7 @@ function Rounds:spawnCoins(points)
             kind = 'sphere',
             position = position,
             size = { 0.7, 0.7, 0.7 },
-            color = { 1, 0.8, 0.16, 1 },
+            color = { 1, 0.8, 0.16 },
             replicated = true,
             replicatedProperties = { 'kind', 'position', 'size', 'color' },
         }, self.coinFolder)

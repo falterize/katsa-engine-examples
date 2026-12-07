@@ -54,12 +54,7 @@ function Lab.new(scene)
         Mesh.create(scene.world, {
             name = 'HandToolVisual',
             size = { 4, 12, 4 },
-            color = {
-                1,
-                0.45,
-                0.08,
-                1,
-            },
+            color = { 1, 0.45, 0.08 },
         }, self.attachment)
         self.sparks = scene.world:create('ParticleEmitter3D', {
             name = 'HandSparks',

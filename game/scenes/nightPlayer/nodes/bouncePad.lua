@@ -11,7 +11,7 @@ function BouncePad.initialize(self)
     self:onDestroy(function()
         self.pendingLaunch = nil
     end)
-    self.color = self.color or { 0.2, 0.85, 0.4, 1 }
+    self.color = self.color or { 0.2, 0.85, 0.4 }
 end
 
 function BouncePad:bindPhysics(physics, player)

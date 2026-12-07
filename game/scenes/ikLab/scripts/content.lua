@@ -67,14 +67,14 @@ function Lab.new(scene)
         name = 'IKBall',
         kind = 'sphere',
         size = { 0.4 * reach, 0.4 * reach, 0.4 * reach },
-        color = { 1, 0.25, 0.2, 1 },
+        color = { 1, 0.25, 0.2 },
         position = self.center,
     })
     local function hint(name, shoulder, side)
         return Mesh.create(world, {
             name = name,
             size = { 0.1 * reach, 0.1 * reach, 0.1 * reach },
-            color = { 0.9, 0.85, 0.2, 1 },
+            color = { 0.9, 0.85, 0.2 },
             position = {
                 shoulder[1] + side * outward * 0.9 * reach,
                 shoulder[2] - 0.7 * reach,
@@ -88,7 +88,7 @@ function Lab.new(scene)
         name = 'LookTarget',
         kind = 'sphere',
         size = { 0.05 * reach, 0.05 * reach, 0.05 * reach },
-        color = { 1, 1, 1, 1 },
+        color = { 1, 1, 1 },
         position = self.center,
     })
 

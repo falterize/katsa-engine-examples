@@ -36,10 +36,10 @@ function Level.create(scene)
         name = 'Ground',
         position = { 0, -0.25, 0 },
         size = { 300, 0.5, 300 },
-        color = { 0.55, 0.72, 0.5, 1 },
+        color = { 0.55, 0.72, 0.5 },
         surfaceAppearance = { colorMap = 'stone', roughness = 1 },
     })
-    area(world, 'Lobby', Arena.lobby, Arena.lobbyRadius, { 0.5, 0.68, 0.9, 1 })
+    area(world, 'Lobby', Arena.lobby, Arena.lobbyRadius, { 0.5, 0.68, 0.9 })
     -- A boundary for the local character; the server checks the pose it reports.
     local boundary = world:create('Body3D', {
         name = 'WorldBoundary',

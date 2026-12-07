@@ -112,7 +112,7 @@ end
 function ColorPicker:refresh()
     self:paintBar()
     local r, g, b = hsvToRgb(self.h, self.s, self.v)
-    self.swatch.backgroundColor = { r, g, b, 1 }
+    self.swatch.backgroundColor = { r, g, b }
     self.readout.text = ('%d, %d, %d'):format(r * 255 + 0.5, g * 255 + 0.5, b * 255 + 0.5)
     local half = WHEEL / 2
     local angle = self.h * 2 * math.pi
@@ -164,13 +164,13 @@ function ColorPicker:show(row, x, y)
     }, self.window)
     self.marker = Kit.make(ui, 'Frame', {
         size = { 0, 10, 0, 10 },
-        backgroundColor = { 1, 1, 1, 1 },
+        backgroundColor = { 1, 1, 1 },
         interactable = false,
         zIndex = 3,
     }, self.window)
     self.barMarker = Kit.make(ui, 'Frame', {
         size = { 0, 4, 0, BAR + 4 },
-        backgroundColor = { 1, 1, 1, 1 },
+        backgroundColor = { 1, 1, 1 },
         interactable = false,
         zIndex = 3,
     }, self.window)

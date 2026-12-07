@@ -64,7 +64,7 @@ function Lab.new(scene)
         size = { 1, 1, 1 },
         visible = false,
         doubleSided = true,
-        color = { 0.2, 0.8, 0.9, 1 },
+        color = { 0.2, 0.8, 0.9 },
         lightInfluence = 0,
     })
     return self

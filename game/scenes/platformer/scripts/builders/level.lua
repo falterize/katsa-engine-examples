@@ -61,11 +61,7 @@ function L.build(lab)
         name = 'MaterialMixColumn',
         position = { -45, 22, -10 },
         size = { 16, 44, 16 },
-        color = {
-            1,
-            1,
-            1,
-        },
+        color = { 1, 1, 1 },
     })
     lab.materialA =
         world:create('SurfaceAppearance3D', { name = 'StoneSurface', colorMap = 'stone' }, mix)

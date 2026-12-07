@@ -25,19 +25,14 @@ function Preview.create(scene, frame, name)
         name = 'PreviewFloor',
         position = { 0, -8, 35 },
         size = { 160, 4, 180 },
-        color = { 0.5, 0.65, 0.8, 1 },
+        color = { 0.5, 0.65, 0.8 },
         surfaceAppearance = { colorMap = 'stone' },
     })
     Mesh.create(root, {
         name = 'Stripe',
         position = { -32, 15, 45 },
         size = { 8, 40, 8 },
-        color = {
-            1,
-            0.35,
-            0.08,
-            1,
-        },
+        color = { 1, 0.35, 0.08 },
     })
     world:registerNodeType('PreviewSpin', {
         base = 'Node',

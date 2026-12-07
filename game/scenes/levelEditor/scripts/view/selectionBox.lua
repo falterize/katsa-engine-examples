@@ -51,7 +51,7 @@ function SelectionBox.new(world, parent, index)
     self.node = world:create('Mesh3D', {
         name = 'EditorSelection' .. (index or 1),
         geometry = geometry(),
-        color = { 1, 0.62, 0.1, 1 },
+        color = { 1, 0.62, 0.1 },
         lightInfluence = 0,
         canQuery = false,
         castShadow = false,

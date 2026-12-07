@@ -148,7 +148,8 @@ local SCALARS = {
     glass = { roughness = 0.04, metalness = 0 },
 }
 -- Glass: nearly clear, a faint cool tint. Alpha is the mesh opacity of the Blend mode.
-local GLASS_COLOR = { 0.55, 0.68, 0.78, 0.18 }
+local GLASS_COLOR = { 0.55, 0.68, 0.78 }
+local GLASS_TRANSPARENCY = 0.82
 local GLASS = {
     Body_Glass = true, Windshield = true, Rear_Glass = true, Glass_Driver = true,
     Glass_Passenger = true,
@@ -232,6 +233,7 @@ function CarModel.create(scene, root, netId, color)
                 name = 'Car' .. label,
                 geometry = part.geometry,
                 color = PAINT[name] and color or (GLASS[name] and GLASS_COLOR or m.color),
+                transparency = GLASS[name] and not PAINT[name] and GLASS_TRANSPARENCY or m.transparency,
                 blend = m.blend or GLASS[name],
                 alphaCutoff = m.alphaCutoff,
                 doubleSided = m.doubleSided,

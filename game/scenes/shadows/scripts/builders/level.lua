@@ -31,7 +31,7 @@ function Shadows.build(self, scene)
         'ShadowCaster',
         { 0, 25, 55 },
         { 32, 50, 32 },
-        { color = { 0.35, 0.65, 1, 1 } },
+        { color = { 0.35, 0.65, 1 } },
         { type = 'Kinematic' }
     )
     object.create(

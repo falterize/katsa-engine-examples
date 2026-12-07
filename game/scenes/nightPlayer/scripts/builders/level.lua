@@ -44,7 +44,7 @@ function NightPlayer.build(self, scene)
         'Player',
         { 0, 18, -60 },
         { 16, 16, 16 },
-        { kind = 'capsule', layerGroup = 'Player', color = { 0.25, 0.65, 1, 1 } },
+        { kind = 'capsule', layerGroup = 'Player', color = { 0.25, 0.65, 1 } },
         {
             collider = { height = 16, shape = 'Capsule', radius = 8 },
             density = 3,
@@ -129,14 +129,14 @@ function NightPlayer.build(self, scene)
             text = data[2],
             fontSize = 22,
             backgroundColor = { 0.04, 0.08, 0.14 },
-            backgroundTransparency = 1 - 0.9,
+            backgroundTransparency = 0.1,
         }, label.ui.content)
     end
     self.interactCube = Mesh.create(scene.world, {
         name = 'InteractLamp',
         position = { 0, 45, 35 },
         size = { 16, 16, 16 },
-        color = { 1, 0.45, 0.1, 1 },
+        color = { 1, 0.45, 0.1 },
         lightInfluence = 0,
     })
     local detector = scene.world:create(

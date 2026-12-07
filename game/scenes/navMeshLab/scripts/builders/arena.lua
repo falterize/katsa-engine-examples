@@ -39,10 +39,10 @@ function Arena.build(world)
         surfaceAppearance = { colorMap = 'stone' },
     }, floor)
     for index, w in ipairs(Arena.WALLS) do
-        Arena.box(world, 'Wall' .. index, { w[1], 1.5, w[2] }, { w[3], 3, w[4] }, { 0.55, 0.5, 0.45, 1 })
+        Arena.box(world, 'Wall' .. index, { w[1], 1.5, w[2] }, { w[3], 3, w[4] }, { 0.55, 0.5, 0.45 })
     end
     local half = Arena.CURB_HEIGHT / 2
-    local color = { 0.75, 0.7, 0.55, 1 }
+    local color = { 0.75, 0.7, 0.55 }
     -- Two curbs across the walkers' start line leave a gap in the middle (where the pillar slides).
     Arena.box(world, 'CurbWest', { -26, half, -17 }, { 28, Arena.CURB_HEIGHT, 1 }, color)
     Arena.box(world, 'CurbEast', { 26, half, -17 }, { 28, Arena.CURB_HEIGHT, 1 }, color)

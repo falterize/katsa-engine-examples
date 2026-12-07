@@ -6,10 +6,10 @@ local Geometry = require('source.engine.graphics.geometry.primitives')
 local Grid = {}
 Grid.__index = Grid
 
-local MINOR = { 0.45, 0.47, 0.5, 1 }
-local MAJOR = { 0.7, 0.72, 0.76, 1 }
-local AXIS_X = { 0.9, 0.25, 0.25, 1 }
-local AXIS_Z = { 0.3, 0.45, 0.95, 1 }
+local MINOR = { 0.45, 0.47, 0.5 }
+local MAJOR = { 0.7, 0.72, 0.76 }
+local AXIS_X = { 0.9, 0.25, 0.25 }
+local AXIS_Z = { 0.3, 0.45, 0.95 }
 
 -- Vertex format of the engine's meshes: x y z u v nx ny nz.
 local function quad(vertices, x0, z0, x1, z1)

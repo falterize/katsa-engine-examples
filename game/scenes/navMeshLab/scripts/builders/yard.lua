@@ -18,8 +18,8 @@ Yard.POINTS = {
 }
 
 function Yard.build(world)
-    local color = { 0.6, 0.62, 0.7, 1 }
-    Arena.box(world, 'YardCurb', { 27.5, Arena.CURB_HEIGHT / 2, 8 }, { 25, Arena.CURB_HEIGHT, 1 }, { 0.75, 0.7, 0.55, 1 })
+    local color = { 0.6, 0.62, 0.7 }
+    Arena.box(world, 'YardCurb', { 27.5, Arena.CURB_HEIGHT / 2, 8 }, { 25, Arena.CURB_HEIGHT, 1 }, { 0.75, 0.7, 0.55 })
     Arena.box(world, 'Platform', { 30, 1, 24 }, { 8, 2, 8 }, color)
     -- Ten steps of 0.2 rising toward the platform's west face (a physical body climbs them).
     for step = 1, 10 do
@@ -42,7 +42,8 @@ function Yard.build(world)
     Mesh.create(world, {
         name = 'PondVisual',
         size = { 6, 0.06, 6 },
-        color = { 0.15, 0.4, 0.85, 0.7 },
+        color = { 0.15, 0.4, 0.85 },
+        transparency = 0.3,
         position = { 28, 0.04, 36 },
     })
     world:create('NavArea3D', { name = 'Pond', area = 'water', size = { 6, 3, 6 }, position = { 28, 0, 36 } })

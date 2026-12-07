@@ -44,7 +44,7 @@ function Interface.create(self)
 
         length = 640,
         backgroundColor = { 0.04, 0.08, 0.14 },
-        backgroundTransparency = 1 - 0.92,
+        backgroundTransparency = 0.08,
     }, ui.content)
     require('source.engine.ui.widgets.collapsible').create(
         scene,
@@ -61,7 +61,7 @@ function Interface.create(self)
             text = 'Node property ' .. i,
             fontSize = 22,
             backgroundColor = { 0.1, 0.25, 0.35 },
-            backgroundTransparency = 1 - 1,
+            backgroundTransparency = 0,
         }, panel)
         row:connect('press', function(n)
             n.text = 'Pressed ' .. i

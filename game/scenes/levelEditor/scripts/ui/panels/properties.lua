@@ -183,7 +183,7 @@ function Panel:rebuild()
                         position = { 0.4, 0, 0, y },
                         size = { 0, 22, 0, ROW - 2 },
                         text = '',
-                        backgroundColor = { c[1] / scale, c[2] / scale, c[3] / scale, 1 },
+                        backgroundColor = { c[1] / scale, c[2] / scale, c[3] / scale },
                     }, self.scroll, 'swatch'))
                     button:connect('press', function()
                         local x, py = button:getAbsolutePosition()

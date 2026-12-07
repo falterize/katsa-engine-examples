@@ -62,7 +62,7 @@ function Interface.create(self)
         Mesh.create(scene.world, {
             name = 'TestDropVisual' .. self.dropCount,
             size = { 6, 6, 6 },
-            color = { 1, 0.15, 0.15, 1 },
+            color = { 1, 0.15, 0.15 },
         }, body)
     end)
     button('Surface material ON / OFF', function()

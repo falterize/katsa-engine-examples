@@ -39,7 +39,7 @@ function BillboardDemo.build(scene)
         { 170, 85 },
         'Screen',
         true,
-        { 32 / 255, 68 / 255, 100 / 255, 1 },
+        { 32 / 255, 68 / 255, 100 / 255 },
         'SCREEN SIZE',
         'Constant screen size'
     )
@@ -49,7 +49,7 @@ function BillboardDemo.build(scene)
         { 50, 25 },
         'World3D',
         true,
-        { 72 / 255, 45 / 255, 110 / 255, 1 },
+        { 72 / 255, 45 / 255, 110 / 255 },
         'WORLD SIZE',
         'Size follows distance'
     )
@@ -59,7 +59,7 @@ function BillboardDemo.build(scene)
         { 15, 7.5 },
         'World3D',
         false,
-        { 170 / 255, 70 / 255, 40 / 255, 1 },
+        { 170 / 255, 70 / 255, 40 / 255 },
         'OnTop = false',
         'Behind the stone cube'
     )
@@ -69,7 +69,7 @@ function BillboardDemo.build(scene)
         { 22, 11 },
         'World3D',
         true,
-        { 30 / 255, 130 / 255, 100 / 255, 1 },
+        { 30 / 255, 130 / 255, 100 / 255 },
         'OnTop = true',
         'Visible through objects'
     )
@@ -79,7 +79,7 @@ function BillboardDemo.build(scene)
         { 170, 85 },
         'Screen',
         true,
-        { 28 / 255, 34 / 255, 48 / 255, 1 },
+        { 28 / 255, 34 / 255, 48 / 255 },
         'BUTTON / CLICKS',
         'Clicks: 0'
     )
@@ -93,7 +93,7 @@ function BillboardDemo.build(scene)
             size = { 0, 208, 0, 50 },
 
             backgroundColor = { 40 / 255, 160 / 255, 230 / 255 },
-            backgroundTransparency = 1 - 1,
+            backgroundTransparency = 0,
             text = 'CHANGE SIZE',
             fontSize = 17,
         }, button.ui.content)
@@ -120,7 +120,7 @@ function BillboardDemo.build(scene)
         { 170, 85 },
         'Screen',
         true,
-        { 28 / 255, 70 / 255, 65 / 255, 1 },
+        { 28 / 255, 70 / 255, 65 / 255 },
         'IMAGE + ALPHA',
         'Transparency = 0.25'
     )

@@ -28,7 +28,7 @@ local GOAL_SPEED = 4.5
 local PATROLLERS = {
     {
         name = 'Jumper',
-        color = { 1, 0.55, 0.1, 1 },
+        color = { 1, 0.55, 0.1 },
         areas = 'water = 50',
         actions = 'jump = 0.3, climb = off',
         route = { 'eastGround', 'platform' },
@@ -36,7 +36,7 @@ local PATROLLERS = {
     },
     {
         name = 'Hiker',
-        color = { 0.9, 0.9, 0.3, 1 },
+        color = { 0.9, 0.9, 0.3 },
         areas = 'water = 50',
         actions = 'jump = off, climb = off',
         route = { 'ground', 'platform' },
@@ -44,7 +44,7 @@ local PATROLLERS = {
     },
     {
         name = 'Walker',
-        color = { 0.2, 0.85, 0.35, 1 },
+        color = { 0.2, 0.85, 0.35 },
         areas = 'water = 50',
         actions = 'jump = off, climb = off',
         route = { 'pondWest', 'pondEast' },
@@ -52,7 +52,7 @@ local PATROLLERS = {
     },
     {
         name = 'Wader',
-        color = { 0.3, 0.55, 1, 1 },
+        color = { 0.3, 0.55, 1 },
         areas = 'water = 1',
         actions = 'jump = off, climb = off',
         route = { 'pondWest', 'pondEast' },
@@ -60,7 +60,7 @@ local PATROLLERS = {
     },
     {
         name = 'Climber',
-        color = { 0.85, 0.3, 0.9, 1 },
+        color = { 0.85, 0.3, 0.9 },
         areas = '',
         actions = 'jump = off, climb = 0.5',
         route = { 'ladderFoot', 'platform' },
@@ -129,13 +129,13 @@ function Lab.new(scene)
         name = 'Goal',
         kind = 'sphere',
         size = { 1, 1, 1 },
-        color = { 1, 0.85, 0.2, 1 },
+        color = { 1, 0.85, 0.2 },
         position = { TOUR[1][1], 0.5, TOUR[1][2] },
     })
     self.pillar = Mesh.create(world, {
         name = 'Pillar',
         size = { 3, 3, 3 },
-        color = { 0.8, 0.25, 0.2, 1 },
+        color = { 0.8, 0.25, 0.2 },
         position = { 0, 1.5, -16 },
     })
     self.obstacle = world:create('NavObstacle3D', {
@@ -190,7 +190,8 @@ end
 function Lab:setObstacleBlocking(enabled)
     self.obstacle.blocking = enabled
     -- Solid red while it blocks the NavMesh, a faint green ghost while agents may walk through it.
-    self.pillar.color = enabled and { 0.8, 0.25, 0.2, 1 } or { 0.3, 0.9, 0.4, 0.35 }
+    self.pillar.color = enabled and { 0.8, 0.25, 0.2 } or { 0.3, 0.9, 0.4 }
+    self.pillar.transparency = enabled and 0 or 0.65
 end
 
 function Lab:update(dt)

@@ -25,7 +25,7 @@ function Lab.new(scene)
         kind = 'plane',
         position = { 0, -3, 0 },
         size = { 30, 0, 30 },
-        color = { 0.2, 0.22, 0.28, 1 },
+        color = { 0.2, 0.22, 0.28 },
     })
     local model = Models.load('scene://models/blob.glb', scene.resources)
     self.model = model

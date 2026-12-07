@@ -148,11 +148,7 @@ function Lab:dropBalls()
             name = 'RollingVisual' .. self.dropCount,
             kind = 'sphere',
             size = { 12, 12, 12 },
-            color = {
-                0.8,
-                0.55,
-                0.15,
-            },
+            color = { 0.8, 0.55, 0.15 },
         }, body)
     end
 end
