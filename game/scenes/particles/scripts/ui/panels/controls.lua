@@ -225,7 +225,7 @@ function Controls.update(lab)
         s.live,
         s.dropped,
         s.collisionQueries,
-        lab.scene.world.particles.collisionBudget,
+        lab.scene.world.particles.settings.collisionBudget,
         s.updateMilliseconds or 0,
         s.drawCalls or 0
     )

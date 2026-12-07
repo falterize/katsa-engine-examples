@@ -33,6 +33,7 @@ function Scene.new(scene)
     local track = (scene.model.animator or scene.model.controller):load(1)
     track.looped = true
     track:play()
+    scene.modelTrack = track
     local converted = Models.load('assets/models/examples/converted.glb', scene.resources)
     Models.instantiate(
         scene.world,
