@@ -97,7 +97,7 @@ function Interface.create(state)
         name = 'Instances',
         position = { 0, 12, 0, 76 },
         size = { 1, -252, 1, -76 - 40 },
-        automaticLength = true,
+        automaticCanvasSize = 'Y',
         contentPadding = 8,
     }, root, 'listPanel')
     local rows = {}
@@ -154,7 +154,7 @@ function Interface.create(state)
         end
         y = y + 6
     end
-    list.length = y + 6
+    list.canvasSize[4] = y + 6
 
     -- Action panel ---------------------------------------------------------------------
     local actions = make(ui, 'Frame', {

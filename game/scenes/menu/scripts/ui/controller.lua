@@ -80,7 +80,7 @@ function Menu:load()
         name = 'LevelList',
         position = { 0, 16, 0, 136 },
         size = { 1, -32, 1, -178 },
-        automaticLength = true,
+        automaticCanvasSize = 'Y',
         contentPadding = 12,
         backgroundColor = { 0.02, 0.04, 0.07 },
     }, panel)
@@ -147,7 +147,7 @@ function Menu:load()
         name = 'Tags',
         position = { 1, -280, 0, 128 },
         size = { 0, 264, 0, 320 },
-        automaticLength = true,
+        automaticCanvasSize = 'Y',
         contentPadding = 4,
         visible = false,
         zIndex = 100,

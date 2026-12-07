@@ -143,7 +143,7 @@ function Demo:update(dt)
             end
         end
         self.status.position[4] = 320 + offset
-        self.body.length = 420 + offset
+        self.body.canvasSize[4] = 420 + offset
     end
     self.scene.world:updateNodes(dt)
     if self.status then

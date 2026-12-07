@@ -11,7 +11,7 @@ function Scene.new(scene)
     scene.camera.drawDistance = 900
     local settings = scene.world.environment
     settings.lightSettings.maxActiveLights = 32
-    settings.gizmos.enabled = false
+    settings.debug.gizmos.enabled = false
     Mesh.create(scene.world, {
         name = 'Floor',
         kind = 'plane',

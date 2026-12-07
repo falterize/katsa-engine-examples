@@ -6,7 +6,7 @@ Orbit.__index = Orbit
 function Orbit.new(scene, player)
     local settings, camera = scene.settings.camera, scene.camera
     camera.near, camera.far, camera.drawDistance = 0.05, 4000, 4000
-    camera.focalLength = camera.referenceHeight / (2 * math.tan(math.rad(settings.fov) / 2))
+    camera.fov = settings.fov
     return setmetatable({
         scene = scene,
         player = player,

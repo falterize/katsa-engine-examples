@@ -53,7 +53,7 @@ function CollisionModels.build(self, scene)
         end
         local board = UI.newBillboard(scene.world, {
             name = 'LODLabel' .. i,
-            adornee = mesh.name,
+            adornee = mesh,
             position = { 0, 65, 0 },
             size = { 0, 230, 0, 64 },
             canvasSize = { 0, 230, 0, 64 },

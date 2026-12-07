@@ -10,7 +10,7 @@ function Interface.create(self)
         name = 'OcclusionControls',
         position = { 0, 12, 0, 112 },
         size = { 0, 280, 0.66, -124 },
-        length = 202,
+        canvasSize = { 0, 0, 0, 202 },
         visible = false,
         backgroundColor = Theme.panel,
     }, ui.content)

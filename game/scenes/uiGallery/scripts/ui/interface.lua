@@ -30,7 +30,7 @@ function Interface.create(self)
     local left = ui:scroll({
         position = { 0, 18, 0, 65 },
         size = { 0.48, -20, 1, -85 },
-        automaticLength = true,
+        automaticCanvasSize = 'Y',
         contentPadding = 30,
         backgroundColor = { 0.06, 0.11, 0.19 },
     }, root)
@@ -158,7 +158,7 @@ function Interface.create(self)
     local right = ui:scroll({
         position = { 0.5, 0, 0, 65 },
         size = { 0.5, -18, 1, -85 },
-        automaticLength = true,
+        automaticCanvasSize = 'Y',
         contentPadding = 20,
         backgroundColor = { 0.06, 0.11, 0.19 },
     }, root)

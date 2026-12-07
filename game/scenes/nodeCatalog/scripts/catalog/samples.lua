@@ -265,7 +265,7 @@ function Catalog.prepare(scene, name)
         position = { 0, 12, 1, -96 },
         size = { 0, math.min(480, scene.root:find('World3D/World2D').width - 24), 0, 84 },
         anchorPoint = { 0, 0 },
-        length = 120,
+        canvasSize = { 0, 0, 0, 120 },
         backgroundColor = { 0.035, 0.065, 0.105 },
         name = 'Node sample controls',
     }, scene.root:find('World3D/World2D').content)
@@ -331,7 +331,7 @@ function Catalog.prepare(scene, name)
                 node:emit('sample')
             end)
         end
-        root.length = 148
+        root.canvasSize[4] = 148
     end
     local editor = scene:module('editor')
     if editor then

@@ -20,7 +20,7 @@ function Interface.create(state)
         name = 'PhysicsControls',
         position = { 0, 12, 0, 155 },
         size = { 0, 250, 0, 280 },
-        length = 600,
+        canvasSize = { 0, 0, 0, 600 },
         visible = false,
         backgroundColor = { 0.06, 0.12, 0.18 },
         zIndex = 20,
@@ -41,7 +41,7 @@ function Interface.create(state)
             end
         end
         y = y + 42
-        panel.length = y + 8
+        panel.canvasSize[4] = y + 8
     end
     button('Pause 2D', function(n)
         physics.paused = not physics.paused

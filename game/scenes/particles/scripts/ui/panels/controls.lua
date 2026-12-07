@@ -37,7 +37,7 @@ function Controls.build(lab)
     lab.controlsBody = ui:scroll({
         position = { 0, 6, 0, 68 },
         size = { 1, -12, 1, -74 },
-        length = 0,
+        canvasSize = { 0, 0, 0, 0 },
         backgroundTransparency = 1,
     }, lab.panel)
     local body = lab.controlsBody
@@ -171,7 +171,7 @@ function Controls.build(lab)
         local node = lab.emitter.adornee or lab.emitter.parent
         node.position[1] = node.position[1] + 10
     end)
-    body.length = y
+    body.canvasSize[4] = y
     lab.addSettings = true
     lab.syncControls = true
 end

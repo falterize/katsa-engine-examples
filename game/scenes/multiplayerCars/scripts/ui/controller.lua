@@ -88,7 +88,7 @@ function Social.create(scene, callbacks)
     self.list = ui:scroll({
         position = { 0, 12, 0, 48 },
         size = { 1, -24, 1, -196 },
-        length = 0,
+        canvasSize = { 0, 0, 0, 0 },
     }, self.players)
     -- Host tools: shown to the host only (the server checks again).
     self.hostTools = ui:container({
@@ -312,7 +312,7 @@ function Social:setPlayers(players, hostId, myId)
             end
         end
     end
-    self.list.length = #players * 40
+    self.list.canvasSize[4] = #players * 40
 end
 
 return Social

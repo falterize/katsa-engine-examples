@@ -77,7 +77,7 @@ function Demo.new(scene)
     world:create('Decal3D', {
         name = 'Tiles',
         image = 'assets/textures/ui/litter.png',
-        mode = 'Texture',
+        imageMode = 'Texture',
         textureSize = { 12, 12 },
         face = 'Front',
         imageRotation = 15,
@@ -92,7 +92,7 @@ function Demo.new(scene)
     world:create('Decal3D', {
         name = 'AreaGrid',
         image = 'assets/textures/ui/litter.png',
-        mode = 'Tiles',
+        imageMode = 'Tiles',
         fitMode = 'Tile',
         tileSize = { 0.25, 0, 0.25, 0 },
         tileOffset = { 4, 4 },

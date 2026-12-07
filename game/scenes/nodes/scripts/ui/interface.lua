@@ -9,7 +9,7 @@ function Interface.create(self)
         name = 'Lab controls',
         position = { 0, 12, 0, 112 },
         size = { 0, 340, 0.45, -24 },
-        length = 52,
+        canvasSize = { 0, 0, 0, 52 },
         backgroundColor = { 0.035, 0.065, 0.105 },
     }, ui.content)
     local row = 0
@@ -26,7 +26,7 @@ function Interface.create(self)
             node:connect('press', callback)
         end
         row = row + 1
-        self.toolbar.length = row * 52 + 12
+        self.toolbar.canvasSize[4] = row * 52 + 12
         return node
     end
     button('Active camera', 250, function()
@@ -42,7 +42,7 @@ function Interface.create(self)
         position = UI.udim2(1, -28, 0.5, 0),
         anchorPoint = { 1, 0.5 },
 
-        length = 640,
+        canvasSize = { 0, 0, 0, 640 },
         backgroundColor = { 0.04, 0.08, 0.14 },
         backgroundTransparency = 0.08,
     }, ui.content)
@@ -68,7 +68,7 @@ function Interface.create(self)
         end)
         ui:create('UICorner', { radius = { 0, 12 } }, row)
     end
-    self.toolbar.automaticLength = true
+    self.toolbar.automaticCanvasSize = 'Y'
     self.toolbar.contentPadding = 8
     self.toolbar.size = { 0, math.min(340, ui.width - 24), 0.45, -24 }
     self.toolbarToggle =

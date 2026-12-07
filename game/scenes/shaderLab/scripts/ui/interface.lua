@@ -19,7 +19,7 @@ function Interface.create(self)
         name = 'ShaderControls',
         position = { 0, 8, 0, 8 },
         size = { 0, 238, 1, -16 },
-        automaticLength = true,
+        automaticCanvasSize = 'Y',
         contentPadding = 12,
     }, self.root)
     self.views = ui:container({

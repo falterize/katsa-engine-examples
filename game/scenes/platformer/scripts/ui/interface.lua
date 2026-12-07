@@ -44,7 +44,7 @@ function Interface.create(lab)
         name = 'RunnerControls',
         position = { 0, 12, 0, 155 },
         size = { 0, 245, 0, 180 },
-        length = 180,
+        canvasSize = { 0, 0, 0, 180 },
         visible = false,
         backgroundColor = Theme.panel,
         zIndex = 10,

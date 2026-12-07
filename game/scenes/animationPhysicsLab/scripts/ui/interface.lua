@@ -11,7 +11,7 @@ function Interface.create(self)
         name = 'AnimationPhysicsControls',
         position = { 0, 12, 0, 112 },
         size = { 0, 300, 0.66, -124 },
-        length = 570,
+        canvasSize = { 0, 0, 0, 570 },
         visible = false,
         backgroundColor = Theme.panel,
     }, ui.content)

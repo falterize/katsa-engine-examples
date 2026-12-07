@@ -75,7 +75,7 @@ function Scene:load()
         maxTextSize = 14,
     }, self.panel)
     self.list = self._ui:scroll(
-        { position = { 0, 16, 0, 216 }, size = { 1, -32, 1, -232 }, length = 0 },
+        { position = { 0, 16, 0, 216 }, size = { 1, -32, 1, -232 }, canvasSize = { 0, 0, 0, 0 } },
         self.panel
     )
     self:refill()
@@ -108,7 +108,7 @@ function Scene:refill()
             end
         end
     end
-    self.list.length = shown * 46
+    self.list.canvasSize[4] = shown * 46
     self.count.text = shown .. ' nodes'
     for name, button in pairs(self.tabButtons) do
         button.backgroundColor = name == self.tab and { 0.12, 0.32, 0.5 } or { 0.08, 0.16, 0.25 }

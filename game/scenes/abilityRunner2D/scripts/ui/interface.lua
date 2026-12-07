@@ -19,7 +19,7 @@ function Interface.create(state)
         name = 'RunnerControls',
         position = { 0, 12, 0, 155 },
         size = { 0, 280, 0, 210 },
-        length = 260,
+        canvasSize = { 0, 0, 0, 260 },
         visible = false,
         backgroundColor = Theme.panel,
         zIndex = 20,

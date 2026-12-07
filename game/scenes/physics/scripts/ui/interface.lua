@@ -7,7 +7,7 @@ function Interface.create(self)
         name = 'Lab controls',
         position = { 0, 12, 0, 112 },
         size = { 0, 340, 0.45, -24 },
-        length = 52,
+        canvasSize = { 0, 0, 0, 52 },
         backgroundColor = { 0.035, 0.065, 0.105 },
     }, ui.content)
     local row = 0
@@ -24,7 +24,7 @@ function Interface.create(self)
             node:connect('press', callback)
         end
         row = row + 1
-        self.toolbar.length = row * 52 + 12
+        self.toolbar.canvasSize[4] = row * 52 + 12
         return node
     end
     button('Simulation pause / resume', 0, function()
@@ -41,7 +41,7 @@ function Interface.create(self)
         textScaled = true,
         maxTextSize = 15,
     }, self.toolbar)
-    self.toolbar.length = 198
+    self.toolbar.canvasSize[4] = 198
     if self.independentCollider then
         row = 4
         button('Collider3D: sphere / box', 0, function()
@@ -57,7 +57,7 @@ function Interface.create(self)
             self.independentBody.physics:setVelocity({ 0, 0, 0 })
         end)
     end
-    self.toolbar.automaticLength = true
+    self.toolbar.automaticCanvasSize = 'Y'
     self.toolbar.contentPadding = 8
     self.toolbar.size = { 0, math.min(340, ui.width - 24), 0.45, -24 }
     self.toolbarToggle =

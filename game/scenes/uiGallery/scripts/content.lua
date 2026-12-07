@@ -24,7 +24,7 @@ function Demo:update(dt)
         self.right.position = narrow and { 0, 0, 0, 1040 } or { 0.5, 0, 0, 65 }
         self.right.size = narrow and { 1, 0, 0, 400 } or { 0.5, -18, 1, -85 }
         self.right.visible = true
-        self.left.length = narrow and 1500 or 1040
+        self.left.canvasSize[4] = narrow and 1500 or 1040
     end
     self.right.visible = true
     self.scene.world:updateNodes(dt)

@@ -21,7 +21,7 @@ function Interface.create(self)
         'Models / bones / playback'
     )
     local body =
-        ui:scroll({ size = { 1, 0, 1, 0 }, automaticLength = true, contentPadding = 8 }, panel)
+        ui:scroll({ size = { 1, 0, 1, 0 }, automaticCanvasSize = 'Y', contentPadding = 8 }, panel)
     local y = 0
 
     local function button(text, callback)

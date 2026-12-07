@@ -18,7 +18,7 @@ function Interface.create(self)
     local list = ui:scroll({
         position = { 0, 8, 0, 8 },
         size = { 1, -16, 1, -16 },
-        automaticLength = true,
+        automaticCanvasSize = 'Y',
         contentPadding = 12,
     }, self.panel)
     local y = 0

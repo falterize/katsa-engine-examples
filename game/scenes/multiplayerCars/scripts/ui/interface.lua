@@ -106,7 +106,7 @@ function Menu.create(scene, callbacks)
     self.list = ui:scroll({
         position = { 0, 20, 0, 160 },
         size = { 1, -40, 0, 220 },
-        length = 220,
+        canvasSize = { 0, 0, 0, 220 },
         backgroundColor = { 0.025, 0.045, 0.075 },
     }, self.panel)
     self.empty = ui:text({
@@ -193,7 +193,7 @@ function Menu:setServers(servers)
             self.callbacks.join(server.address, server.port, self.name.text)
         end)
     end
-    self.list.length = math.max(220, #servers * 46 + 16)
+    self.list.canvasSize[4] = math.max(220, #servers * 46 + 16)
 end
 
 -- In-game overlay: speed, nitro, seat and the buttons for changing car and watching an ad.

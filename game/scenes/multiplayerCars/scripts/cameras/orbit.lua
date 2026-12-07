@@ -50,7 +50,7 @@ end
 
 function Orbit:applyFov()
     local camera = self.camera
-    camera.focalLength = camera.referenceHeight / (2 * math.tan(math.rad(self.fov) / 2))
+    camera.fov = self.fov
 end
 
 -- dx/dy are pointer movements: moving right turns the view right, moving up looks up.

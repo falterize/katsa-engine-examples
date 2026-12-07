@@ -58,7 +58,7 @@ function NightPlayer.build(self, scene)
     scene.camera.rotation = { 0, 0, 0 }
     scene.camera.layerGroup = 'SceneCamera'
     self.first = scene.camera
-    self.first.parent = scene.world.folders.Cameras
+    self.first.parent = scene.root:find('World3D')
     self.first.position = { 0, 0, 0 }
     self.third = scene.world:create('Camera3D', {
         name = 'ThirdPerson',
@@ -115,7 +115,7 @@ function NightPlayer.build(self, scene)
     }) do
         local label = UI.newBillboard(scene.world, {
             name = data[2],
-            adornee = data[1].name,
+            adornee = data[1],
             position = { 0, 20, 0 },
             size = { 0, 240, 0, 54 },
             canvasSize = { 0, 240, 0, 54 },

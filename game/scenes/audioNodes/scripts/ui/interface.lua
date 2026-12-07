@@ -53,7 +53,7 @@ function Interface.create(self)
     local body = ui:scroll({
         position = { 0, 12, 0, 62 },
         size = { 1, -24, 1, -74 },
-        length = 420,
+        canvasSize = { 0, 0, 0, 420 },
         backgroundTransparency = 1,
     }, panel)
     self.body = body

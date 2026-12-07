@@ -9,7 +9,7 @@ function Interface.create(self)
         name = 'MaximumGraphicsControls',
         position = { 0, 12, 0, 112 },
         size = { 0, 280, 0.66, -124 },
-        length = 470,
+        canvasSize = { 0, 0, 0, 470 },
         visible = false,
         backgroundColor = Theme.panel,
     }, ui.content)
