@@ -4,7 +4,8 @@
 -- `maxDistance` (a render cutoff, 0 = unlimited) sit in the collapsed `Rendering` group.
 local Groups = {}
 
-Groups.ORDER = { 'Transform', 'Appearance', 'Light', 'Camera', 'Physics', 'Node', 'Rendering', 'Other' }
+Groups.ORDER =
+    { 'Transform', 'Appearance', 'Light', 'Camera', 'Physics', 'Node', 'Rendering', 'Other' }
 
 -- Groups that start collapsed.
 Groups.COLLAPSED = { Node = true, Rendering = true, Other = true }
@@ -18,21 +19,69 @@ end
 
 assign('Transform', { 'position', 'rotation', 'scale', 'size', 'inheritScale', 'anchor', 'pivot' })
 assign('Appearance', {
-    'kind', 'geometry', 'color', 'transparency', 'doubleSided', 'alphaCutoff', 'lightInfluence',
-    'colorMap', 'normalMap', 'roughness', 'metallic', 'emission', 'texture', 'image', 'text',
+    'kind',
+    'geometry',
+    'color',
+    'transparency',
+    'doubleSided',
+    'alphaCutoff',
+    'lightInfluence',
+    'colorMap',
+    'normalMap',
+    'roughness',
+    'metallic',
+    'emission',
+    'texture',
+    'image',
+    'text',
 })
 assign('Light', {
-    'brightness', 'range', 'radius', 'angle', 'innerAngle', 'outerAngle', 'castShadow',
-    'receiveShadow', 'shadowGroup', 'shadowBoundsPadding', 'rainbow', 'fogClearing', 'priority',
+    'brightness',
+    'range',
+    'radius',
+    'angle',
+    'innerAngle',
+    'outerAngle',
+    'castShadow',
+    'receiveShadow',
+    'shadowGroup',
+    'shadowBoundsPadding',
+    'rainbow',
+    'fogClearing',
+    'priority',
 })
 assign('Camera', {
-    'projectionMode', 'fov', 'orthoSize', 'zoom', 'orthoNear', 'near', 'far', 'drawDistance',
-    'followMode', 'followTarget', 'followDistance', 'followSensitivity', 'followSmooth',
-    'pitchMin', 'pitchMax',
+    'projectionMode',
+    'fov',
+    'orthoSize',
+    'zoom',
+    'orthoNear',
+    'near',
+    'far',
+    'drawDistance',
+    'followMode',
+    'followTarget',
+    'followDistance',
+    'followSensitivity',
+    'followSmooth',
+    'pitchMin',
+    'pitchMax',
 })
 assign('Physics', {
-    'bodyType', 'mass', 'friction', 'restitution', 'isTrigger', 'shape', 'linearDamping',
-    'angularDamping', 'rotationFactor', 'gravityScale', 'sensor', 'offset', 'layer', 'mask',
+    'bodyType',
+    'mass',
+    'friction',
+    'restitution',
+    'isTrigger',
+    'shape',
+    'linearDamping',
+    'angularDamping',
+    'rotationFactor',
+    'gravityScale',
+    'sensor',
+    'offset',
+    'layer',
+    'mask',
 })
 assign('Node', { 'visible', 'enabled', 'replicated', 'locked', 'script' })
 assign('Rendering', { 'maxDistance', 'onTop', 'zIndex', 'layerGroup', 'canQuery' })

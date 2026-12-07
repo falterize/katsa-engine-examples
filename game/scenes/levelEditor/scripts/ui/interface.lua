@@ -70,7 +70,13 @@ function Interface.create(state)
         position = { 0, 10, 0, 2 },
         size = { 1, -20, 1, -4 },
     }, 'text')
-    state.marqueeFrame = Kit.make(ui, 'Frame', { name = 'Marquee', zIndex = 30, visible = false, interactable = false }, ui.content, 'marquee')
+    state.marqueeFrame = Kit.make(
+        ui,
+        'Frame',
+        { name = 'Marquee', zIndex = 30, visible = false, interactable = false },
+        ui.content,
+        'marquee'
+    )
     state.dock = Dock.new(state, ui, frames, state.prefs.layout)
     state.panels.settings = Settings.create(state, ui)
     state.panels.touch = TouchControls.create(state, ui)

@@ -136,19 +136,24 @@ function VoxelWorld:requestChunk(cx, cz)
     end
     self.generating = self.generating + 1
     local asked = katsa.timer.getTime()
-    self.actor:request('generate', { cx = cx, cz = cz, seed = self.settings.seed }, function(ok, data)
-        self.generating = self.generating - 1
-        self.stats.generateMs = smooth(self.stats.generateMs, (katsa.timer.getTime() - asked) * 1000)
-        if not ok then
-            error('Chunk generation failed: ' .. tostring(data))
+    self.actor:request(
+        'generate',
+        { cx = cx, cz = cz, seed = self.settings.seed },
+        function(ok, data)
+            self.generating = self.generating - 1
+            self.stats.generateMs =
+                smooth(self.stats.generateMs, (katsa.timer.getTime() - asked) * 1000)
+            if not ok then
+                error('Chunk generation failed: ' .. tostring(data))
+            end
+            if self.chunks[k] ~= chunk then
+                return -- unloaded while the worker was busy
+            end
+            chunk.data = ffi.new('uint8_t[?]', self.size)
+            ffi.copy(chunk.data, data, self.size)
+            chunk.ready = true
         end
-        if self.chunks[k] ~= chunk then
-            return -- unloaded while the worker was busy
-        end
-        chunk.data = ffi.new('uint8_t[?]', self.size)
-        ffi.copy(chunk.data, data, self.size)
-        chunk.ready = true
-    end)
+    )
 end
 
 local function snapshot(self, chunk)
@@ -226,8 +231,14 @@ local function upload(self, entry)
         for i = 1, count do
             local at = (i - 1) * 8
             vertices[i] = {
-                flat[at + 1], flat[at + 2], flat[at + 3], flat[at + 4],
-                flat[at + 5], flat[at + 6], flat[at + 7], flat[at + 8],
+                flat[at + 1],
+                flat[at + 2],
+                flat[at + 3],
+                flat[at + 4],
+                flat[at + 5],
+                flat[at + 6],
+                flat[at + 7],
+                flat[at + 8],
             }
         end
         -- Node names are unique and the old meshes stay until the new ones exist (no flicker).
@@ -340,7 +351,13 @@ function VoxelWorld:actorLine()
     local where = pool.threaded and ('%d worker threads'):format(#pool.workers)
         or 'NO THREADS, running on the main thread (' .. tostring(pool.fallbackReason) .. ')'
     return ('Actor: %s, in flight %d, queued %d | generate %.0f ms, mesh %.0f ms | upload %.1f ms/frame, %d waiting'):format(
-        where, outstanding, queued, stats.generateMs, stats.meshMs, stats.uploadMs, #self.pending
+        where,
+        outstanding,
+        queued,
+        stats.generateMs,
+        stats.meshMs,
+        stats.uploadMs,
+        #self.pending
     )
 end
 

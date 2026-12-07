@@ -206,7 +206,11 @@ local HUD_OFF = { 0.12, 0.2, 0.3 }
 local function button(ui, settings, parent)
     local node = ui:labelButton(settings, parent)
     ui:create('UICorner', { radius = { 0, 10 } }, node)
-    ui:create('UIStroke', { target = 'Border', thickness = { 0, 1.5 }, color = { 0.3, 0.6, 0.9 } }, node)
+    ui:create(
+        'UIStroke',
+        { target = 'Border', thickness = { 0, 1.5 }, color = { 0.3, 0.6, 0.9 } },
+        node
+    )
     return node
 end
 
@@ -232,7 +236,11 @@ function Hud.create(scene, callbacks)
         backgroundColor = { 0.05, 0.07, 0.1 },
     }, self.root)
     ui:create('UICorner', { radius = { 0, 8 } }, self.barBack)
-    ui:create('UIStroke', { target = 'Border', thickness = { 0, 1.5 }, color = { 0.3, 0.6, 0.9 } }, self.barBack)
+    ui:create(
+        'UIStroke',
+        { target = 'Border', thickness = { 0, 1.5 }, color = { 0.3, 0.6, 0.9 } },
+        self.barBack
+    )
     self.bar = ui:container({
         position = { 0, 2, 0, 2 },
         size = { 1, -4, 1, -4 },
@@ -404,7 +412,6 @@ function Hud.create(scene, callbacks)
     }, self.root)
     return self
 end
-
 
 -- On foot the seat button enters a car and Jump is shown; in a car it exits and nitro is shown.
 function Hud:setOnFoot(onFoot)

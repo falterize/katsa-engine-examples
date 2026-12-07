@@ -70,7 +70,8 @@ function Menubar:update()
         return
     end
     local ui = self.ui
-    local mx, my = (Pointer.getX() - ui.offsetX) / ui.scale, (Pointer.getY() - ui.offsetY) / ui.scale
+    local mx, my =
+        (Pointer.getX() - ui.offsetX) / ui.scale, (Pointer.getY() - ui.offsetY) / ui.scale
     for index, button in ipairs(self.titles) do
         if index ~= self.open and inside(button, mx, my) then
             self:openMenu(index)

@@ -86,7 +86,7 @@ function Browser.create(state, ui, frame)
         fontSize = 12,
     }, 'text')
     self.actions = Kit.make(ui, 'Frame', {
-        position = { 0, 4, 1, -(FOOT) },
+        position = { 0, 4, 1, -FOOT },
         size = { 1, -8, 0, 26 },
         backgroundTransparency = 1,
         visible = false,
@@ -186,7 +186,15 @@ function Browser:row(y, label, onPress, selected, thumb, onMenu, onRelease)
 end
 
 function Browser:heading(y, text)
-    self:add(Kit.label(self.ui, self.scroll, text, { position = { 0, 6, 0, y }, size = { 1, -12, 0, 22 } }, 'muted'))
+    self:add(
+        Kit.label(
+            self.ui,
+            self.scroll,
+            text,
+            { position = { 0, 6, 0, y }, size = { 1, -12, 0, 22 } },
+            'muted'
+        )
+    )
     return y + 22
 end
 
@@ -198,7 +206,9 @@ end
 function Browser:footer(specs)
     local x = 0
     for _, spec in ipairs(specs) do
-        local button = self:add(Kit.labelButton(self.ui, self.actions, spec[1], spec[3] or 100, 24, spec[2], 'tool'))
+        local button = self:add(
+            Kit.labelButton(self.ui, self.actions, spec[1], spec[3] or 100, 24, spec[2], 'tool')
+        )
         button.position = { 0, x, 0, 0 }
         x = x + (spec[3] or 100) + 4
     end
@@ -240,7 +250,9 @@ function Browser:rename(entry)
                 self.levelSelected = LevelFiles.full(new)
             end
             -- Objects keep the path they were given: tell the author instead of failing silently.
-            state:notify('Renamed. Objects that used the old name show a placeholder until re-assigned')
+            state:notify(
+                'Renamed. Objects that used the old name show a placeholder until re-assigned'
+            )
         else
             state:notify(message)
         end
@@ -293,7 +305,11 @@ function Browser:paste(folder)
         if new then
             follow(self, clip.path, new)
             self.clipboard = nil
-            self.state:notify('Moved ' .. clip.name .. '. Objects that used the old path show a placeholder until re-assigned')
+            self.state:notify(
+                'Moved '
+                    .. clip.name
+                    .. '. Objects that used the old path show a placeholder until re-assigned'
+            )
         end
     else
         new, message = LevelFiles.copy(clip.path, folder)
@@ -316,16 +332,24 @@ end
 
 -- Move to a typed folder path (relative to Level files; empty = the root).
 function Browser:moveTo(entry)
-    self:ask('Move ' .. entry.name .. ' to folder (empty = root)', LevelFiles.parent(entry.path), function(folder)
-        self:moveInto(entry, folder)
-    end)
+    self:ask(
+        'Move ' .. entry.name .. ' to folder (empty = root)',
+        LevelFiles.parent(entry.path),
+        function(folder)
+            self:moveInto(entry, folder)
+        end
+    )
 end
 
 function Browser:moveInto(entry, folder)
     local new, message = LevelFiles.move(entry.path, folder)
     if new then
         follow(self, entry.path, new)
-        self.state:notify('Moved to ' .. (folder ~= '' and folder or 'the root') .. '. Objects that used the old path show a placeholder until re-assigned')
+        self.state:notify(
+            'Moved to '
+                .. (folder ~= '' and folder or 'the root')
+                .. '. Objects that used the old path show a placeholder until re-assigned'
+        )
     else
         self.state:notify(tostring(message))
     end
@@ -398,12 +422,20 @@ end
 function Browser:buildRoots()
     self.pathBox.text = 'Assets'
     local y = self:heading(0, 'Choose where to look')
-    y = self:row(y, '[Level files]   this level\'s own folder: import here, create, rename, delete', function()
-        self.view, self.dirty = 'level', true
-    end)
-    y = self:row(y, '[Project assets]   shared by all levels, read-only: use in place or copy into the level', function()
-        self.view, self.projectPath, self.dirty = 'project', PROJECT, true
-    end)
+    y = self:row(
+        y,
+        "[Level files]   this level's own folder: import here, create, rename, delete",
+        function()
+            self.view, self.dirty = 'level', true
+        end
+    )
+    y = self:row(
+        y,
+        '[Project assets]   shared by all levels, read-only: use in place or copy into the level',
+        function()
+            self.view, self.projectPath, self.dirty = 'project', PROJECT, true
+        end
+    )
     self.scroll.canvasSize = { 0, 0, 0, y }
 end
 
@@ -445,7 +477,9 @@ function Browser:buildLevel()
         self.sources[math.floor(y / 22) + 1] = file
         y = self:row(y, label, function()
             self.levelSelected, self.dirty = file.store, true
-        end, self.levelSelected == file.store, kind == 'image' and file.store or nil, menu(file))
+        end, self.levelSelected == file.store, kind == 'image' and file.store or nil, menu(
+            file
+        ))
     end
     if #listing.dirs + #listing.files == 0 then
         y = self:heading(y, 'This folder is empty. Press Import... or drop files on the window.')
@@ -475,18 +509,29 @@ function Browser:buildLevel()
         state:popup(Menus.levelNew(state, self, path), x, my, { width = 220 })
     end
     self:footer({
-        { 'Import...', function()
-            Importer.dialog(state)
-        end },
-        { 'New', function()
-            -- The list opens above the pointer: the dock is at the bottom of the window.
-            local x, y = state:pointer()
-            state:popup(Menus.levelNew(state, self, path), x - 20, y - 90, { width = 200 })
-        end, 80 },
-        { 'Add to level', withFile(function(entry)
-            local kind = AssetStore.kind(entry.store, Models.supports)
-            self:use(kind == 'image' and 'sprite' or 'add', entry.store, kind)
-        end), 110 },
+        {
+            'Import...',
+            function()
+                Importer.dialog(state)
+            end,
+        },
+        {
+            'New',
+            function()
+                -- The list opens above the pointer: the dock is at the bottom of the window.
+                local x, y = state:pointer()
+                state:popup(Menus.levelNew(state, self, path), x - 20, y - 90, { width = 200 })
+            end,
+            80,
+        },
+        {
+            'Add to level',
+            withFile(function(entry)
+                local kind = AssetStore.kind(entry.store, Models.supports)
+                self:use(kind == 'image' and 'sprite' or 'add', entry.store, kind)
+            end),
+            110,
+        },
     })
 end
 
@@ -513,12 +558,17 @@ function Browser:buildProject()
         local function select()
             self.selected, self.dirty = file, true
         end
-        y = self:row(y, file.name .. (kind ~= 'file' and ('   (' .. kind .. ')') or ''), select,
-            self.selected and self.selected.path == file.path, kind == 'image' and file.path or nil,
+        y = self:row(
+            y,
+            file.name .. (kind ~= 'file' and ('   (' .. kind .. ')') or ''),
+            select,
+            self.selected and self.selected.path == file.path,
+            kind == 'image' and file.path or nil,
             function(x, my)
                 select()
                 state:popup(Menus.projectEntry(state, self, file, kind), x, my, { width = 250 })
-            end)
+            end
+        )
     end
     self.scroll.canvasSize = { 0, 0, 0, y }
     local function withFile(action)
@@ -532,12 +582,20 @@ function Browser:buildProject()
         end
     end
     self:footer({
-        { 'Add to level', withFile(function(file, kind)
-            self:use(kind == 'image' and 'sprite' or 'add', Browser.sharedUrl(file), kind)
-        end), 110 },
-        { 'Copy to level files', withFile(function(file)
-            self:copyToLevel(file)
-        end), 150 },
+        {
+            'Add to level',
+            withFile(function(file, kind)
+                self:use(kind == 'image' and 'sprite' or 'add', Browser.sharedUrl(file), kind)
+            end),
+            110,
+        },
+        {
+            'Copy to level files',
+            withFile(function(file)
+                self:copyToLevel(file)
+            end),
+            150,
+        },
     })
 end
 
@@ -559,43 +617,70 @@ function Browser:buildLocation()
     end
     y = self:heading(y, 'Recent')
     for _, path in ipairs(state.recent or {}) do
-        y = self:row(y, path, function()
-            choose(path)
-        end, nil, nil, function(x, my)
-            state:popup(Menus.location(state, self, path), x, my, { width = 220 })
-        end)
+        y = self:row(
+            y,
+            path,
+            function()
+                choose(path)
+            end,
+            nil,
+            nil,
+            function(x, my)
+                state:popup(Menus.location(state, self, path), x, my, { width = 220 })
+            end
+        )
     end
     y = self:heading(y, 'Autosave')
-    y = self:row(y, LocationIO.AUTOSAVE, function()
-        choose(LocationIO.AUTOSAVE)
-    end, nil, nil, function(x, my)
-        state:popup(Menus.location(state, self, LocationIO.AUTOSAVE), x, my, { width = 220 })
-    end)
+    y = self:row(
+        y,
+        LocationIO.AUTOSAVE,
+        function()
+            choose(LocationIO.AUTOSAVE)
+        end,
+        nil,
+        nil,
+        function(x, my)
+            state:popup(Menus.location(state, self, LocationIO.AUTOSAVE), x, my, { width = 220 })
+        end
+    )
     for _, folder in ipairs({ LocationIO.FOLDER, LocationIO.EXPORTS }) do
         y = self:heading(y, tostring(katsa.filesystem.getSaveDirectory()) .. '/' .. folder)
         for _, name in ipairs(katsa.filesystem.getDirectoryItems(folder)) do
             if name:match('%.katsa$') then
                 local full = folder .. '/' .. name
-                y = self:row(y, name, function()
-                    choose(full)
-                end, nil, nil, function(x, my)
-                    state:popup(Menus.location(state, self, full), x, my, { width = 220 })
-                end)
+                y = self:row(
+                    y,
+                    name,
+                    function()
+                        choose(full)
+                    end,
+                    nil,
+                    nil,
+                    function(x, my)
+                        state:popup(Menus.location(state, self, full), x, my, { width = 220 })
+                    end
+                )
             end
         end
     end
     self.scroll.canvasSize = { 0, 0, 0, y }
     self:footer({
-        { 'Save', function()
-            state:saveLocation(self.nameBox.text ~= '' and self.nameBox.text or nil)
-            self.dirty = true
-        end },
-        { 'New', function()
-            state:clearLevel()
-            state.fileName, state.savedVersion = nil, state.undo.version
-            state:notify('New empty location')
-            self.dirty = true
-        end },
+        {
+            'Save',
+            function()
+                state:saveLocation(self.nameBox.text ~= '' and self.nameBox.text or nil)
+                self.dirty = true
+            end,
+        },
+        {
+            'New',
+            function()
+                state:clearLevel()
+                state.fileName, state.savedVersion = nil, state.undo.version
+                state:notify('New empty location')
+                self.dirty = true
+            end,
+        },
     })
 end
 

@@ -43,7 +43,8 @@ function AssetStore.kind(path, supports)
     return 'file'
 end
 
-local FOLDERS = { model = 'models', image = 'textures', audio = 'audio', font = 'fonts', file = 'files' }
+local FOLDERS =
+    { model = 'models', image = 'textures', audio = 'audio', font = 'fonts', file = 'files' }
 
 local function safe(name)
     name = name:gsub('[^%w%._%-]', '_')

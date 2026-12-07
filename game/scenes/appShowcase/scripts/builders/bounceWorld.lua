@@ -50,7 +50,8 @@ end
 
 function Bounce.create(scene)
     local ui = scene.root:find('World3D/World2D')
-    local self = setmetatable({ scene = scene, ui = ui, bounds = {}, items = {}, watch = 0 }, Bounce)
+    local self =
+        setmetatable({ scene = scene, ui = ui, bounds = {}, items = {}, watch = 0 }, Bounce)
     self.camera = ui:create('Camera2D', { name = 'BounceCamera', position = { 0, 0 }, zoom = 1 })
     self.physics = scene:createPhysics2D({
         units = 64,
@@ -74,12 +75,27 @@ function Bounce:buildBounds(width, height)
     self.bounds = {}
     local function wall(name, x, y, w, h, restitution, color)
         self.bounds[#self.bounds + 1] = body(self.ui, {
-            name = name, x = x, y = y, width = w, height = h, type = 'Static',
-            restitution = restitution, friction = 0.1, color = color,
+            name = name,
+            x = x,
+            y = y,
+            width = w,
+            height = h,
+            type = 'Static',
+            restitution = restitution,
+            friction = 0.1,
+            color = color,
         })
     end
     -- The trampoline is the floor: its top edge is the bottom of the screen, a little lifted.
-    wall('Trampoline', width / 2, height - FLOOR_HEIGHT / 2 - 6, width + THICKNESS * 2, FLOOR_HEIGHT, 1, { 0.95, 0.35, 0.55 })
+    wall(
+        'Trampoline',
+        width / 2,
+        height - FLOOR_HEIGHT / 2 - 6,
+        width + THICKNESS * 2,
+        FLOOR_HEIGHT,
+        1,
+        { 0.95, 0.35, 0.55 }
+    )
     wall('LeftWall', -THICKNESS / 2, height / 2, THICKNESS, height * 2, 0.9, { 0, 0, 0 })
     wall('RightWall', width + THICKNESS / 2, height / 2, THICKNESS, height * 2, 0.9, { 0, 0, 0 })
     wall('Ceiling', width / 2, -THICKNESS / 2, width + THICKNESS * 2, THICKNESS, 0.9, { 0, 0, 0 })

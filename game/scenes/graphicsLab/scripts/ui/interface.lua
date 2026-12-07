@@ -55,11 +55,37 @@ function Interface.create(self)
     end
     -- One switch per post-processing section, like the Environment rows in the Workspace.
     local effects = {
-        { 'Glow', function(e) return e.glow end },
-        { 'SSAO', function(e) return e.ssao end },
-        { 'Depth of field', function(e) return e.depthOfField end },
-        { 'Adjustments', function(e) return e.adjustments end },
-        { 'Volumetric fog', function(e) return e.fog end, 'volumetric' },
+        {
+            'Glow',
+            function(e)
+                return e.glow
+            end,
+        },
+        {
+            'SSAO',
+            function(e)
+                return e.ssao
+            end,
+        },
+        {
+            'Depth of field',
+            function(e)
+                return e.depthOfField
+            end,
+        },
+        {
+            'Adjustments',
+            function(e)
+                return e.adjustments
+            end,
+        },
+        {
+            'Volumetric fog',
+            function(e)
+                return e.fog
+            end,
+            'volumetric',
+        },
     }
     local y = 162
     for _, effect in ipairs(effects) do

@@ -57,7 +57,12 @@ function PackagePaths.sanitize(value, seen)
         local result = {}
         for index = 1, count do
             local component = value[index]
-            if type(component) ~= 'number' or component ~= component or component == math.huge or component == -math.huge then
+            if
+                type(component) ~= 'number'
+                or component ~= component
+                or component == math.huge
+                or component == -math.huge
+            then
                 return nil, 1
             end
             result[index] = component

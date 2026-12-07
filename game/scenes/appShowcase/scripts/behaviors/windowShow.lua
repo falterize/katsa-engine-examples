@@ -113,7 +113,13 @@ function WindowShow.steps(show)
                 )
             end,
         },
-        { name = 'data', duration = 3, update = function(_, _, dt) flicker(dt) end },
+        {
+            name = 'data',
+            duration = 3,
+            update = function(_, _, dt)
+                flicker(dt)
+            end,
+        },
         {
             name = 'jump',
             duration = 3,
@@ -205,9 +211,17 @@ function WindowShow.steps(show)
                 local px, py = mouse.getRealPosition()
                 if px < x or px > x + width or py < y or py > y + height then
                     katsa.log.warn(
-                        ('appShowcase: the pointer is at %.0f, %.0f, the close button spans '
-                            .. '%.0f..%.0f, %.0f..%.0f (window %dx%d)'):format(
-                            px, py, x, x + width, y, y + height, katsa.window.getSize()
+                        (
+                            'appShowcase: the pointer is at %.0f, %.0f, the close button spans '
+                            .. '%.0f..%.0f, %.0f..%.0f (window %dx%d)'
+                        ):format(
+                            px,
+                            py,
+                            x,
+                            x + width,
+                            y,
+                            y + height,
+                            katsa.window.getSize()
                         )
                     )
                 end
@@ -245,7 +259,13 @@ end
 -- in the last moment before the close).
 -- Back to the window's own size as the game's size.
 function WindowShow.clearContent()
-    katsa.window.setContentScale({ width = 0, height = 0, mode = 'disabled', aspect = 'keep', scaleMode = 'fractional' })
+    katsa.window.setContentScale({
+        width = 0,
+        height = 0,
+        mode = 'disabled',
+        aspect = 'keep',
+        scaleMode = 'fractional',
+    })
 end
 
 function WindowShow.restore(saved, closing)

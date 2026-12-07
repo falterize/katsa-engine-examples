@@ -51,7 +51,11 @@ local function tint(root, color)
     for _, node in ipairs(root:getDescendants()) do
         if node:isA('Mesh3D') and node.color then
             local base = node.color
-            node.color = { base[1] * (1 - TINT) + color[1] * TINT, base[2] * (1 - TINT) + color[2] * TINT, base[3] * (1 - TINT) + color[3] * TINT }
+            node.color = {
+                base[1] * (1 - TINT) + color[1] * TINT,
+                base[2] * (1 - TINT) + color[2] * TINT,
+                base[3] * (1 - TINT) + color[3] * TINT,
+            }
         end
     end
 end
@@ -76,7 +80,12 @@ function Walker.new(scene, options, others)
         angularDamping = 0,
         navWalkable = false,
     })
-    body:addCollider({ name = 'Capsule', shape = 'Capsule', radius = radius, height = height - 2 * radius })
+    body:addCollider({
+        name = 'Capsule',
+        shape = 'Capsule',
+        radius = radius,
+        height = height - 2 * radius,
+    })
     body:update(0)
     local asset = Models.load(Walker.MODEL, scene.resources)
     Models.instantiate(world, asset, {

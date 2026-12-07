@@ -32,7 +32,8 @@ function Layout.clamp(sizes, width, height, top, status)
         end
     end
     local room = height - top - status - Layout.SPLIT - Layout.MIN_VIEW.height
-    result.bottom = clamp(result.bottom, math.min(Layout.MIN.bottom, math.max(40, room)), math.max(40, room))
+    result.bottom =
+        clamp(result.bottom, math.min(Layout.MIN.bottom, math.max(40, room)), math.max(40, room))
     return result
 end
 

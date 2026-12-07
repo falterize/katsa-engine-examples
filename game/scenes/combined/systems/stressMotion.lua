@@ -99,7 +99,8 @@ function Motion:buildUI()
 end
 
 function Motion:resize()
-    self.panel.size = { 0, math.min(320, self.scene.root:find('World3D/World2D').width - 20), 0, 30 }
+    self.panel.size =
+        { 0, math.min(320, self.scene.root:find('World3D/World2D').width - 20), 0, 30 }
 end
 
 function Motion.create(state, scene)

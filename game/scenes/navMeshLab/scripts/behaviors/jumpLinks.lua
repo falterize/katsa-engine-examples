@@ -52,7 +52,11 @@ function JumpLinks.generate(map, options)
                                     and (not both or index < other)
                                     -- Something to jump: a step too high to walk, an obstacle
                                     -- or a pit in between (not just cells blocked by the agent margin).
-                                    and (math.abs(gap) > maxStep or pit or peak > math.max(from, to) + 0.3)
+                                    and (
+                                        math.abs(gap) > maxStep
+                                        or pit
+                                        or peak > math.max(from, to) + 0.3
+                                    )
                                 then
                                     local ax, az = mesh:toWorld(cx, cz)
                                     local bx, bz = mesh:toWorld(nx, nz)

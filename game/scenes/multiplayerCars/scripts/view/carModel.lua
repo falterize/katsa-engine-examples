@@ -31,7 +31,8 @@ local function copyOf(source)
 end
 
 local function bounds(vertices)
-    local minX, minY, minZ, maxX, maxY, maxZ = math.huge, math.huge, math.huge, -math.huge, -math.huge, -math.huge
+    local minX, minY, minZ, maxX, maxY, maxZ =
+        math.huge, math.huge, math.huge, -math.huge, -math.huge, -math.huge
     local radius = 0
     for _, v in ipairs(vertices) do
         minX, maxX = math.min(minX, v[1]), math.max(maxX, v[1])
@@ -128,19 +129,45 @@ local TEXTURES = 'scene://textures/duke/'
 -- exist: color, normal, roughness, metalness. Paint and glass have no tiled maps (their UVs are an
 -- atlas / absent), so they use scalar roughness and metalness instead.
 local SETS = {
-    bottom = { color = 'bottom_color.jpg', normal = 'bottom_normal.png', rough = 'bottom_rough.png', metal = 'bottom_metal.png' },
-    interior = { color = 'interior_color.jpg', normal = 'interior_normal.png', rough = 'interior_rough.png', metal = 'interior_metal.png' },
-    tire = { color = 'tire_color.jpg', normal = 'tire_normal.png', rough = 'tire_rough.png', metal = 'tire_metal.png' },
+    bottom = {
+        color = 'bottom_color.jpg',
+        normal = 'bottom_normal.png',
+        rough = 'bottom_rough.png',
+        metal = 'bottom_metal.png',
+    },
+    interior = {
+        color = 'interior_color.jpg',
+        normal = 'interior_normal.png',
+        rough = 'interior_rough.png',
+        metal = 'interior_metal.png',
+    },
+    tire = {
+        color = 'tire_color.jpg',
+        normal = 'tire_normal.png',
+        rough = 'tire_rough.png',
+        metal = 'tire_metal.png',
+    },
     plate = { color = 'plate_color.png', normal = 'plate_normal.png' },
     badges = { color = 'badges_color.png', normal = 'badges_normal.png' },
     lights = { color = 'lights_color.jpg' },
 }
 local SET_OF = {
-    Bottom = 'bottom', Suspension = 'bottom', Bumper_Front = 'bottom', Bumper_Rear = 'bottom',
-    Interior = 'interior', Steering_Wheel = 'interior',
-    Wheel_FL = 'tire', Wheel_FR = 'tire', Wheel_RL = 'tire', Wheel_RR = 'tire',
-    Numberplate_rear = 'plate', Body_Badges = 'badges',
-    Brakelights = 'lights', Reverse = 'lights', Headlights = 'lights', Headlights_Glass = 'lights',
+    Bottom = 'bottom',
+    Suspension = 'bottom',
+    Bumper_Front = 'bottom',
+    Bumper_Rear = 'bottom',
+    Interior = 'interior',
+    Steering_Wheel = 'interior',
+    Wheel_FL = 'tire',
+    Wheel_FR = 'tire',
+    Wheel_RL = 'tire',
+    Wheel_RR = 'tire',
+    Numberplate_rear = 'plate',
+    Body_Badges = 'badges',
+    Brakelights = 'lights',
+    Reverse = 'lights',
+    Headlights = 'lights',
+    Headlights_Glass = 'lights',
 }
 -- Scalar surface response for parts without maps.
 local SCALARS = {
@@ -151,7 +178,10 @@ local SCALARS = {
 local GLASS_COLOR = { 0.55, 0.68, 0.78 }
 local GLASS_TRANSPARENCY = 0.82
 local GLASS = {
-    Body_Glass = true, Windshield = true, Rear_Glass = true, Glass_Driver = true,
+    Body_Glass = true,
+    Windshield = true,
+    Rear_Glass = true,
+    Glass_Driver = true,
     Glass_Passenger = true,
 }
 
@@ -233,7 +263,8 @@ function CarModel.create(scene, root, netId, color)
                 name = 'Car' .. label,
                 geometry = part.geometry,
                 color = PAINT[name] and color or (GLASS[name] and GLASS_COLOR or m.color),
-                transparency = GLASS[name] and not PAINT[name] and GLASS_TRANSPARENCY or m.transparency,
+                transparency = GLASS[name] and not PAINT[name] and GLASS_TRANSPARENCY
+                    or m.transparency,
                 blend = m.blend or GLASS[name],
                 alphaCutoff = m.alphaCutoff,
                 doubleSided = m.doubleSided,

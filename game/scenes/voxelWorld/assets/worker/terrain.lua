@@ -87,7 +87,10 @@ function Terrain.generate(cx, cz, seed)
             end
             if
                 top == Blocks.GRASS
-                and x >= 3 and x <= CHUNK - 4 and z >= 3 and z <= CHUNK - 4
+                and x >= 3
+                and x <= CHUNK - 4
+                and z >= 3
+                and z <= CHUNK - 4
                 and hash(wx, wz, seed + 5) < 0.012
             then
                 tree(blocks, x, h, z)

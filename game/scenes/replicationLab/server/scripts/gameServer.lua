@@ -27,7 +27,10 @@ function GameServer.new(resources, options, manager)
     })
     server:replicate(world)
     AvatarEntity.define(server)
-    local self = setmetatable({ world = world, root = root, server = server, avatars = {}, time = 0 }, GameServer)
+    local self = setmetatable(
+        { world = world, root = root, server = server, avatars = {}, time = 0 },
+        GameServer
+    )
     self.roster = Roster.new(world)
     self.chat = Chat.new(server, function(player)
         return player.name

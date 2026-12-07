@@ -62,7 +62,8 @@ end
 
 function Orbit:zoom(amount)
     local s = self.settings
-    self.distance = math.max(s.minDistance, math.min(s.maxDistance, self.distance - amount * s.zoomSpeed))
+    self.distance =
+        math.max(s.minDistance, math.min(s.maxDistance, self.distance - amount * s.zoomSpeed))
 end
 
 -- Switches between the two resting distances/pitches without a jump in yaw.
@@ -108,7 +109,8 @@ function Orbit:follow(dt, heading, speed)
         self.yaw = (self.yaw + shortest(self.yaw, heading) * ease) % 360
         self.pitch = self.pitch + (s.carPitch - self.pitch) * ease
     end
-    local boost = math.max(0, math.min(1, (speed - s.speedFovFrom) / (s.speedFovTo - s.speedFovFrom)))
+    local boost =
+        math.max(0, math.min(1, (speed - s.speedFovFrom) / (s.speedFovTo - s.speedFovFrom)))
     self:setFov(s.fov + s.speedFov * boost, dt)
 end
 

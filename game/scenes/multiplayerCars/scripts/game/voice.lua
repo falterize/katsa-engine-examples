@@ -128,7 +128,9 @@ function Voice:send(flush)
         end
     end
     local offset = 0
-    while self.pendingCount - offset >= PACKET_SAMPLES or (flush and self.pendingCount - offset > 0) do
+    while
+        self.pendingCount - offset >= PACKET_SAMPLES or (flush and self.pendingCount - offset > 0)
+    do
         local count = math.min(PACKET_SAMPLES, self.pendingCount - offset)
         self.client.client:remote('voice'):fireServer(MuLaw.encode(self.pending + offset, count))
         offset = offset + count
@@ -202,7 +204,8 @@ function Voice:getMeters()
                 local x, y, z = self.positionOf(id)
                 -- Unknown position (the speaker is driving): the voice plays unpositioned, so
                 -- its meter shows too.
-                near = x == nil or (x - ex) ^ 2 + (y - ey) ^ 2 + (z - ez) ^ 2 <= self.hearingRange ^ 2
+                near = x == nil
+                    or (x - ex) ^ 2 + (y - ey) ^ 2 + (z - ez) ^ 2 <= self.hearingRange ^ 2
             end
             if near then
                 list[#list + 1] = { id = id, level = shown, mine = id == 0 }

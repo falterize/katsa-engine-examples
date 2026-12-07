@@ -61,7 +61,8 @@ function Lab:sync()
     end
     self.buttons.Sky3D.text = '3D sky shader: ' .. (self.sky.enabled and 'ON' or 'OFF')
     self.buttons.Fog3D.text = '3D fog shader: ' .. (self.fogShader.enabled and 'ON' or 'OFF')
-    self.buttons.Screen3D.text = '3D screen texture: ' .. (self.screenSwap.enabled and 'ON' or 'OFF')
+    self.buttons.Screen3D.text = '3D screen texture: '
+        .. (self.screenSwap.enabled and 'ON' or 'OFF')
     self.buttons.Toon3D.text = '3D toon light: ' .. (self.toon.enabled and 'ON' or 'OFF')
 end
 

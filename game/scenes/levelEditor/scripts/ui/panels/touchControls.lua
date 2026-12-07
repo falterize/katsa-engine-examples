@@ -68,21 +68,33 @@ function Panel.create(state, ui)
     }, 'text')
     local x = 190
     for _, spec in ipairs({
-        { 'Smaller', function()
-            self:resizeSelected(-10)
-        end },
-        { 'Larger', function()
-            self:resizeSelected(10)
-        end },
-        { 'Reset', function()
-            self.controls = Layout.defaults()
-            self.prefs.controls = self.controls
-            self.selected = nil
-            state:savePrefs()
-        end },
-        { 'Done', function()
-            self:finishEditing()
-        end },
+        {
+            'Smaller',
+            function()
+                self:resizeSelected(-10)
+            end,
+        },
+        {
+            'Larger',
+            function()
+                self:resizeSelected(10)
+            end,
+        },
+        {
+            'Reset',
+            function()
+                self.controls = Layout.defaults()
+                self.prefs.controls = self.controls
+                self.selected = nil
+                state:savePrefs()
+            end,
+        },
+        {
+            'Done',
+            function()
+                self:finishEditing()
+            end,
+        },
     }) do
         local button = Kit.labelButton(ui, self.bar, spec[1], 52, 24, spec[2], 'tool')
         button.position = { 0, x, 0, 6 }
@@ -269,7 +281,8 @@ function Panel:update()
     end
     self.bar.position = { 0, vx + math.max(4, (width - 420) / 2), 0, vy + 6 }
     if self.editing then
-        local label = self.selected and ('Selected: ' .. Layout.LABEL[self.selected]) or 'Drag a control to move it'
+        local label = self.selected and ('Selected: ' .. Layout.LABEL[self.selected])
+            or 'Drag a control to move it'
         if self.hint.text ~= label then
             self.hint.text = label
         end

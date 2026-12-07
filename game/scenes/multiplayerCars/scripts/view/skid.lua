@@ -83,7 +83,11 @@ function Skid:begin(index, x, y, z)
             receiveShadow = false,
             zOffset = 0.2,
             rampBindings = {
-                transparency = { { time = 0, value = 0.25 }, { time = 0.7, value = 0.35 }, { time = 1, value = 1 } },
+                transparency = {
+                    { time = 0, value = 0.25 },
+                    { time = 0.7, value = 0.35 },
+                    { time = 1, value = 1 },
+                },
             },
         })
     end)

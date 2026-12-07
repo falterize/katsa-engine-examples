@@ -26,8 +26,16 @@ local WHEEL_RADIUS, WHEEL_WIDTH = 0.315, 0.28
 local function buildWheel(world, parent, name, position)
     local node = world:create('Node3D', { name = name, position = position }, parent)
     local tire, rim = Body.wheelGeometry(WHEEL_RADIUS, WHEEL_WIDTH)
-    world:create('Mesh3D', { name = name .. 'Tire', geometry = tire, color = { 0.06, 0.06, 0.07 } }, node)
-    world:create('Mesh3D', { name = name .. 'Rim', geometry = rim, color = { 0.78, 0.8, 0.84 } }, node)
+    world:create(
+        'Mesh3D',
+        { name = name .. 'Tire', geometry = tire, color = { 0.06, 0.06, 0.07 } },
+        node
+    )
+    world:create(
+        'Mesh3D',
+        { name = name .. 'Rim', geometry = rim, color = { 0.78, 0.8, 0.84 } },
+        node
+    )
     return node
 end
 
@@ -192,8 +200,16 @@ function CarView:shedWheel(index)
         end
     else
         local tire, rim = Body.wheelGeometry(WHEEL_RADIUS, WHEEL_WIDTH)
-        world:create('Mesh3D', { name = 'LostTire' .. label, geometry = tire, color = { 0.06, 0.06, 0.07 } }, debris)
-        world:create('Mesh3D', { name = 'LostRim' .. label, geometry = rim, color = { 0.78, 0.8, 0.84 } }, debris)
+        world:create(
+            'Mesh3D',
+            { name = 'LostTire' .. label, geometry = tire, color = { 0.06, 0.06, 0.07 } },
+            debris
+        )
+        world:create(
+            'Mesh3D',
+            { name = 'LostRim' .. label, geometry = rim, color = { 0.78, 0.8, 0.84 } },
+            debris
+        )
     end
     local side = offset[1] < 0 and -1 or 1
     debris.physics:setVelocity({
@@ -227,7 +243,17 @@ function CarView:update(dt)
     }
     self.root.rotation = orientation(heading, pitch, roll, self.angles)
     local scale = self.carNode.scale
-    if scale and (scale[1] ~= 1 or scale[2] ~= 1 or scale[3] ~= 1 or self.root.scale[1] ~= 1 or self.root.scale[2] ~= 1 or self.root.scale[3] ~= 1) then
+    if
+        scale
+        and (
+            scale[1] ~= 1
+            or scale[2] ~= 1
+            or scale[3] ~= 1
+            or self.root.scale[1] ~= 1
+            or self.root.scale[2] ~= 1
+            or self.root.scale[3] ~= 1
+        )
+    then
         -- Scaling the Car node in the Explorer scales the drawn model in place around the car's pose.
         self.root.scale = { scale[1], scale[2], scale[3] }
     end
@@ -245,7 +271,10 @@ function CarView:update(dt)
         wheel.position = { offset[1], car.config.hubHeight + car.spring[index], offset[2] }
     end
     local origin = self.origin
-    origin[1], origin[2], origin[3] = (car.rx or car.x) - up[1] * drop, (car.ry or car.y) - up[2] * drop, (car.rz or car.z) - up[3] * drop
+    origin[1], origin[2], origin[3] =
+        (car.rx or car.x) - up[1] * drop,
+        (car.ry or car.y) - up[2] * drop,
+        (car.rz or car.z) - up[3] * drop
     self.skid:update(dt, car, origin, up)
     if self.engine then
         self.engine:update(dt, car.speed)

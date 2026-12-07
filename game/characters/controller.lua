@@ -87,7 +87,8 @@ function Player:step(dt)
     local p = self.body.node.position
     self.body:getVelocity(self.velocity)
     -- The solver velocity includes last step's ride on the ground; keep only the character's own.
-    self.velocity[1], self.velocity[3] = self.velocity[1] - self.carried[1], self.velocity[3] - self.carried[2]
+    self.velocity[1], self.velocity[3] =
+        self.velocity[1] - self.carried[1], self.velocity[3] - self.carried[2]
     local foot = p[2] - self.settings.standingHeight / 2
     self.rayStart[1], self.rayStart[2], self.rayStart[3] = p[1], foot + self.settings.radius, p[3]
     self.rayEnd[1], self.rayEnd[2], self.rayEnd[3] = p[1], foot - 0.025, p[3]
@@ -122,9 +123,11 @@ function Player:step(dt)
     smooth.walk:capture(self.walkBlend)
     smooth.crouch:capture(self.crouchBlend)
     self.carried[1], self.carried[2] = carriedX or 0, carriedZ or 0
-    self.velocity[1], self.velocity[3] = self.velocity[1] + self.carried[1], self.velocity[3] + self.carried[2]
+    self.velocity[1], self.velocity[3] =
+        self.velocity[1] + self.carried[1], self.velocity[3] + self.carried[2]
     self.body:setVelocity(self.velocity)
-    self.velocity[1], self.velocity[3] = self.velocity[1] - self.carried[1], self.velocity[3] - self.carried[2]
+    self.velocity[1], self.velocity[3] =
+        self.velocity[1] - self.carried[1], self.velocity[3] - self.carried[2]
 end
 
 return Player

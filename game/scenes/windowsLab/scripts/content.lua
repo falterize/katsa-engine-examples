@@ -17,9 +17,27 @@ local Lab = {}
 Lab.__index = Lab
 
 local PANELS = {
-    { title = 'Orbit A', color = { 0.9, 0.35, 0.3 }, speed = 0.7, radius = { 430, 230 }, phase = 0 },
-    { title = 'Orbit B', color = { 0.3, 0.75, 0.45 }, speed = 0.5, radius = { 520, 300 }, phase = 2.1 },
-    { title = 'Orbit C', color = { 0.3, 0.55, 0.95 }, speed = 0.9, radius = { 360, 180 }, phase = 4.2 },
+    {
+        title = 'Orbit A',
+        color = { 0.9, 0.35, 0.3 },
+        speed = 0.7,
+        radius = { 430, 230 },
+        phase = 0,
+    },
+    {
+        title = 'Orbit B',
+        color = { 0.3, 0.75, 0.45 },
+        speed = 0.5,
+        radius = { 520, 300 },
+        phase = 2.1,
+    },
+    {
+        title = 'Orbit C',
+        color = { 0.3, 0.55, 0.95 },
+        speed = 0.9,
+        radius = { 360, 180 },
+        phase = 4.2,
+    },
 }
 
 local WIDTH, HEIGHT = 260, 170

@@ -232,8 +232,7 @@ function Walker:step(dt)
         local reach = (self.grounded and not self.coyote) and settings.stickReach or 0.05
         self.rayStart[1], self.rayStart[2], self.rayStart[3] = p[1], foot + settings.radius, p[3]
         self.rayEnd[1], self.rayEnd[2], self.rayEnd[3] = p[1], foot - reach, p[3]
-        local hit =
-            self.body.space:raycast(self.rayStart, self.rayEnd, self.rayFilter, self.rayHit)
+        local hit = self.body.space:raycast(self.rayStart, self.rayEnd, self.rayFilter, self.rayHit)
         -- Climbing a slope the physics lifts the body (positive vertical speed), so rising is no
         -- proof of leaving the ground: only the moments right after a jump are excluded.
         self.jumpTimer = math.max(0, self.jumpTimer - dt)
@@ -247,7 +246,9 @@ function Walker:step(dt)
         else
             self.airTime = self.airTime + dt
             -- A short grace period keeps the walking state through one-frame ground misses.
-            self.coyote = self.grounded and self.jumpTimer == 0 and self.airTime < settings.coyoteTime
+            self.coyote = self.grounded
+                and self.jumpTimer == 0
+                and self.airTime < settings.coyoteTime
         end
         self.grounded = onGround or self.coyote
         -- Standing on something that moves (a car roof): the character rides along. `velocity`
@@ -259,7 +260,8 @@ function Walker:step(dt)
             ridden:getPointVelocity(hit.position, platform)
         end
         if self.grounded then
-            self.velocity[1], self.velocity[3] = self.velocity[1] - carry[1], self.velocity[3] - carry[3]
+            self.velocity[1], self.velocity[3] =
+                self.velocity[1] - carry[1], self.velocity[3] - carry[3]
         end
         carry[1], carry[3] = 0, 0
         -- Forward is the camera's facing, right is its screen-right (the engine is left-handed).
@@ -305,7 +307,8 @@ function Walker:step(dt)
     model.state = WalkerEntity.stateIndex[self.fsm.name]
     model.speed = math.sqrt(self.velocity[1] ^ 2 + self.velocity[3] ^ 2)
     model.walkBlend, model.crouchBlend = self.walkBlend, self.crouchBlend
-    model.walkScale, model.air, model.jumpSequence = self.walkScale, self.air, self.jumpSequence % 256
+    model.walkScale, model.air, model.jumpSequence =
+        self.walkScale, self.air, self.jumpSequence % 256
 end
 
 -- The pose that is drawn: the body's interpolated render matrix and the sampled step values.

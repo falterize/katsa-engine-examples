@@ -29,9 +29,16 @@ local function parentOf(node)
 end
 
 function Tree.create(state, ui, frame)
-    local self = setmetatable({ state = state, ui = ui, frame = frame, rows = {}, nodes = {} }, Tree)
+    local self =
+        setmetatable({ state = state, ui = ui, frame = frame, rows = {}, nodes = {} }, Tree)
     self.expanded = { [state.level] = true }
-    Kit.label(ui, frame, 'Workspace', { position = { 0, 8, 0, 4 }, size = { 1, -16, 0, 20 } }, 'title')
+    Kit.label(
+        ui,
+        frame,
+        'Workspace',
+        { position = { 0, 8, 0, 4 }, size = { 1, -16, 0, 20 } },
+        'title'
+    )
     self.actions, self.items = {}, {}
     local function action(text, width, run)
         local button = Kit.labelButton(ui, frame, text, width, 22, run, 'tool')
@@ -70,8 +77,20 @@ function Tree.create(state, ui, frame)
         canvasSize = { 0, 0, 0, 0 },
         scrollBarThickness = 6,
     }, frame, 'list')
-    self.markLine = Kit.make(ui, 'Frame', { size = { 1, 0, 0, 2 }, visible = false, zIndex = 20 }, self.scroll, 'dropLine')
-    self.markInto = Kit.make(ui, 'Frame', { size = { 1, 0, 0, ROW }, visible = false, zIndex = 19 }, self.scroll, 'dropInto')
+    self.markLine = Kit.make(
+        ui,
+        'Frame',
+        { size = { 1, 0, 0, 2 }, visible = false, zIndex = 20 },
+        self.scroll,
+        'dropLine'
+    )
+    self.markInto = Kit.make(
+        ui,
+        'Frame',
+        { size = { 1, 0, 0, ROW }, visible = false, zIndex = 19 },
+        self.scroll,
+        'dropInto'
+    )
     self.dirty = true
     state.selection:onChange(function()
         self.dirty = true
@@ -139,9 +158,19 @@ function Tree:rebuild()
         local selected = state.selection:has(node)
         local x = row.depth * INDENT
         if row.hasChildren then
-            local expander = add(Kit.labelButton(ui, self.scroll, row.expanded and '-' or '+', EXPANDER, ROW, function()
-                self:toggle(node)
-            end, 'icon'))
+            local expander = add(
+                Kit.labelButton(
+                    ui,
+                    self.scroll,
+                    row.expanded and '-' or '+',
+                    EXPANDER,
+                    ROW,
+                    function()
+                        self:toggle(node)
+                    end,
+                    'icon'
+                )
+            )
             expander.position = { 0, x, 0, y }
         end
         local hidden = node.visible == false
@@ -160,12 +189,14 @@ function Tree:rebuild()
         end
         if node ~= state.level then
             -- The class (Mesh3D, PointLight3D, ...) as a small dim detail, right-aligned.
-            local kind = add(Kit.label(ui, self.scroll, (node.className or ''):gsub('3D$', ''):gsub('2D$', ''), {
-                position = { 1, -(52 + CLASS_WIDTH), 0, y },
-                size = { 0, CLASS_WIDTH - 4, 0, ROW },
-                align = 'right',
-                fontSize = 11,
-            }, 'classTag'))
+            local kind = add(
+                Kit.label(ui, self.scroll, (node.className or ''):gsub('3D$', ''):gsub('2D$', ''), {
+                    position = { 1, -(52 + CLASS_WIDTH), 0, y },
+                    size = { 0, CLASS_WIDTH - 4, 0, ROW },
+                    align = 'right',
+                    fontSize = 11,
+                }, 'classTag')
+            )
             kind.interactable = false
             local eye = add(Kit.labelButton(ui, self.scroll, '', 24, ROW, function()
                 local ok, message = ops:setProperty({ node }, 'visible', nil, hidden)
@@ -174,13 +205,20 @@ function Tree:rebuild()
                 end
             end, 'icon'))
             eye.position = { 1, -50, 0, y }
-            state.panels.tooltip:register(eye, hidden and 'Hidden: click to show the object' or 'Visible: click to hide the object')
+            state.panels.tooltip:register(
+                eye,
+                hidden and 'Hidden: click to show the object' or 'Visible: click to hide the object'
+            )
             Icons.add(ui, eye, hidden and 'eyeOff' or 'eye', 4, (ROW - 16) / 2)
             local lock = add(Kit.labelButton(ui, self.scroll, '', 24, ROW, function()
                 ops:setLocked({ node }, not ops:isLocked(node))
             end, 'icon'))
             lock.position = { 1, -25, 0, y }
-            state.panels.tooltip:register(lock, ops:isLocked(node) and 'Locked: click to allow picking and editing' or 'Unlocked: click to lock the object against picking')
+            state.panels.tooltip:register(
+                lock,
+                ops:isLocked(node) and 'Locked: click to allow picking and editing'
+                    or 'Unlocked: click to lock the object against picking'
+            )
             Icons.add(ui, lock, ops:isLocked(node) and 'lock' or 'unlock', 4, (ROW - 16) / 2)
         end
     end
@@ -389,7 +427,8 @@ end
 
 function Tree:beginDrag()
     local state = self.state
-    local items = state.selection:has(self.press.node) and state.selection:items() or { self.press.node }
+    local items = state.selection:has(self.press.node) and state.selection:items()
+        or { self.press.node }
     self.dragSet = {}
     for _, node in ipairs(items) do
         self.dragSet[node] = true

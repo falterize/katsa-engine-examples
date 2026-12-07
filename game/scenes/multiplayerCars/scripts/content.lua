@@ -51,16 +51,15 @@ local function timed(name, build, ...)
 end
 
 function Session.new(scene)
-    local self =
-        setmetatable({
-            scene = scene,
-            views = {},
-            walkerViews = {},
-            walkerProxies = {},
-            held = {},
-            mode = 'menu',
-            lanTimer = 0,
-        }, Session)
+    local self = setmetatable({
+        scene = scene,
+        views = {},
+        walkerViews = {},
+        walkerProxies = {},
+        held = {},
+        mode = 'menu',
+        lanTimer = 0,
+    }, Session)
     local profiler = scene.manager.profiler
     -- Meters, real gravity: the terrain and walls are static bodies the vehicles will drive on.
     scene:createPhysics3D({
@@ -413,7 +412,10 @@ function Session:host(name, port, options)
             self.menu:setStatus('Starting the server ...')
             return
         end
-        katsa.log.warn('Server process unavailable (' .. tostring(reason) .. '); hosting in this process', 'multiplayerCars')
+        katsa.log.warn(
+            'Server process unavailable (' .. tostring(reason) .. '); hosting in this process',
+            'multiplayerCars'
+        )
     end
     self:hostHere(name, port, options.collisions)
 end
@@ -890,10 +892,9 @@ function Session:update(dt)
         self.hud:update(dt, {
             speed = walker.speed,
             nitro = 0,
-            info = 'On foot  -  E near a car to get in  -  ping '
-                .. math.floor(self.client:getPing())
-                .. ' ms'
-                .. self:routeInfo(),
+            info = 'On foot  -  E near a car to get in  -  ping ' .. math.floor(
+                self.client:getPing()
+            ) .. ' ms' .. self:routeInfo(),
         })
     end
     if car then
@@ -933,7 +934,10 @@ function Session:routeInfo()
             self.routeStamp = { at = now, count = planner.searches, rate = rate }
             stamp = self.routeStamp
         end
-        return ('  -  bot routes: worker (%.0f searches/s, %d waiting)'):format(stamp.rate, planner.pending)
+        return ('  -  bot routes: worker (%.0f searches/s, %d waiting)'):format(
+            stamp.rate,
+            planner.pending
+        )
     end
     local why = server.plannerFailure
     if why then

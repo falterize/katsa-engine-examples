@@ -7,7 +7,8 @@ Layout.MIN_SIZE, Layout.MAX_SIZE = 40, 220
 
 -- name -> kind; the order is the draw order and the reverse of the hit order.
 Layout.NAMES = { 'moveStick', 'lookStick', 'up', 'down', 'fast' }
-Layout.KIND = { moveStick = 'stick', lookStick = 'stick', up = 'button', down = 'button', fast = 'button' }
+Layout.KIND =
+    { moveStick = 'stick', lookStick = 'stick', up = 'button', down = 'button', fast = 'button' }
 Layout.LABEL = { moveStick = 'Move', lookStick = 'Look', up = 'Up', down = 'Down', fast = 'Fast' }
 
 function Layout.defaults()
@@ -34,7 +35,11 @@ function Layout.merge(data)
             if type(given) == 'table' then
                 for _, key in ipairs({ 'x', 'y', 'size' }) do
                     local value = given[key]
-                    if type(value) == 'number' and value == value and math.abs(value) < math.huge then
+                    if
+                        type(value) == 'number'
+                        and value == value
+                        and math.abs(value) < math.huge
+                    then
                         control[key] = value
                     end
                 end

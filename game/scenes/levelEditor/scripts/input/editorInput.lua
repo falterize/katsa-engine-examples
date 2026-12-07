@@ -52,7 +52,12 @@ end
 -- A second finger in the viewport while the first one is resting there starts a zone select.
 function Input:beginZone(id, x, y)
     local state = self.state
-    if self.zone or not (state.marquee or state.viewportPressed) or state.transform.drag or Pointer.moved > 30 then
+    if
+        self.zone
+        or not (state.marquee or state.viewportPressed)
+        or state.transform.drag
+        or Pointer.moved > 30
+    then
         return false
     end
     if not state:viewportPoint(x, y) then
@@ -124,7 +129,8 @@ function Input:mapMouseButton(button, down)
         -- Looking starts only from a press in the viewport, never on a panel.
         self.lookActive = down and not self.state:overUI() or false
         if self.lookActive then
-            self.rmb = { x = Pointer.getX(), y = Pointer.getY(), moved = 0, time = katsa.timer.getTime() }
+            self.rmb =
+                { x = Pointer.getX(), y = Pointer.getY(), moved = 0, time = katsa.timer.getTime() }
         elseif not down and self.rmb then
             -- A short press that barely moved is a click, not a look: it asks for a context menu.
             local rmb = self.rmb

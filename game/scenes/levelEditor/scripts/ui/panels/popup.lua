@@ -13,7 +13,10 @@ Popup.__index = Popup
 local ITEM, SEPARATOR, SEARCH = 22, 7, 30
 
 function Popup.create(state, ui)
-    return setmetatable({ state = state, ui = ui, wasDown = false, wasEscape = false, rows = {} }, Popup)
+    return setmetatable(
+        { state = state, ui = ui, wasDown = false, wasEscape = false, rows = {} },
+        Popup
+    )
 end
 
 function Popup:isOpen()
@@ -178,8 +181,14 @@ function Popup:update()
     local escape = katsa.keyboard.isDown('escape')
     if self.window then
         local ui = self.ui
-        local mx, my = (Pointer.getX() - ui.offsetX) / ui.scale, (Pointer.getY() - ui.offsetY) / ui.scale
-        if down and not self.wasDown and not inside(self.window, mx, my) and not (self.ignore and self.ignore(mx, my)) then
+        local mx, my =
+            (Pointer.getX() - ui.offsetX) / ui.scale, (Pointer.getY() - ui.offsetY) / ui.scale
+        if
+            down
+            and not self.wasDown
+            and not inside(self.window, mx, my)
+            and not (self.ignore and self.ignore(mx, my))
+        then
             self:close()
         elseif escape and not self.wasEscape then
             self:close()

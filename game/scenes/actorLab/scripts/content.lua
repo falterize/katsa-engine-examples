@@ -67,7 +67,8 @@ end
 local function chunks()
     local list, size = {}, math.floor(LIMIT / CHUNKS)
     for index = 1, CHUNKS do
-        list[index] = { from = (index - 1) * size + 1, to = index == CHUNKS and LIMIT or index * size }
+        list[index] =
+            { from = (index - 1) * size + 1, to = index == CHUNKS and LIMIT or index * size }
     end
     return list
 end

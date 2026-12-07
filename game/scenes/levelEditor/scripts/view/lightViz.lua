@@ -25,7 +25,10 @@ function LightViz.isLight(node)
 end
 
 function LightViz.new(world, level)
-    return setmetatable({ world = world, level = level, entries = {}, owners = {}, enabled = true, count = 0 }, LightViz)
+    return setmetatable(
+        { world = world, level = level, entries = {}, owners = {}, enabled = true, count = 0 },
+        LightViz
+    )
 end
 
 local function tint(light)
@@ -37,8 +40,10 @@ end
 -- Forward, right and up directions of a spot or sun from the node's Euler rotation.
 local function basis(rotation)
     local pitch, yaw, roll = math.rad(rotation[1]), math.rad(rotation[2]), math.rad(rotation[3])
-    local x, y, z = -math.sin(yaw) * math.cos(pitch), -math.sin(pitch), math.cos(yaw) * math.cos(pitch)
-    local dx, dy, dz = x * math.cos(roll) - y * math.sin(roll), y * math.cos(roll) + x * math.sin(roll), z
+    local x, y, z =
+        -math.sin(yaw) * math.cos(pitch), -math.sin(pitch), math.cos(yaw) * math.cos(pitch)
+    local dx, dy, dz =
+        x * math.cos(roll) - y * math.sin(roll), y * math.cos(roll) + x * math.sin(roll), z
     local rx, ry, rz = math.cos(yaw) * math.cos(roll), math.cos(yaw) * math.sin(roll), math.sin(yaw)
     local ux, uy, uz = dy * rz - dz * ry, dz * rx - dx * rz, dx * ry - dy * rx
     return { dx, dy, dz }, { rx, ry, rz }, { ux, uy, uz }
@@ -54,7 +59,13 @@ local function circle(vertices, center, u, v, radius, segments, hint)
         return add(add(center, u, math.cos(angle) * radius), v, math.sin(angle) * radius)
     end
     for step = 0, segments - 1 do
-        Builder.bar(vertices, at(step / segments * 2 * math.pi), at((step + 1) / segments * 2 * math.pi), hint, HALF)
+        Builder.bar(
+            vertices,
+            at(step / segments * 2 * math.pi),
+            at((step + 1) / segments * 2 * math.pi),
+            hint,
+            HALF
+        )
     end
 end
 
@@ -93,7 +104,13 @@ local function reachVertices(light, selected)
         circle(vertices, far, r, u, radius, 32, d)
         for i = 0, 3 do
             local a = i * math.pi / 2
-            Builder.bar(vertices, origin, add(add(far, r, math.cos(a) * radius), u, math.sin(a) * radius), d, HALF)
+            Builder.bar(
+                vertices,
+                origin,
+                add(add(far, r, math.cos(a) * radius), u, math.sin(a) * radius),
+                d,
+                HALF
+            )
         end
         Builder.bar(vertices, origin, far, r, HALF)
     else
@@ -114,7 +131,11 @@ function LightViz:create(light)
     local world = self.world
     local entry = { light = light, id = self.count }
     entry.root = world:create('Node3D', { name = 'EditorLightViz' .. entry.id, visible = false })
-    world:create('Shader3D', { name = 'OnTop', shaderPath = 'editor://shaders/onTop.glsl' }, entry.root)
+    world:create(
+        'Shader3D',
+        { name = 'OnTop', shaderPath = 'editor://shaders/onTop.glsl' },
+        entry.root
+    )
     -- The pick sphere: small, solid, tinted; a click on it selects the light.
     entry.pick = world:create('Mesh3D', {
         name = 'EditorLightPick' .. entry.id,
@@ -206,7 +227,14 @@ function LightViz:update(selection, show, camera)
         local color = tint(light)
         local rotation = light.rotation or { 0, 0, 0 }
         local base = ('%s|%.3f|%.3f|%.3f|%.3f|%.3f|%.3f'):format(
-            light.className, rotation[1], rotation[2], rotation[3], light.range or 0, light.radius or 0, 0)
+            light.className,
+            rotation[1],
+            rotation[2],
+            rotation[3],
+            light.range or 0,
+            light.radius or 0,
+            0
+        )
         if entry.color ~= color[1] + color[2] * 7 + color[3] * 13 then
             entry.color = color[1] + color[2] * 7 + color[3] * 13
             entry.image.imageColor = { color[1], color[2], color[3] }

@@ -29,7 +29,8 @@ function CollisionModels.build(self, scene)
         local collider = scene.world:create('Collider3D', {
             name = 'PyramidCollider.' .. label,
             shape = 'Geometry',
-            geometrySource = level == 'Single Convex' and 'shared://models/examples/pyramid.obj' or mesh,
+            geometrySource = level == 'Single Convex' and 'shared://models/examples/pyramid.obj'
+                or mesh,
             size = level == 'Single Convex' and { 32, 32, 32 } or { 1, 1, 1 },
             collisionLevel = level,
         }, body)

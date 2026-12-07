@@ -269,10 +269,15 @@ function Interface.create(self)
     end)
     self:sync()
     -- With ImGui the control list is a window and the comparison takes the whole card.
-    require('source.engine.ui.widgets.collapsible').adopt(scene, 'Shader controls', self.controls, function()
-        self.views.position = { 0, 8, 0, 8 }
-        self.views.size = { 1, -16, 1, -16 }
-    end)
+    require('source.engine.ui.widgets.collapsible').adopt(
+        scene,
+        'Shader controls',
+        self.controls,
+        function()
+            self.views.position = { 0, 8, 0, 8 }
+            self.views.size = { 1, -16, 1, -16 }
+        end
+    )
 end
 
 return Interface

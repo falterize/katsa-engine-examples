@@ -61,7 +61,14 @@ function AvatarEntity.define(endpoint)
         set = set,
         validate = validate,
         clientAuthoritative = true,
-        fields = { 'position:vec3', 'heading:angle', 'speed:f32', 'walkScale:f32', 'crouch:bool', 'air:bool' },
+        fields = {
+            'position:vec3',
+            'heading:angle',
+            'speed:f32',
+            'walkScale:f32',
+            'crouch:bool',
+            'air:bool',
+        },
     })
 end
 

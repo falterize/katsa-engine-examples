@@ -38,7 +38,8 @@ function Importer.place(state, stored, kind, action, slot)
     local position = state:placement()
     local x = position[1] + (slot or 0) * 3
     if kind == 'model' and (action == nil or action == 'add') then
-        local ok, message = pcall(state.ops.placeModel, state.ops, stored, { x, position[2], position[3] })
+        local ok, message =
+            pcall(state.ops.placeModel, state.ops, stored, { x, position[2], position[3] })
         if not ok then
             state:notify('Cannot load the model: ' .. tostring(message))
         end
@@ -101,7 +102,10 @@ function Importer.dialog(state)
         }
     )
     if not paths then
-        state:notify(tostring(reason or 'No file dialog here') .. ' - copy files into the level folder shown in Assets, or drop them on the window')
+        state:notify(
+            tostring(reason or 'No file dialog here')
+                .. ' - copy files into the level folder shown in Assets, or drop them on the window'
+        )
         state.panels.browser:openAssets()
         return
     end

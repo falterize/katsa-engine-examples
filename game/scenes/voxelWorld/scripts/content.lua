@@ -38,7 +38,8 @@ function Content.new(scene)
     camera.drawDistance = view * 2 + 64
     camera.position = { 0, 80, 0 }
     camera.rotation = { -15, 0, 0 }
-    self.interaction = Interaction.new(scene, self.voxels, self.walker, self.hotbar, camera, settings.player)
+    self.interaction =
+        Interaction.new(scene, self.voxels, self.walker, self.hotbar, camera, settings.player)
     scene.input = Input.new(scene, self)
     self.look = function(dx, dy)
         camera:look(dx, dy, settings.player.sensitivity)
@@ -84,8 +85,13 @@ function Content:updateStatus()
     end
     local text = ('%s   XYZ %.1f %.1f %.1f\nChunks %d, faces %d (only visible ones), generating %d, meshing %d\n%s\nWASD move, Space jump (double tap or F: fly), Shift down, Ctrl sprint\nLMB break, RMB place, MMB pick, wheel/1-9 slot, E blocks, Tab menu'):format(
         walker.flying and 'Flying' or 'Walking',
-        walker.x, walker.y, walker.z,
-        stats.chunks, stats.faces, self.voxels.generating, self.voxels.meshing,
+        walker.x,
+        walker.y,
+        walker.z,
+        stats.chunks,
+        stats.faces,
+        self.voxels.generating,
+        self.voxels.meshing,
         self.voxels:actorLine()
     )
     if not self.spawned then

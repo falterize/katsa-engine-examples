@@ -58,9 +58,11 @@ end
 -- Top-level selected nodes that are not locked.
 function Tool:targets()
     local content, result = self.content, {}
-    for _, node in ipairs(TreeModel.topLevel(content.selection:items(), function(n)
-        return n.parent
-    end)) do
+    for _, node in
+        ipairs(TreeModel.topLevel(content.selection:items(), function(n)
+            return n.parent
+        end))
+    do
         -- Nodes without a 3D position cannot be transformed: a few are non-spatial, and surface
         -- nodes (decals, surface UI) have a 4-component UDim2 position on their parent's face.
         if node.position and #node.position == 3 and not content.ops:isLocked(node) then
@@ -82,12 +84,19 @@ function Tool:frameState()
     if content.pivotMode == 'Center' and #nodes > 1 then
         pivot = { 0, 0, 0 }
         for _, node in ipairs(nodes) do
-            pivot[1], pivot[2], pivot[3] = pivot[1] + node.position[1], pivot[2] + node.position[2], pivot[3] + node.position[3]
+            pivot[1], pivot[2], pivot[3] =
+                pivot[1] + node.position[1],
+                pivot[2] + node.position[2],
+                pivot[3] + node.position[3]
         end
         pivot[1], pivot[2], pivot[3] = pivot[1] / #nodes, pivot[2] / #nodes, pivot[3] / #nodes
     end
     local world = primary:getWorldMatrix()
-    local offset = { world[4] - primary.position[1], world[8] - primary.position[2], world[12] - primary.position[3] }
+    local offset = {
+        world[4] - primary.position[1],
+        world[8] - primary.position[2],
+        world[12] - primary.position[3],
+    }
     local rotation = content.space == 'Local' and primary.rotation or ZERO
     local matrix = M.compose(ZERO, rotation, ONE)
     return {
@@ -109,7 +118,8 @@ end
 function Tool:ray(x, y)
     local origin, direction = self.content.camera:screenRay(x, y, self.origin, self.direction)
     local length = math.sqrt(direction[1] ^ 2 + direction[2] ^ 2 + direction[3] ^ 2)
-    direction[1], direction[2], direction[3] = direction[1] / length, direction[2] / length, direction[3] / length
+    direction[1], direction[2], direction[3] =
+        direction[1] / length, direction[2] / length, direction[3] / length
     return { origin, direction }
 end
 
@@ -146,10 +156,26 @@ function Tool:update()
         else
             self:finish()
         end
-    elseif not x or content.fly:isLooking() or content:overUI() or not content:viewportPoint(mouseX, mouseY) then
+    elseif
+        not x
+        or content.fly:isLooking()
+        or content:overUI()
+        or not content:viewportPoint(mouseX, mouseY)
+    then
         self.gizmo:highlight(nil)
     else
-        self.gizmo:highlight((GizmoMath.pick(tool, self:ray(x, y), frame.world, frame.axes, self.length, self.tolerance)))
+        self.gizmo:highlight(
+            (
+                GizmoMath.pick(
+                    tool,
+                    self:ray(x, y),
+                    frame.world,
+                    frame.axes,
+                    self.length,
+                    self.tolerance
+                )
+            )
+        )
     end
 end
 
@@ -159,7 +185,8 @@ function Tool:begin(x, y)
         return false
     end
     local ray = self:ray(x, y)
-    local handle = GizmoMath.pick(content.tool, ray, frame.world, frame.axes, self.length, self.tolerance)
+    local handle =
+        GizmoMath.pick(content.tool, ray, frame.world, frame.axes, self.length, self.tolerance)
     if not handle then
         return false
     end
@@ -181,7 +208,8 @@ function Tool:begin(x, y)
         if not point then
             return false
         end
-        drag.u0 = { point[1] - frame.world[1], point[2] - frame.world[2], point[3] - frame.world[3] }
+        drag.u0 =
+            { point[1] - frame.world[1], point[2] - frame.world[2], point[3] - frame.world[3] }
     elseif axisIndex then
         drag.t0 = Snap.axisParameter(ray[1], ray[2], frame.world, frame.axes[axisIndex])
         if not drag.t0 then
@@ -232,7 +260,8 @@ function Tool:move(x, y)
             local distance = t - drag.t0
             if on then
                 if content.space == 'World' then
-                    distance = Snap.value(frame.world[axisIndex] + distance, step.move) - frame.world[axisIndex]
+                    distance = Snap.value(frame.world[axisIndex] + distance, step.move)
+                        - frame.world[axisIndex]
                 else
                     distance = Snap.value(distance, step.move)
                 end
@@ -284,7 +313,8 @@ function Tool:move(x, y)
         if not point then
             return
         end
-        local u = { point[1] - frame.world[1], point[2] - frame.world[2], point[3] - frame.world[3] }
+        local u =
+            { point[1] - frame.world[1], point[2] - frame.world[2], point[3] - frame.world[3] }
         local axis = frame.axes[axisIndex]
         local angle = Snap.angleAround(axis, drag.u0, u)
         if on then
@@ -292,7 +322,9 @@ function Tool:move(x, y)
         end
         drag.angle = angle
         for _, entry in ipairs(drag.nodes) do
-            local position = #drag.nodes > 1 and GizmoMath.rotatePoint(entry.position, frame.pivot, axis, angle) or nil
+            local position = #drag.nodes > 1
+                    and GizmoMath.rotatePoint(entry.position, frame.pivot, axis, angle)
+                or nil
             write(
                 entry,
                 position,

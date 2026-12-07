@@ -50,7 +50,18 @@ local function garageBoxes()
     local width, depth = g.x1 - g.x0, g.z1 - g.z0
     local centerX, centerZ = (g.x0 + g.x1) / 2, (g.z0 + g.z1) / 2
     local grey, dark = { 0.5, 0.5, 0.52 }, { 0.38, 0.38, 0.4 }
-    box('GarageDeck', centerX, g.deckY - g.thickness / 2, centerZ, width, g.thickness, depth, nil, grey, 2)
+    box(
+        'GarageDeck',
+        centerX,
+        g.deckY - g.thickness / 2,
+        centerZ,
+        width,
+        g.thickness,
+        depth,
+        nil,
+        grey,
+        2
+    )
     local c = g.curb
     local top = g.deckY + c / 2
     box('GarageCurbS', centerX, top, g.z0 + 0.25, width, c, 0.5, nil, dark, 2)
@@ -62,7 +73,17 @@ local function garageBoxes()
     box('GarageCurbES', g.x1 - 0.25, top, g.z0 + south / 2, 0.5, c, south, nil, dark, 2)
     box('GarageCurbEN', g.x1 - 0.25, top, g.z1 - north / 2, 0.5, c, north, nil, dark, 2)
     for index, column in ipairs(Arena.garageColumns()) do
-        box('GarageColumn' .. index, column[1], (g.deckY - g.thickness) / 2, column[2], 1, g.deckY - g.thickness, 1, nil, dark)
+        box(
+            'GarageColumn' .. index,
+            column[1],
+            (g.deckY - g.thickness) / 2,
+            column[2],
+            1,
+            g.deckY - g.thickness,
+            1,
+            nil,
+            dark
+        )
     end
     -- The ramp: a slab tilted so its top surface runs from the ground (x1) up to the deck (x0).
     local length, rise = r.x1 - r.x0, g.deckY

@@ -117,8 +117,10 @@ function ColorPicker:refresh()
     local half = WHEEL / 2
     local angle = self.h * 2 * math.pi
     self.marker.position = {
-        0, PAD + half + math.cos(angle) * self.s * half - 5,
-        0, PAD + half + math.sin(angle) * self.s * half - 5,
+        0,
+        PAD + half + math.cos(angle) * self.s * half - 5,
+        0,
+        PAD + half + math.sin(angle) * self.s * half - 5,
     }
     self.barMarker.position = { 0, PAD + self.v * (WHEEL - 4) - 1, 0, PAD + WHEEL + 8 }
     return self:current()
@@ -139,8 +141,10 @@ function ColorPicker:show(row, x, y)
     self.window = Kit.make(ui, 'Frame', {
         name = 'ColorPicker',
         position = {
-            0, math.max(2, math.min(x, ui.width - WIDTH - 2)),
-            0, math.max(2, math.min(y, ui.height - HEIGHT - 2)),
+            0,
+            math.max(2, math.min(x, ui.width - WIDTH - 2)),
+            0,
+            math.max(2, math.min(y, ui.height - HEIGHT - 2)),
         },
         size = { 0, WIDTH, 0, HEIGHT },
         zIndex = 41,
@@ -230,7 +234,8 @@ function ColorPicker:update()
     local escape = katsa.keyboard.isDown('escape')
     if self.window then
         local ui = self.ui
-        local mx, my = (Pointer.getX() - ui.offsetX) / ui.scale, (Pointer.getY() - ui.offsetY) / ui.scale
+        local mx, my =
+            (Pointer.getX() - ui.offsetX) / ui.scale, (Pointer.getY() - ui.offsetY) / ui.scale
         if down and not self.wasDown then
             if rectangle(self.wheel, mx, my) then
                 self.dragging = 'wheel'

@@ -131,7 +131,8 @@ end
 function Lab:update(dt)
     self.time = self.time + dt
     local t = self.time
-    self.ball.position = { -6 + math.cos(t * 2.2) * 3.5, 2 + math.sin(t * 4.4) * 0.8, math.sin(t * 2.2) * 3.5 }
+    self.ball.position =
+        { -6 + math.cos(t * 2.2) * 3.5, 2 + math.sin(t * 4.4) * 0.8, math.sin(t * 2.2) * 3.5 }
     self.blade.position = { 6, 2.5, 0 }
     self.blade.rotation = { 0, 0, math.sin(t * 3) * 80 }
     self.scene.world:updateNodes(dt)

@@ -43,7 +43,10 @@ local function plain(group, label, class, extra)
         group = group,
         label = label,
         make = function(content, position)
-            local properties = { name = Clone.uniqueName(content.world, label), position = { position[1], position[2] + 2, position[3] } }
+            local properties = {
+                name = Clone.uniqueName(content.world, label),
+                position = { position[1], position[2] + 2, position[3] },
+            }
             for key, value in pairs(extra or {}) do
                 properties[key] = value
             end
@@ -68,8 +71,22 @@ local function volume(label, trigger)
                 bodyType = 'Static',
                 position = lifted(position, 3),
             })
-            ops:create('Collider3D', { name = name .. 'Collider', shape = 'Box', size = { 3, 3, 3 }, isTrigger = trigger }, body)
-            ops:create('Mesh3D', { name = name .. 'View', kind = 'cube', size = { 3, 3, 3 }, color = color, transparency = transparency }, body)
+            ops:create(
+                'Collider3D',
+                { name = name .. 'Collider', shape = 'Box', size = { 3, 3, 3 }, isTrigger = trigger },
+                body
+            )
+            ops:create(
+                'Mesh3D',
+                {
+                    name = name .. 'View',
+                    kind = 'cube',
+                    size = { 3, 3, 3 },
+                    color = color,
+                    transparency = transparency,
+                },
+                body
+            )
             undo:commit()
             content.selection:set({ body })
             return body

@@ -52,17 +52,14 @@ function Content.new(scene)
         end
     end
     orbit:update()
-    return setmetatable(
-        {
-            scene = scene,
-            lod = lod,
-            player = player,
-            orbit = orbit,
-            animation = Animation.new(player),
-            ragdoll = ragdoll,
-        },
-        Content
-    )
+    return setmetatable({
+        scene = scene,
+        lod = lod,
+        player = player,
+        orbit = orbit,
+        animation = Animation.new(player),
+        ragdoll = ragdoll,
+    }, Content)
 end
 
 function Content:release()

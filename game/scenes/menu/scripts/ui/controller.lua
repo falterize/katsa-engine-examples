@@ -47,7 +47,8 @@ function Menu:load()
     for _, entry in ipairs(Catalog.entries) do
         local package = Loader.open(entry.id, Catalog)
         local menu = package.menu
-        entries[#entries + 1] = { title = menu.title or package.id, id = package.id, tags = Tags.of(menu) }
+        entries[#entries + 1] =
+            { title = menu.title or package.id, id = package.id, tags = Tags.of(menu) }
         package:release()
     end
 
@@ -159,7 +160,8 @@ function Menu:load()
     local function refreshChips()
         for tag, chip in pairs(chips) do
             chip.text = (self.selectedTags[tag] and '[x]  ' or '[  ]  ') .. chip.label
-            chip.backgroundColor = self.selectedTags[tag] and { 0.12, 0.34, 0.5 } or { 0.075, 0.15, 0.23 }
+            chip.backgroundColor = self.selectedTags[tag] and { 0.12, 0.34, 0.5 }
+                or { 0.075, 0.15, 0.23 }
         end
     end
     do

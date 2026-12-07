@@ -312,7 +312,9 @@ function PhysicsCar:step(dt)
         model.nitro = math.max(0, model.nitro - config.nitroDrain * dt)
     end
     local lostWheels = require('scene.nodes.vehicle.damage').countDetached(model.detached)
-    local top = config.maxSpeed * (boosting and config.nitroSpeedMultiplier or 1) * (1 - 0.15 * lostWheels)
+    local top = config.maxSpeed
+        * (boosting and config.nitroSpeedMultiplier or 1)
+        * (1 - 0.15 * lostWheels)
     local limit = config.maxSteer / (1 + math.abs(speed) / config.steerSpeedFalloff)
     model.steerAngle =
         approach(model.steerAngle, math.max(-1, math.min(1, input.steer or 0)) * limit, 180, dt)
@@ -351,9 +353,13 @@ function PhysicsCar:step(dt)
             local rate = (x - self.compression[i]) / dt
             self.compression[i] = x
             if x > 0 then
-                local force = math.min(t.stiffness * x + t.damping * rate, mass * 9.81 * t.gravityScale * 1.5)
+                local force =
+                    math.min(t.stiffness * x + t.damping * rate, mass * 9.81 * t.gravityScale * 1.5)
                 if force > 0 then
-                    body:applyForceAt({ up[1] * force, up[2] * force, up[3] * force }, { mx, my, mz })
+                    body:applyForceAt(
+                        { up[1] * force, up[2] * force, up[3] * force },
+                        { mx, my, mz }
+                    )
                 end
                 self.grounded[i] = true
                 grounded = grounded + 1
@@ -382,13 +388,18 @@ function PhysicsCar:step(dt)
                 longitudinal = config.brake * throttle
             else
                 local taper = math.max(0, 1 - (speed / top) ^ 2)
-                longitudinal = config.acceleration * (boosting and config.nitroMultiplier or 1) * throttle * taper * driving / share
+                longitudinal = config.acceleration
+                    * (boosting and config.nitroMultiplier or 1)
+                    * throttle
+                    * taper
+                    * driving
+                    / share
             end
         elseif throttle < 0 then
             if speed > 0.5 then
                 longitudinal = config.brake * throttle
             else
-                local taper = math.max(0, 1 - (-speed) / config.reverseSpeed)
+                local taper = math.max(0, 1 - -speed / config.reverseSpeed)
                 longitudinal = config.acceleration * 0.6 * throttle * taper * driving / share
             end
         else
@@ -436,7 +447,8 @@ function PhysicsCar:step(dt)
             local spin = wx * up[1] + wy * up[2] + wz * up[3]
             -- Tilt rate without the yaw spin.
             wx, wy, wz = wx - up[1] * spin, wy - up[2] * spin, wz - up[3] * spin
-            local sx, sy, sz = t.levelStiffness * ex - t.levelDamping * wx,
+            local sx, sy, sz =
+                t.levelStiffness * ex - t.levelDamping * wx,
                 t.levelStiffness * ey - t.levelDamping * wy,
                 t.levelStiffness * ez - t.levelDamping * wz
             -- Roll inertia of the box (about forward), used for both axes: gentle on pitch.
@@ -463,7 +475,8 @@ end
 function PhysicsCar:autoFlip(dt, up, forward, grounded)
     local t = self.tuning
     local tilted = up[2] < 0.35
-    local resting = math.abs(self.model.speed) < 6 and (grounded > 0 or next(self.node.physics:getContacts()) ~= nil)
+    local resting = math.abs(self.model.speed) < 6
+        and (grounded > 0 or next(self.node.physics:getContacts()) ~= nil)
     if tilted and resting then
         self.flippedFor = (self.flippedFor or 0) + dt
     elseif up[2] > 0.8 then
@@ -546,7 +559,10 @@ function PhysicsCar:meetStandIns(pushers)
                     local nx, nz = dx / distance, dz / distance
                     local closing = (previous[1] - u[1]) * nx + (previous[3] - u[3]) * nz
                     for _, sample in ipairs(pusher.history or {}) do
-                        closing = math.min(closing, (previous[1] - sample[2]) * nx + (previous[3] - sample[3]) * nz)
+                        closing = math.min(
+                            closing,
+                            (previous[1] - sample[2]) * nx + (previous[3] - sample[3]) * nz
+                        )
                     end
                     if closing < -0.3 then
                         local change = math.min(HIT_MAX_CHANGE, (1 + RESTITUTION) * -closing * 0.5)
@@ -599,7 +615,8 @@ function PhysicsCar.meetCars(bodies)
                         local nx, nz = dx / distance, dz / distance
                         local closing = (pa[1] - pb[1]) * nx + (pa[3] - pb[3]) * nz
                         if closing > 0.3 then
-                            local change = math.min(HIT_MAX_CHANGE, (1 + RESTITUTION) * closing * 0.5)
+                            local change =
+                                math.min(HIT_MAX_CHANGE, (1 + RESTITUTION) * closing * 0.5)
                             a.hitTimes[b], b.hitTimes[a] = now, now
                             local va = a.node.physics:getVelocity(a.velocity)
                             va[1], va[3] = pa[1] - nx * change, pa[3] - nz * change
@@ -637,7 +654,8 @@ function PhysicsCar:readState()
     -- Pitch (nose up positive) and roll (right side up positive) in the car's own frame.
     local pitch = math.asin(math.max(-1, math.min(1, forward[2])))
     model.pitch = math.deg(pitch)
-    model.roll = math.deg(math.asin(math.max(-1, math.min(1, right[2] / math.max(0.2, math.cos(pitch))))))
+    model.roll =
+        math.deg(math.asin(math.max(-1, math.min(1, right[2] / math.max(0.2, math.cos(pitch))))))
     model.speed = dot(v, forward)
     model.slide = dot(v, right)
     model.vertical = v[2]

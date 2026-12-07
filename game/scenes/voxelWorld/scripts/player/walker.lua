@@ -9,12 +9,20 @@ function Walker.new(world, settings)
     return setmetatable({
         world = world,
         settings = settings,
-        x = 0, y = 0, z = 0,
-        vx = 0, vy = 0, vz = 0,
+        x = 0,
+        y = 0,
+        z = 0,
+        vx = 0,
+        vy = 0,
+        vz = 0,
         onGround = false,
         flying = false,
         -- Walking input: forward/strafe in -1..1; jump and descend are held keys.
-        forward = 0, strafe = 0, jump = false, descend = false, sprint = false,
+        forward = 0,
+        strafe = 0,
+        jump = false,
+        descend = false,
+        sprint = false,
         yaw = 0,
     }, Walker)
 end

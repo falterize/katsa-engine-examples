@@ -21,7 +21,15 @@ function Level.create(state)
                 cellSize = { TILE, TILE },
                 size = { 1, 0, 1, 0 },
             }, collider)
-            map:fillTerrain(0, 0, math.ceil(w / TILE) - 1, math.ceil(h / TILE) - 1, 'ground', nil, ui)
+            map:fillTerrain(
+                0,
+                0,
+                math.ceil(w / TILE) - 1,
+                math.ceil(h / TILE) - 1,
+                'ground',
+                nil,
+                ui
+            )
             return body, map
         end
         local visual = ui:create('Frame', {

@@ -13,7 +13,11 @@ return require('source.engine.scenes.packed.scene').define(function(scene, conte
         linearDamping = 0,
         angularDamping = 0,
     })
-    world:create('Collider3D', { name = 'Capsule', shape = 'Capsule', radius = 0.5, height = 1 }, body)
+    world:create(
+        'Collider3D',
+        { name = 'Capsule', shape = 'Capsule', radius = 0.5, height = 1 },
+        body
+    )
     -- Prefabs nest: the character is its own prefab, in the assets of the scene that loads this one.
     local visual = world.prefabs:instantiate(
         '../scene://prefabs/avatar',

@@ -21,9 +21,11 @@ local function newToken()
         local bytes = file:read(16)
         file:close()
         if bytes and #bytes == 16 then
-            return (bytes:gsub('.', function(char)
-                return ('%02x'):format(char:byte())
-            end))
+            return (
+                bytes:gsub('.', function(char)
+                    return ('%02x'):format(char:byte())
+                end)
+            )
         end
     end
     math.randomseed(os.time() + math.floor(os.clock() * 1e6))
@@ -46,11 +48,16 @@ function ServerProcess.start(options)
     end
     local token = newToken()
     local arguments = {
-        '--scene', options.scene,
-        '--server', tostring(options.port),
-        '--name', options.name,
-        '--max-players', tostring(options.maxPlayers or 8),
-        '--admin-token', token,
+        '--scene',
+        options.scene,
+        '--server',
+        tostring(options.port),
+        '--name',
+        options.name,
+        '--max-players',
+        tostring(options.maxPlayers or 8),
+        '--admin-token',
+        token,
         '--close-with-host',
     }
     for _, value in ipairs(options.extra or {}) do

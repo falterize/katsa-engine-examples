@@ -10,11 +10,17 @@ function Scene.create(scene, context)
     local world3D = scene.root:find('World3D')
     world3D.currentCamera = world3D:create('Camera3D', {})
     scene.resources:define('bricks', { path = 'shared://textures/surfaces/bricks.jpg' })
-    scene.resources:define('deltarune', { path = 'scene://textures/deltarune.jpg', filter = 'nearest' })
+    scene.resources:define(
+        'deltarune',
+        { path = 'scene://textures/deltarune.jpg', filter = 'nearest' }
+    )
     scene.resources:define('dirt', { path = 'shared://textures/surfaces/dirt.jpg' })
     scene.resources:define('second', { path = 'scene://textures/second.jpg' })
     scene.resources:define('skebob', { path = 'scene://textures/skebob.jpg' })
-    scene.resources:define('stone', { path = 'shared://textures/surfaces/stone.png', filter = 'nearest' })
+    scene.resources:define(
+        'stone',
+        { path = 'shared://textures/surfaces/stone.png', filter = 'nearest' }
+    )
     local Content = context:require('scripts.content')
     local state = Content.new(scene)
     state.scene = scene

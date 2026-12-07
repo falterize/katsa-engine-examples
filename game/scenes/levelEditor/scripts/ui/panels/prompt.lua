@@ -22,7 +22,13 @@ function Prompt.create(state, ui)
         zIndex = 61,
         visible = false,
     }, ui.content, 'window')
-    self.title = Kit.label(ui, self.window, '', { position = { 0, 14, 0, 10 }, size = { 1, -28, 0, 22 }, fontSize = 15 }, 'title')
+    self.title = Kit.label(
+        ui,
+        self.window,
+        '',
+        { position = { 0, 14, 0, 10 }, size = { 1, -28, 0, 22 }, fontSize = 15 },
+        'title'
+    )
     self.field = Kit.make(ui, 'TextBox', {
         position = { 0, 14, 0, 40 },
         size = { 1, -28, 0, 28 },

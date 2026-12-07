@@ -40,7 +40,10 @@ local function allowed(session, a, b)
 end
 
 function Pinch.pressed(session, id, x, y)
-    if id ~= 'mouse' and not session.scene.root:find('World3D/World2D'):blocksWorldClick(x, y, true) then
+    if
+        id ~= 'mouse'
+        and not session.scene.root:find('World3D/World2D'):blocksWorldClick(x, y, true)
+    then
         session.touches = session.touches or {}
         session.touches[id] = { x, y }
         session.pinchLast = distance(session, session.touches)

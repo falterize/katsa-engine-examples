@@ -210,8 +210,10 @@ end
 -- Every car gets its own geometry (its vertices are dented individually) over the shared rest pose.
 function Body.create()
     template = template or buildTemplate()
-    return { geometry = make(template.paint), rest = template.paint },
-        { geometry = make(template.glass), rest = template.glass }
+    return { geometry = make(template.paint), rest = template.paint }, {
+        geometry = make(template.glass),
+        rest = template.glass,
+    }
 end
 
 -- Re-applies the dents of `deformation` to the rest pose and uploads the result.
@@ -245,9 +247,13 @@ local function cylinder(radius, width, segments)
         local ny1, nz1 = y1 / radius, z1 / radius
         -- Tread.
         out[#out + 1], out[#out + 2], out[#out + 3] =
-            v(-half, y0, z0, 0, ny0, nz0), v(half, y1, z1, 0, ny1, nz1), v(half, y0, z0, 0, ny0, nz0)
+            v(-half, y0, z0, 0, ny0, nz0),
+            v(half, y1, z1, 0, ny1, nz1),
+            v(half, y0, z0, 0, ny0, nz0)
         out[#out + 1], out[#out + 2], out[#out + 3] =
-            v(-half, y0, z0, 0, ny0, nz0), v(-half, y1, z1, 0, ny1, nz1), v(half, y1, z1, 0, ny1, nz1)
+            v(-half, y0, z0, 0, ny0, nz0),
+            v(-half, y1, z1, 0, ny1, nz1),
+            v(half, y1, z1, 0, ny1, nz1)
         -- Sidewalls.
         out[#out + 1], out[#out + 2], out[#out + 3] =
             v(half, 0, 0, 1, 0, 0), v(half, y0, z0, 1, 0, 0), v(half, y1, z1, 1, 0, 0)

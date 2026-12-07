@@ -7,7 +7,10 @@ local Undo = {}
 Undo.__index = Undo
 
 function Undo.new(limit)
-    return setmetatable({ done = {}, undone = {}, limit = limit or 200, depth = 0, version = 0 }, Undo)
+    return setmetatable(
+        { done = {}, undone = {}, limit = limit or 200, depth = 0, version = 0 },
+        Undo
+    )
 end
 
 local function trim(self)

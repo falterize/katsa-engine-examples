@@ -138,9 +138,15 @@ function Input:buildTouchButtons()
     local off, on = { 0.12, 0.3, 0.45 }, { 0.2, 0.55, 0.3 }
     local held = self.touchHeld
     local function hold(node, key)
-        node:connect('press', function() held[key] = true end)
-        node:connect('release', function() held[key] = false end)
-        node:connect('cancel', function() held[key] = false end)
+        node:connect('press', function()
+            held[key] = true
+        end)
+        node:connect('release', function()
+            held[key] = false
+        end)
+        node:connect('cancel', function()
+            held[key] = false
+        end)
     end
     local function toggle(node, key, label)
         node:connect('press', function()

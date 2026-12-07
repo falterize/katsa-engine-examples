@@ -93,7 +93,10 @@ function Scene:refill()
         local haystack = (entry.name .. ' ' .. plugin .. ' ' .. entry.tab):lower()
         if (self.tab == 'All' or entry.tab == self.tab) and haystack:find(self.query, 1, true) then
             shown = shown + 1
-            local label = entry.name .. ' / ' .. (entry.plugin and ('plugin ' .. entry.plugin .. ' / ') or '') .. entry.zone
+            local label = entry.name
+                .. ' / '
+                .. (entry.plugin and ('plugin ' .. entry.plugin .. ' / ') or '')
+                .. entry.zone
             do
                 local node = self._ui:labelButton({
                     position = { 0, 0, 0, (shown - 1) * 46 },

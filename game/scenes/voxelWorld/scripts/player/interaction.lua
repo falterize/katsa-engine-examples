@@ -12,12 +12,22 @@ local function outlineGeometry()
     local lo, hi, t = -0.503, 0.503, 0.012
     local function box(x0, y0, z0, x1, y1, z1)
         local c = {
-            { x0, y0, z0 }, { x1, y0, z0 }, { x1, y1, z0 }, { x0, y1, z0 },
-            { x0, y0, z1 }, { x1, y0, z1 }, { x1, y1, z1 }, { x0, y1, z1 },
+            { x0, y0, z0 },
+            { x1, y0, z0 },
+            { x1, y1, z0 },
+            { x0, y1, z0 },
+            { x0, y0, z1 },
+            { x1, y0, z1 },
+            { x1, y1, z1 },
+            { x0, y1, z1 },
         }
         local quads = {
-            { 1, 2, 3, 4, 0, 0, -1 }, { 6, 5, 8, 7, 0, 0, 1 }, { 5, 1, 4, 8, -1, 0, 0 },
-            { 2, 6, 7, 3, 1, 0, 0 }, { 4, 3, 7, 8, 0, 1, 0 }, { 5, 6, 2, 1, 0, -1, 0 },
+            { 1, 2, 3, 4, 0, 0, -1 },
+            { 6, 5, 8, 7, 0, 0, 1 },
+            { 5, 1, 4, 8, -1, 0, 0 },
+            { 2, 6, 7, 3, 1, 0, 0 },
+            { 4, 3, 7, 8, 0, 1, 0 },
+            { 5, 6, 2, 1, 0, -1, 0 },
         }
         for _, q in ipairs(quads) do
             local a, b, cc, d = c[q[1]], c[q[2]], c[q[3]], c[q[4]]
@@ -66,7 +76,8 @@ end
 -- Looks along the camera ray; called once per frame after the camera moved.
 function Interaction:update()
     local pitch, yaw = math.rad(self.camera.rotation[1]), math.rad(self.camera.rotation[2])
-    local dx, dy, dz = math.sin(yaw) * math.cos(pitch), math.sin(pitch), math.cos(yaw) * math.cos(pitch)
+    local dx, dy, dz =
+        math.sin(yaw) * math.cos(pitch), math.sin(pitch), math.cos(yaw) * math.cos(pitch)
     local w = self.walker
     local hit = Raycast.cast(self.world, w.x, w.y + self.eye, w.z, dx, dy, dz, self.reach)
     self.target = hit

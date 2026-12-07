@@ -41,7 +41,10 @@ function FlyCamera:updateTouch(dt)
         return
     end
     if touch.lookX ~= 0 or touch.lookY ~= 0 then
-        self:look(touch.lookX * LOOK_RATE * touch.lookSpeed * dt, -touch.lookY * LOOK_RATE * touch.lookSpeed * dt)
+        self:look(
+            touch.lookX * LOOK_RATE * touch.lookSpeed * dt,
+            -touch.lookY * LOOK_RATE * touch.lookSpeed * dt
+        )
     end
     if touch.moveX ~= 0 or touch.moveY ~= 0 or touch.vertical ~= 0 then
         local factor = touch.fast and self.fast or 1

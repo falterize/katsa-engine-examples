@@ -268,7 +268,12 @@ function Mesher.build(data, neighbours)
                             local packed = key - 100000
                             tile = packed % 16
                             local code = math.floor(packed / 16)
-                            ao = { code % 4, math.floor(code / 4) % 4, math.floor(code / 16) % 4, math.floor(code / 64) % 4 }
+                            ao = {
+                                code % 4,
+                                math.floor(code / 4) % 4,
+                                math.floor(code / 16) % 4,
+                                math.floor(code / 64) % 4,
+                            }
                         end
                         emit(sections, face, slice, a, b, w, h, tile, ao)
                         total = total + 1
@@ -279,7 +284,8 @@ function Mesher.build(data, neighbours)
     end
     local result = {}
     for _, section in pairs(sections) do
-        result[#result + 1] = { sy = section.sy, vertices = section.vertices, faces = section.faces }
+        result[#result + 1] =
+            { sy = section.sy, vertices = section.vertices, faces = section.faces }
     end
     return result, total
 end

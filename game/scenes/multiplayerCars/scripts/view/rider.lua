@@ -60,7 +60,8 @@ function Rider:board(carRoot, seat)
     local target = Seats.offset(seat)
     -- A view that appears already seated (a player who joined mid-ride) is not animated; one that
     -- has been around when the player boards is.
-    local first = self.carRoot == nil and not self.placed
+    local first = self.carRoot == nil
+        and not self.placed
         and katsa.timer.getTime() - self.createdAt < 0.25
     -- Keeping the world transform would need the inverse of the car's matrix as a TRS pose, which
     -- does not exist once the car root has a non-uniform scale (the walker would gain shear). The
@@ -71,9 +72,8 @@ function Rider:board(carRoot, seat)
     self.pivot.position = { 0, 0, 0 }
     self.carRoot, self.seat, self.placed = carRoot, seat, true
     local from = self.root.position
-    local distance = math.sqrt(
-        (from[1] - target[1]) ^ 2 + (from[2] - target[2]) ^ 2 + (from[3] - target[3]) ^ 2
-    )
+    local distance =
+        math.sqrt((from[1] - target[1]) ^ 2 + (from[2] - target[2]) ^ 2 + (from[3] - target[3]) ^ 2)
     if first or distance > SNAP_DISTANCE then
         self.root.position, self.root.rotation = target, { 0, 0, 0 }
         return

@@ -3,7 +3,8 @@ local Patrol = {}
 Patrol.__index = Patrol
 
 function Patrol.new(agent, points, rest)
-    local self = setmetatable({ agent = agent, points = points, index = 0, rest = rest or 1 }, Patrol)
+    local self =
+        setmetatable({ agent = agent, points = points, index = 0, rest = rest or 1 }, Patrol)
     agent:connect('Arrived', function()
         self.timer = self.rest
     end)

@@ -57,10 +57,31 @@ function Builder.bar(vertices, a, b, hint, half)
             (u[2] * (signs[i][1] + signs[j][1]) + v[2] * (signs[i][2] + signs[j][2])) / 2,
             (u[3] * (signs[i][1] + signs[j][1]) + v[3] * (signs[i][2] + signs[j][2])) / 2,
         }
-        quad(vertices, corner(a, signs[i]), corner(a, signs[j]), corner(b, signs[j]), corner(b, signs[i]), mid)
+        quad(
+            vertices,
+            corner(a, signs[i]),
+            corner(a, signs[j]),
+            corner(b, signs[j]),
+            corner(b, signs[i]),
+            mid
+        )
     end
-    quad(vertices, corner(a, signs[1]), corner(a, signs[2]), corner(a, signs[3]), corner(a, signs[4]), { -t[1], -t[2], -t[3] })
-    quad(vertices, corner(b, signs[1]), corner(b, signs[2]), corner(b, signs[3]), corner(b, signs[4]), t)
+    quad(
+        vertices,
+        corner(a, signs[1]),
+        corner(a, signs[2]),
+        corner(a, signs[3]),
+        corner(a, signs[4]),
+        { -t[1], -t[2], -t[3] }
+    )
+    quad(
+        vertices,
+        corner(b, signs[1]),
+        corner(b, signs[2]),
+        corner(b, signs[3]),
+        corner(b, signs[4]),
+        t
+    )
 end
 
 -- A flat square in the plane of two axes: `i` and `j` are axis indices 1..3, spanning
@@ -77,7 +98,14 @@ function Builder.plate(vertices, i, j, from, to, thin)
     for _, side in ipairs({ thin, -thin }) do
         local sign = side > 0 and 1 or -1
         local normal = { n[1] * sign, n[2] * sign, n[3] * sign }
-        quad(vertices, point(from, from, side), point(to, from, side), point(to, to, side), point(from, to, side), normal)
+        quad(
+            vertices,
+            point(from, from, side),
+            point(to, from, side),
+            point(to, to, side),
+            point(from, to, side),
+            normal
+        )
     end
 end
 

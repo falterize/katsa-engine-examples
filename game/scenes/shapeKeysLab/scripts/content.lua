@@ -29,8 +29,11 @@ function Lab.new(scene)
     })
     local model = Models.load('scene://models/blob.glb', scene.resources)
     self.model = model
-    local objects =
-        Models.instantiate(world, model, { name = 'Blob', position = { 0, 0, 0 }, size = { 2, 2, 2 } })
+    local objects = Models.instantiate(
+        world,
+        model,
+        { name = 'Blob', position = { 0, 0, 0 }, size = { 2, 2, 2 } }
+    )
     for _, object in ipairs(objects) do
         if object.getBlendShapeCount and object:getBlendShapeCount() > 0 then
             self.mesh = object

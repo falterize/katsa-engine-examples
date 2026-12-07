@@ -43,7 +43,8 @@ function LevelFiles.parent(path)
 end
 
 -- Folder an import lands in when the author is not looking at a level folder.
-local FOLDERS = { model = 'models', image = 'textures', audio = 'audio', font = 'fonts', file = 'files' }
+local FOLDERS =
+    { model = 'models', image = 'textures', audio = 'audio', font = 'fonts', file = 'files' }
 
 function LevelFiles.folderFor(kind)
     return FOLDERS[kind] or 'files'
@@ -68,7 +69,8 @@ function LevelFiles.list(path, fs)
         local relative = LevelFiles.join(path, name)
         local store = LevelFiles.full(relative)
         if fs.getInfo(store, 'directory') then
-            result.dirs[#result.dirs + 1] = { name = name, path = relative, store = store, dir = true }
+            result.dirs[#result.dirs + 1] =
+                { name = name, path = relative, store = store, dir = true }
         else
             result.files[#result.files + 1] = { name = name, path = relative, store = store }
         end
@@ -293,7 +295,8 @@ function LevelFiles.move(path, folder, fs)
         return path
     end
     if fs.getInfo(LevelFiles.full(target)) then
-        return nil, name .. ' already exists in ' .. (folder == '' and 'the assets folder' or folder)
+        return nil,
+            name .. ' already exists in ' .. (folder == '' and 'the assets folder' or folder)
     end
     ensure(fs, LevelFiles.full(folder))
     local moved, message = fs.rename(LevelFiles.full(path), LevelFiles.full(target))

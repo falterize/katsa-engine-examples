@@ -49,7 +49,8 @@ local function build(world, entry, parent, root, Shapes)
     local node
     if entry.model then
         -- A URL (shared://, scene://) is used as it is; a package path is resolved against the root.
-        local path = entry.model:find('^%a[%w+.-]*://') and entry.model or (root .. '/' .. entry.model)
+        local path = entry.model:find('^%a[%w+.-]*://') and entry.model
+            or (root .. '/' .. entry.model)
         node = world:loadModel(path, { name = Loader.modelName(world, entry.name) })
         node:setParent(parent)
         for key, value in pairs(properties) do
@@ -94,7 +95,10 @@ end
 function Loader.create(scene, context)
     local LuaText = context:require('scripts.luaText')
     local Shapes = context:require('scripts.shapes')
-    local text = assert(katsa.filesystem.read(context.root .. '/assets/location.lua'), 'Missing assets/location.lua')
+    local text = assert(
+        katsa.filesystem.read(context.root .. '/assets/location.lua'),
+        'Missing assets/location.lua'
+    )
     local data = assert(LuaText.parse(text, 'location.lua'))
     assert(data.format == 'katsa-location', 'Not a Katsa location file')
     assert(

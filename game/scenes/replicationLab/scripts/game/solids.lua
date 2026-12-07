@@ -10,7 +10,10 @@ local SCAN_INTERVAL = 0.25
 local FOLLOW = 10 -- how quickly a moving body catches up with its replicated position
 
 function Solids.new(scene, session)
-    return setmetatable({ scene = scene, session = session, proxies = {}, timer = 0, count = 0 }, Solids)
+    return setmetatable(
+        { scene = scene, session = session, proxies = {}, timer = 0, count = 0 },
+        Solids
+    )
 end
 
 local function meshesUnder(root, list)

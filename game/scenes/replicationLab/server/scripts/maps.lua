@@ -40,8 +40,11 @@ function Maps:spawn()
     map.replicated, map.replicatedProperties = true, { 'position' }
     local coins = {}
     for _, point in ipairs(pick.spec.coins) do
-        coins[#coins + 1] =
-            { Arena.arena[1] + point[1], Arena.arena[2] + point[3] + 0.8, Arena.arena[3] + point[2] }
+        coins[#coins + 1] = {
+            Arena.arena[1] + point[1],
+            Arena.arena[2] + point[3] + 0.8,
+            Arena.arena[3] + point[2],
+        }
     end
     self.current, self.spec = map, pick.spec
     return map, coins, pick.spec.title

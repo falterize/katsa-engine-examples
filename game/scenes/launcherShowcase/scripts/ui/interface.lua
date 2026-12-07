@@ -144,7 +144,8 @@ function Interface.create(state)
             make(ui, 'Label', {
                 position = { 0.55, 0, 0, 12 },
                 size = { 0.45, -12, 0, 20 },
-                text = instance.hours > 0 and (instance.played .. '  -  ' .. instance.hours .. ' h')
+                text = instance.hours > 0
+                        and (instance.played .. '  -  ' .. instance.hours .. ' h')
                     or instance.played,
                 align = 'right',
             }, row, 'muted')
@@ -183,7 +184,7 @@ function Interface.create(state)
     local names = {
         { 'Launch', 'primary' },
         { 'Launch Offline' },
-        { 'Kill' , 'danger' },
+        { 'Kill', 'danger' },
         { 'Edit' },
         { 'Change Group' },
         { 'Folder' },

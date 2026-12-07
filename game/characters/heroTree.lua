@@ -52,12 +52,20 @@ function Graph.build(world, tree)
         filter = 'Upper_Arm_L, Upper_Arm_R',
         filterChildren = true,
     })
-    local machine = node(world, wave, { name = 'Locomotion', type = 'StateMachine', startState = 'Ground' })
+    local machine =
+        node(world, wave, { name = 'Locomotion', type = 'StateMachine', startState = 'Ground' })
     node(world, wave, { name = 'WaveClip', type = 'Animation', clip = 'Player_Jump', speed = 2 })
 
-    local ground =
-        node(world, machine, { name = 'Ground', type = 'Transition', param = 'stance', fade = 0.25, curve = 'smooth' })
-    node(world, machine, { name = 'Air', type = 'Animation', clip = 'Player_Jump', loopMode = 'None', speed = 2 })
+    local ground = node(
+        world,
+        machine,
+        { name = 'Ground', type = 'Transition', param = 'stance', fade = 0.25, curve = 'smooth' }
+    )
+    node(
+        world,
+        machine,
+        { name = 'Air', type = 'Animation', clip = 'Player_Jump', loopMode = 'None', speed = 2 }
+    )
     world:create('AnimationTransition', {
         name = 'Fall',
         from = 'Ground',
@@ -77,12 +85,14 @@ function Graph.build(world, tree)
     local stand = node(world, ground, { name = 'Stand', type = 'Add2', param = 'squat' })
     -- `crouchRate` is the crouch clip's playback rate: signed (negative while walking backward) and
     -- 0 on the spot, so a crouching character holds its pose when it stands still.
-    local crouchRate = node(world, ground, { name = 'Crouch', type = 'TimeScale', param = 'crouchRate' })
+    local crouchRate =
+        node(world, ground, { name = 'Crouch', type = 'TimeScale', param = 'crouchRate' })
     node(world, crouchRate, { name = 'CrouchClip', type = 'Animation', clip = 'Player_Crouch' })
     -- `stride` (1 at walking pace, more when running) speeds the walk cycle up with the movement.
     local stride = node(world, stand, { name = 'Stride', type = 'TimeScale', param = 'stride' })
     local walk = node(world, stride, { name = 'Walk', type = 'Blend1D', param = 'speed' })
-    local squatRate = node(world, stand, { name = 'SquatRate', type = 'TimeScale', param = 'crouchRate' })
+    local squatRate =
+        node(world, stand, { name = 'SquatRate', type = 'TimeScale', param = 'crouchRate' })
     node(world, squatRate, { name = 'Squat', type = 'Animation', clip = 'Player_Crouch' })
     node(world, walk, { name = 'Idle', type = 'Animation', clip = 'Player_Idle', pointX = 0 })
     node(world, walk, { name = 'Step', type = 'Animation', clip = 'Player_Walk', pointX = 1 })

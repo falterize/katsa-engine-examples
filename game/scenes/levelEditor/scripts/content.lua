@@ -171,7 +171,10 @@ function Content:resetCamera()
 end
 
 function Content:placement(vx, vy)
-    local ray = self.transform:ray(vx or (self.viewport._canvasWidth or 1280) / 2, vy or (self.viewport._canvasHeight or 720) / 2)
+    local ray = self.transform:ray(
+        vx or (self.viewport._canvasWidth or 1280) / 2,
+        vy or (self.viewport._canvasHeight or 720) / 2
+    )
     local point = Snap.planePoint(ray[1], ray[2], { 0, 0, 0 }, { 0, 1, 0 })
     if not point or (point[1] - ray[1][1]) ^ 2 + (point[3] - ray[1][3]) ^ 2 > 60 ^ 2 then
         point = {
@@ -181,7 +184,8 @@ function Content:placement(vx, vy)
         }
     end
     if self.snap.enabled then
-        point[1], point[3] = Snap.value(point[1], self.snap.move), Snap.value(point[3], self.snap.move)
+        point[1], point[3] =
+            Snap.value(point[1], self.snap.move), Snap.value(point[3], self.snap.move)
     end
     return { point[1], point[2], point[3] }
 end
@@ -291,7 +295,8 @@ function Content:updateSelectionDrag()
             marquee.active = true
         end
         if marquee.active and frame then
-            local ax, ay = (marquee.mx - ui.offsetX) / ui.scale, (marquee.my - ui.offsetY) / ui.scale
+            local ax, ay =
+                (marquee.mx - ui.offsetX) / ui.scale, (marquee.my - ui.offsetY) / ui.scale
             local bx, by = (mx - ui.offsetX) / ui.scale, (my - ui.offsetY) / ui.scale
             frame.position = { 0, math.min(ax, bx), 0, math.min(ay, by) }
             frame.size = { 0, math.abs(bx - ax), 0, math.abs(by - ay) }
@@ -408,7 +413,13 @@ function Content:exportLocation(name)
         self:notify('Export failed: ' .. tostring(message))
         return false
     end
-    self:notify(('Exported %s/%s%s'):format(katsa.filesystem.getSaveDirectory(), path, #warnings > 0 and ('  (' .. warnings[1] .. ')') or ''))
+    self:notify(
+        ('Exported %s/%s%s'):format(
+            katsa.filesystem.getSaveDirectory(),
+            path,
+            #warnings > 0 and ('  (' .. warnings[1] .. ')') or ''
+        )
+    )
     return true
 end
 
@@ -520,8 +531,12 @@ function Content:viewportPoint(x, y, free)
     if not canvasWidth then
         return nil
     end
-    local lx = ((x - ui.offsetX) / ui.scale - viewport._x) * canvasWidth / math.max(1, viewport._width)
-    local ly = ((y - ui.offsetY) / ui.scale - viewport._y) * canvasHeight / math.max(1, viewport._height)
+    local lx = ((x - ui.offsetX) / ui.scale - viewport._x)
+        * canvasWidth
+        / math.max(1, viewport._width)
+    local ly = ((y - ui.offsetY) / ui.scale - viewport._y)
+        * canvasHeight
+        / math.max(1, viewport._height)
     if not free and (lx < 0 or ly < 0 or lx > canvasWidth or ly > canvasHeight) then
         return nil
     end
@@ -691,10 +706,18 @@ end
 -- refusals and empty results are warnings.
 local function levelOf(text)
     local lower = text:lower()
-    if lower:find('failed', 1, true) or lower:find('cannot', 1, true) or lower:find('error', 1, true) then
+    if
+        lower:find('failed', 1, true)
+        or lower:find('cannot', 1, true)
+        or lower:find('error', 1, true)
+    then
         return 'error'
     end
-    if lower:find('no ', 1, true) == 1 or lower:find('not ', 1, true) or lower:find('refused', 1, true) then
+    if
+        lower:find('no ', 1, true) == 1
+        or lower:find('not ', 1, true)
+        or lower:find('refused', 1, true)
+    then
         return 'warn'
     end
     return 'info'
@@ -782,17 +805,18 @@ function Content:updateStatus()
         return
     end
     local primary = self.selection:primary()
-    local text = self.hint or ('Tool %s (%s, %s pivot)   Snap %s   Grid %s %.2f   Fly speed %.1f   Selected %d%s'):format(
-        self.tool,
-        self.space,
-        self.pivotMode:lower(),
-        self.snap.enabled and 'on' or 'off',
-        self.grid.visible and 'on' or 'off',
-        self.grid.cell,
-        self.fly.speed,
-        self.selection:count(),
-        primary and ('   [' .. tostring(primary.name) .. ']') or ''
-    )
+    local text = self.hint
+        or ('Tool %s (%s, %s pivot)   Snap %s   Grid %s %.2f   Fly speed %.1f   Selected %d%s'):format(
+            self.tool,
+            self.space,
+            self.pivotMode:lower(),
+            self.snap.enabled and 'on' or 'off',
+            self.grid.visible and 'on' or 'off',
+            self.grid.cell,
+            self.fly.speed,
+            self.selection:count(),
+            primary and ('   [' .. tostring(primary.name) .. ']') or ''
+        )
     if self.message and katsa.timer.getTime() < self.messageUntil then
         text = self.message
     elseif self.showPerf and self.perf.text ~= '' then

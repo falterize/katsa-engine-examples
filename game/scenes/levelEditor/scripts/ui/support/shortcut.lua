@@ -2,8 +2,16 @@
 local Shortcut = {}
 
 local NAMES = {
-    lctrl = 'Ctrl', rctrl = 'Ctrl', lshift = 'Shift', rshift = 'Shift', lalt = 'Alt', ralt = 'Alt',
-    delete = 'Del', escape = 'Esc', ['return'] = 'Enter', space = 'Space',
+    lctrl = 'Ctrl',
+    rctrl = 'Ctrl',
+    lshift = 'Shift',
+    rshift = 'Shift',
+    lalt = 'Alt',
+    ralt = 'Alt',
+    delete = 'Del',
+    escape = 'Esc',
+    ['return'] = 'Enter',
+    space = 'Space',
 }
 
 function Shortcut.format(binding)
@@ -16,7 +24,9 @@ function Shortcut.format(binding)
         if kind == 'mouse' then
             parts[#parts + 1] = 'Mouse ' .. name
         elseif kind == 'key' then
-            parts[#parts + 1] = NAMES[name] or (#name == 1 and name:upper()) or (name:sub(1, 1):upper() .. name:sub(2))
+            parts[#parts + 1] = NAMES[name]
+                or (#name == 1 and name:upper())
+                or (name:sub(1, 1):upper() .. name:sub(2))
         elseif kind then
             parts[#parts + 1] = name
         end

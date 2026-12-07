@@ -1,4 +1,3 @@
-local Conf = {
-}
+local Conf = {}
 
 return Conf

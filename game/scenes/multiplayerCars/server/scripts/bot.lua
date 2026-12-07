@@ -178,9 +178,9 @@ function Bot:think(cars, dt)
         if self.sinceReplan >= self.replanEvery or not self.path then
             local route = self.routes[target]
             local fresh = route
-                and route.path
-                and (self.planner and self.clock - route.at < self.replanEvery or route.at == self.clock)
-                and route.path
+                    and route.path
+                    and (self.planner and self.clock - route.at < self.replanEvery or route.at == self.clock)
+                    and route.path
                 or nil
             self:plan(target.x, target.y, target.z, fresh)
         end

@@ -24,13 +24,16 @@ function Social.create(scene, callbacks)
         size = { 1, 0, 1, 0 },
         backgroundTransparency = 1,
     }, ui.content)
-    self.chat = styled(ui, ui:container({
-        name = 'ChatPanel',
-        position = { 0, 16, 1, -330 },
-        size = { 0, 380, 0, 180 },
-        backgroundColor = PANEL,
-        backgroundTransparency = 0.25,
-    }, self.root))
+    self.chat = styled(
+        ui,
+        ui:container({
+            name = 'ChatPanel',
+            position = { 0, 16, 1, -330 },
+            size = { 0, 380, 0, 180 },
+            backgroundColor = PANEL,
+            backgroundTransparency = 0.25,
+        }, self.root)
+    )
     self.log = ui:text({
         position = { 0, 12, 0, 8 },
         size = { 1, -24, 1, -16 },
@@ -61,15 +64,19 @@ function Social.create(scene, callbacks)
     }, self.root)
     ui:create('UICorner', { radius = { 0, 8 } }, self.input)
 
-    self.players = styled(ui, ui:container({
-        name = 'PlayersPanel',
-        position = { 0.5, 0, 0.5, 0 },
-        size = { 0, 380, 0, 410 },
-        anchorPoint = { 0.5, 0.5 },
-        backgroundColor = PANEL,
-        backgroundTransparency = 0.1,
-        visible = false,
-    }, self.root), 14)
+    self.players = styled(
+        ui,
+        ui:container({
+            name = 'PlayersPanel',
+            position = { 0.5, 0, 0.5, 0 },
+            size = { 0, 380, 0, 410 },
+            anchorPoint = { 0.5, 0.5 },
+            backgroundColor = PANEL,
+            backgroundTransparency = 0.1,
+            visible = false,
+        }, self.root),
+        14
+    )
     ui:text({
         position = { 0, 16, 0, 10 },
         size = { 1, -32, 0, 30 },
@@ -194,12 +201,14 @@ function Social:setSpeaking(meters)
         local row = self.meterRows[index]
         local meter = meters[index]
         if meter and not row then
-            row = { frame = ui:container({
-                position = { 0, 16, 0, 130 + (index - 1) * 26 },
-                size = { 0, 300, 0, 22 },
-                backgroundColor = PANEL,
-                backgroundTransparency = 0.3,
-            }, self.root) }
+            row = {
+                frame = ui:container({
+                    position = { 0, 16, 0, 130 + (index - 1) * 26 },
+                    size = { 0, 300, 0, 22 },
+                    backgroundColor = PANEL,
+                    backgroundTransparency = 0.3,
+                }, self.root),
+            }
             row.fill = ui:container({
                 position = { 0, 2, 0, 2 },
                 size = { 0, 0, 1, -4 },
@@ -223,7 +232,8 @@ function Social:setSpeaking(meters)
                     row.name.text = text_
                 end
                 row.fill.size = { 0, math.floor(296 * meter.level), 1, -4 }
-                row.fill.backgroundColor = meter.level > 0.8 and { 1, 0.45, 0.3 } or { 0.3, 0.9, 0.5 }
+                row.fill.backgroundColor = meter.level > 0.8 and { 1, 0.45, 0.3 }
+                    or { 0.3, 0.9, 0.5 }
             end
         end
     end
@@ -280,7 +290,8 @@ function Social:setPlayers(players, hostId, myId)
     end)
     for index, player in ipairs(players) do
         local y = (index - 1) * 40
-        local tags = (player.id == hostId and ' [HOST]' or '') .. (player.id == myId and ' (you)' or '')
+        local tags = (player.id == hostId and ' [HOST]' or '')
+            .. (player.id == myId and ' (you)' or '')
         ui:text({
             position = { 0, 6, 0, y },
             size = { 1, -170, 0, 34 },

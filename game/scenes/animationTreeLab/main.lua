@@ -8,7 +8,10 @@ local systemSettings = {
 function Scene.create(scene, context)
     local world3D = scene.root:find('World3D')
     world3D.currentCamera = world3D:create('Camera3D', {})
-    scene.resources:define('stone', { path = 'shared://textures/surfaces/stone.png', filter = 'nearest' })
+    scene.resources:define(
+        'stone',
+        { path = 'shared://textures/surfaces/stone.png', filter = 'nearest' }
+    )
     local Content = context:require('scripts.content')
     local state = Content.new(scene, context)
     state.scene = scene

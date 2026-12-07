@@ -41,7 +41,8 @@ end
 local function scoreLines(folder)
     local rows = {}
     for _, node in ipairs(folder.children) do
-        rows[#rows + 1] = { node:getAttribute('Nickname') or node.name, node:getAttribute('Score') or 0 }
+        rows[#rows + 1] =
+            { node:getAttribute('Nickname') or node.name, node:getAttribute('Score') or 0 }
     end
     table.sort(rows, function(a, b)
         if a[2] ~= b[2] then

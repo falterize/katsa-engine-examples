@@ -7,7 +7,10 @@ function Methods:update(dt)
             0,
             math.min(340, scene.root:find('World3D/World2D').width - 24),
             0,
-            math.min(self.toolbar.canvasSize[4], math.max(88, scene.root:find('World3D/World2D').height * 0.45 - 24)),
+            math.min(
+                self.toolbar.canvasSize[4],
+                math.max(88, scene.root:find('World3D/World2D').height * 0.45 - 24)
+            ),
         }
     end
     scene.physics:update(dt)

@@ -40,12 +40,14 @@ local function build(cone)
             out[#out + 1], out[#out + 2], out[#out + 3] = b0, t1, b1
             out[#out + 1], out[#out + 2], out[#out + 3] = b0, t0, t1
             local top = vertex(0, H, 0, 0.5, 0.5, 0, 1, 0)
-            out[#out + 1], out[#out + 2], out[#out + 3] = top,
+            out[#out + 1], out[#out + 2], out[#out + 3] =
+                top,
                 vertex(R * c1, H, R * s1, 0.5 + c1 / 2, 0.5 + s1 / 2, 0, 1, 0),
                 vertex(R * c0, H, R * s0, 0.5 + c0 / 2, 0.5 + s0 / 2, 0, 1, 0)
         end
         local bottom = vertex(0, -H, 0, 0.5, 0.5, 0, -1, 0)
-        out[#out + 1], out[#out + 2], out[#out + 3] = bottom,
+        out[#out + 1], out[#out + 2], out[#out + 3] =
+            bottom,
             vertex(R * c0, -H, R * s0, 0.5 + c0 / 2, 0.5 + s0 / 2, 0, -1, 0),
             vertex(R * c1, -H, R * s1, 0.5 + c1 / 2, 0.5 + s1 / 2, 0, -1, 0)
     end

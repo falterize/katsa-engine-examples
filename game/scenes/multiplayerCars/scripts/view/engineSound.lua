@@ -76,9 +76,7 @@ function EngineSound:distance()
         return math.huge
     end
     local p = self.source:getWorldPosition()
-    return math.sqrt(
-        (p[1] - listener[1]) ^ 2 + (p[2] - listener[2]) ^ 2 + (p[3] - listener[3]) ^ 2
-    )
+    return math.sqrt((p[1] - listener[1]) ^ 2 + (p[2] - listener[2]) ^ 2 + (p[3] - listener[3]) ^ 2)
 end
 
 function EngineSound:setSounding(on)

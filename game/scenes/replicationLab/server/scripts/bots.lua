@@ -28,9 +28,11 @@ function Bots.new(server, roster, count, maps)
         local name = 'Bot' .. index
         local angle = index / count
         local at = Arena.point(Arena.lobby, Arena.lobbyRadius, angle, 0.6)
-        local avatar = server:spawn('Avatar', { name = name, bot = true, x = at[1], y = at[2], z = at[3] })
+        local avatar =
+            server:spawn('Avatar', { name = name, bot = true, x = at[1], y = at[2], z = at[3] })
         roster:add(name, name, avatar)
-        self.list[#self.list + 1] = { avatar = avatar, target = at, pause = math.random() * 2, v = 0 }
+        self.list[#self.list + 1] =
+            { avatar = avatar, target = at, pause = math.random() * 2, v = 0 }
     end
     return self
 end
@@ -49,7 +51,8 @@ function Bots:coinFor(bot, coins)
     local candidates, a = {}, bot.avatar
     for _, coin in ipairs(coins) do
         local p = coin.position
-        candidates[#candidates + 1] = { coin = coin, distance = (p[1] - a.x) ^ 2 + (p[3] - a.z) ^ 2 }
+        candidates[#candidates + 1] =
+            { coin = coin, distance = (p[1] - a.x) ^ 2 + (p[3] - a.z) ^ 2 }
     end
     table.sort(candidates, function(left, right)
         return left.distance < right.distance
@@ -107,7 +110,8 @@ function Bots:update(dt, rounds)
         else
             wanted = 0
         end
-        bot.v = bot.v + math.max(-ACCELERATION * 1.5 * dt, math.min(ACCELERATION * dt, wanted - bot.v))
+        bot.v = bot.v
+            + math.max(-ACCELERATION * 1.5 * dt, math.min(ACCELERATION * dt, wanted - bot.v))
         local rad = math.rad(a.heading)
         a.x = a.x + math.sin(rad) * bot.v * dt
         a.z = a.z - math.cos(rad) * bot.v * dt

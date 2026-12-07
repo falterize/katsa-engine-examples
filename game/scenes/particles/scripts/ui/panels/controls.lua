@@ -24,9 +24,14 @@ function Controls.build(lab)
         node.text = lab.panel.visible and '− Particle controls' or '+ Particle controls'
     end)
     -- With ImGui the panel is a window and the collapse button is not needed.
-    require('source.engine.ui.widgets.collapsible').adopt(scene, 'Particle controls', lab.panel, function()
-        lab.collapse.visible = false
-    end)
+    require('source.engine.ui.widgets.collapsible').adopt(
+        scene,
+        'Particle controls',
+        lab.panel,
+        function()
+            lab.collapse.visible = false
+        end
+    )
     lab.status = ui:text({
         position = { 0, 8, 0, 6 },
         size = { 1, -16, 0, 58 },
@@ -194,7 +199,8 @@ function Controls.update(lab)
             e.enabled, e.simulationSpace, e.blendMode, e.attractionEnabled, e.collisionEnabled
         for i, b in ipairs(lab.tabs) do
             b.backgroundColor = i == lab.selected and { 0.1, 0.38, 0.5 } or { 0.075, 0.14, 0.2 }
-            b.text = i == lab.selected and '[' .. lab.emitters[i].name .. ']' or lab.emitters[i].name
+            b.text = i == lab.selected and '[' .. lab.emitters[i].name .. ']'
+                or lab.emitters[i].name
         end
         local text = {
             Inspect = 'Inspect',

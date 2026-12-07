@@ -97,8 +97,10 @@ local function picker(state, ui)
     for index, block in ipairs(blocks.list) do
         local button = ui:labelButton({
             position = {
-                0, GAP + ((index - 1) % columns) * (SLOT + GAP),
-                0, 30 + math.floor((index - 1) / columns) * (SLOT + GAP),
+                0,
+                GAP + ((index - 1) % columns) * (SLOT + GAP),
+                0,
+                30 + math.floor((index - 1) / columns) * (SLOT + GAP),
             },
             size = { 0, SLOT, 0, SLOT },
             text = '',

@@ -13,12 +13,22 @@ local function geometry()
     local lo, hi, t = -0.505, 0.505, 0.014
     local function box(x0, y0, z0, x1, y1, z1)
         local c = {
-            { x0, y0, z0 }, { x1, y0, z0 }, { x1, y1, z0 }, { x0, y1, z0 },
-            { x0, y0, z1 }, { x1, y0, z1 }, { x1, y1, z1 }, { x0, y1, z1 },
+            { x0, y0, z0 },
+            { x1, y0, z0 },
+            { x1, y1, z0 },
+            { x0, y1, z0 },
+            { x0, y0, z1 },
+            { x1, y0, z1 },
+            { x1, y1, z1 },
+            { x0, y1, z1 },
         }
         local quads = {
-            { 1, 2, 3, 4, 0, 0, -1 }, { 6, 5, 8, 7, 0, 0, 1 }, { 5, 1, 4, 8, -1, 0, 0 },
-            { 2, 6, 7, 3, 1, 0, 0 }, { 4, 3, 7, 8, 0, 1, 0 }, { 5, 6, 2, 1, 0, -1, 0 },
+            { 1, 2, 3, 4, 0, 0, -1 },
+            { 6, 5, 8, 7, 0, 0, 1 },
+            { 5, 1, 4, 8, -1, 0, 0 },
+            { 2, 6, 7, 3, 1, 0, 0 },
+            { 4, 3, 7, 8, 0, 1, 0 },
+            { 5, 6, 2, 1, 0, -1, 0 },
         }
         for _, q in ipairs(quads) do
             local a, b, cc, d = c[q[1]], c[q[2]], c[q[3]], c[q[4]]
@@ -57,7 +67,11 @@ function SelectionBox.new(world, parent, index)
         castShadow = false,
         visible = false,
     }, parent)
-    world:create('Shader3D', { name = 'OnTop', shaderPath = 'editor://shaders/onTop.glsl' }, self.node)
+    world:create(
+        'Shader3D',
+        { name = 'OnTop', shaderPath = 'editor://shaders/onTop.glsl' },
+        self.node
+    )
     return self
 end
 
@@ -76,7 +90,9 @@ function SelectionBox.pose(target)
             end
             local size = target.size
             if size and #size == 3 then
-                return position, rotation, { size[1] * scale[1], size[2] * scale[2], size[3] * scale[3] }
+                return position,
+                    rotation,
+                    { size[1] * scale[1], size[2] * scale[2], size[3] * scale[3] }
             end
             return position, rotation, scale
         end

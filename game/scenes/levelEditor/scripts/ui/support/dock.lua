@@ -20,7 +20,11 @@ function Dock.new(state, ui, frames, sizes)
                 name = name,
                 x = (x - ui.offsetX) / ui.scale,
                 y = (y - ui.offsetY) / ui.scale,
-                sizes = { left = self.current.left, right = self.current.right, bottom = self.current.bottom },
+                sizes = {
+                    left = self.current.left,
+                    right = self.current.right,
+                    bottom = self.current.bottom,
+                },
             }
         end)
     end
@@ -29,7 +33,11 @@ end
 
 -- The sizes to save: what the user chose, not what a small window forced.
 function Dock:sizes()
-    return { left = self.preferred.left, right = self.preferred.right, bottom = self.preferred.bottom }
+    return {
+        left = self.preferred.left,
+        right = self.preferred.right,
+        bottom = self.preferred.bottom,
+    }
 end
 
 function Dock:setSizes(sizes)
@@ -74,7 +82,9 @@ function Dock:apply()
     for _, name in ipairs({ 'tree', 'browser', 'properties' }) do
         local panel = panels[name]
         if panel and panel.resize then
-            local rect = name == 'tree' and rects.left or name == 'properties' and rects.right or rects.bottom
+            local rect = name == 'tree' and rects.left
+                or name == 'properties' and rects.right
+                or rects.bottom
             panel:resize(rect.w, rect.h)
         end
     end

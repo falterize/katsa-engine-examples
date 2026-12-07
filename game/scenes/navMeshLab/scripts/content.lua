@@ -19,8 +19,15 @@ local AGENTS = 8
 -- The goal tours the whole location (corners of its loop, x and z): through the pillar's lane,
 -- over the curbs, round the walled block and across the yard.
 local TOUR = {
-    { -8, -20 }, { 8, -14 }, { 24, -20 }, { 30, -6 }, { 22, 16 },
-    { -5, 26 }, { -24, 22 }, { -28, -4 }, { -18, -24 },
+    { -8, -20 },
+    { 8, -14 },
+    { 24, -20 },
+    { 30, -6 },
+    { 22, 16 },
+    { -5, 26 },
+    { -24, 22 },
+    { -28, -4 },
+    { -18, -24 },
 }
 local GOAL_SPEED = 4.5
 
@@ -120,7 +127,8 @@ function Lab.new(scene)
     })
     self.map:bake()
     -- Where can an agent jump? That is this scene's rule (see behaviors/jumpLinks.lua).
-    self.jumpLinks = JumpLinks.generate(self.map, { maxJump = 1.2, maxDrop = 4, distance = 5, spacing = 2 })
+    self.jumpLinks =
+        JumpLinks.generate(self.map, { maxJump = 1.2, maxDrop = 4, distance = 5, spacing = 2 })
     self.ladder = Yard.link(world, self.map)
     world.environment.debug.pathfinding.enabled = true
     world.environment.debug.pathfinding.drawDistance = 90

@@ -86,7 +86,10 @@ function GameClient.new(context, options)
         if #self.chatLog > 100 then
             table.remove(self.chatLog, 1)
         end
-        katsa.log.log(('[chat] %s%s: %s'):format(isHost and '[HOST] ' or '', name, text), 'multiplayerCars')
+        katsa.log.log(
+            ('[chat] %s%s: %s'):format(isHost and '[HOST] ' or '', name, text),
+            'multiplayerCars'
+        )
         if self.onChat then
             self.onChat(line)
         end
@@ -173,7 +176,10 @@ function GameClient.new(context, options)
             car.damage.detached = car.detached
             for index = 1, 4 do
                 local mask = 2 ^ (index - 1)
-                if math.floor(car.detached / mask) % 2 == 1 and math.floor(before / mask) % 2 == 0 then
+                if
+                    math.floor(car.detached / mask) % 2 == 1
+                    and math.floor(before / mask) % 2 == 0
+                then
                     if self.onWheelLost then
                         self.onWheelLost(netId, car, index)
                     end

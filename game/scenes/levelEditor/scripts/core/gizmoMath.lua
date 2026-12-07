@@ -41,7 +41,11 @@ local NAMES = { 'x', 'y', 'z' }
 local PLANES = { { 1, 2, 'xy' }, { 2, 3, 'yz' }, { 1, 3, 'xz' } }
 
 local function along(pivot, axis, distance)
-    return { pivot[1] + axis[1] * distance, pivot[2] + axis[2] * distance, pivot[3] + axis[3] * distance }
+    return {
+        pivot[1] + axis[1] * distance,
+        pivot[2] + axis[2] * distance,
+        pivot[3] + axis[3] * distance,
+    }
 end
 
 -- The handle under the ray for a tool ('Move', 'Rotate', 'Scale'), or nil. Returns the handle
@@ -58,8 +62,12 @@ function GizmoMath.pick(tool, ray, pivot, axes, length, tol)
     if tool == 'Move' or tool == 'Scale' then
         for index = 1, 3 do
             local axis = axes[index]
-            local distance, _, t =
-                GizmoMath.raySegment(o, d, along(pivot, axis, 0.12 * length), along(pivot, axis, length))
+            local distance, _, t = GizmoMath.raySegment(
+                o,
+                d,
+                along(pivot, axis, 0.12 * length),
+                along(pivot, axis, length)
+            )
             if distance < tol then
                 consider(NAMES[index], distance, t)
             end
@@ -71,8 +79,10 @@ function GizmoMath.pick(tool, ray, pivot, axes, length, tol)
             local point, t = Snap.planePoint(o, d, pivot, normal)
             if point then
                 local rx, ry, rz = point[1] - pivot[1], point[2] - pivot[2], point[3] - pivot[3]
-                local a = (rx * axes[plane[1]][1] + ry * axes[plane[1]][2] + rz * axes[plane[1]][3]) / length
-                local b = (rx * axes[plane[2]][1] + ry * axes[plane[2]][2] + rz * axes[plane[2]][3]) / length
+                local a = (rx * axes[plane[1]][1] + ry * axes[plane[1]][2] + rz * axes[plane[1]][3])
+                    / length
+                local b = (rx * axes[plane[2]][1] + ry * axes[plane[2]][2] + rz * axes[plane[2]][3])
+                    / length
                 if a > 0.2 and a < 0.5 and b > 0.2 and b < 0.5 then
                     -- Planes lose ties to axes: a small bias keeps arrows grabbable at corners.
                     consider(plane[3], tol * 0.5, t)
@@ -82,7 +92,8 @@ function GizmoMath.pick(tool, ray, pivot, axes, length, tol)
     elseif tool == 'Scale' then
         local rx, ry, rz = pivot[1] - o[1], pivot[2] - o[2], pivot[3] - o[3]
         local t = rx * d[1] + ry * d[2] + rz * d[3]
-        local cx, cy, cz = o[1] + d[1] * t - pivot[1], o[2] + d[2] * t - pivot[2], o[3] + d[3] * t - pivot[3]
+        local cx, cy, cz =
+            o[1] + d[1] * t - pivot[1], o[2] + d[2] * t - pivot[2], o[3] + d[3] * t - pivot[3]
         if sqrt(cx * cx + cy * cy + cz * cz) < 0.14 * length then
             consider('all', -1, t)
         end
@@ -107,10 +118,22 @@ function GizmoMath.axisAngle(axis, degrees)
     local c, s = math.cos(math.rad(degrees)), math.sin(math.rad(degrees))
     local k = 1 - c
     return {
-        c + x * x * k, x * y * k - z * s, x * z * k + y * s, 0,
-        y * x * k + z * s, c + y * y * k, y * z * k - x * s, 0,
-        z * x * k - y * s, z * y * k + x * s, c + z * z * k, 0,
-        0, 0, 0, 1,
+        c + x * x * k,
+        x * y * k - z * s,
+        x * z * k + y * s,
+        0,
+        y * x * k + z * s,
+        c + y * y * k,
+        y * z * k - x * s,
+        0,
+        z * x * k - y * s,
+        z * y * k + x * s,
+        c + z * z * k,
+        0,
+        0,
+        0,
+        0,
+        1,
     }
 end
 

@@ -25,7 +25,18 @@ Toolbar.TABS = {
 }
 
 function Toolbar.create(state, ui, parent)
-    local self = setmetatable({ state = state, ui = ui, items = {}, toggles = {}, refreshers = {}, hints = {}, tabButtons = {} }, Toolbar)
+    local self = setmetatable(
+        {
+            state = state,
+            ui = ui,
+            items = {},
+            toggles = {},
+            refreshers = {},
+            hints = {},
+            tabButtons = {},
+        },
+        Toolbar
+    )
     self.frame = parent
     self.tab = 'home'
     local tooltip = state.panels.tooltip
@@ -61,7 +72,13 @@ function Toolbar.create(state, ui, parent)
         return button, caption
     end
     local function divider()
-        local line = Kit.make(ui, 'Frame', { size = { 0, 1, 0, ROW - 12 }, interactable = false }, parent, 'sep')
+        local line = Kit.make(
+            ui,
+            'Frame',
+            { size = { 0, 1, 0, ROW - 12 }, interactable = false },
+            parent,
+            'sep'
+        )
         add({ w = 1, gap = 6, nodes = { { node = line, dx = 0, dy = 6 } } })
     end
     -- Several small labelled number fields stacked in one column of the ribbon.
@@ -69,11 +86,24 @@ function Toolbar.create(state, ui, parent)
         local nodes = {}
         for index, row in ipairs(rows) do
             local dy = 3 + (index - 1) * 20
-            local text = Kit.label(ui, parent, row.label, { size = { 0, labelWidth, 0, 18 }, align = 'right', fontSize = 12 }, 'muted')
-            local box, refresh = Kit.numberField(ui, parent, { size = { 0, fieldWidth, 0, 18 }, fontSize = 12, clip = true }, row.get, function(value)
-                row.set(value)
-                state:savePrefs()
-            end, 0.0001)
+            local text = Kit.label(
+                ui,
+                parent,
+                row.label,
+                { size = { 0, labelWidth, 0, 18 }, align = 'right', fontSize = 12 },
+                'muted'
+            )
+            local box, refresh = Kit.numberField(
+                ui,
+                parent,
+                { size = { 0, fieldWidth, 0, 18 }, fontSize = 12, clip = true },
+                row.get,
+                function(value)
+                    row.set(value)
+                    state:savePrefs()
+                end,
+                0.0001
+            )
             self.refreshers[#self.refreshers + 1] = refresh
             describe(box, row.hint)
             tooltip:register(text, row.hint)
@@ -104,9 +134,12 @@ function Toolbar.create(state, ui, parent)
         end, 'tab')
         button.position = { 0, PAD + (index - 1) * 76, 0, MENU }
         self.tabButtons[#self.tabButtons + 1] = button
-        self.toggles[#self.toggles + 1] = { button = button, isOn = function()
-            return self.tab == name
-        end }
+        self.toggles[#self.toggles + 1] = {
+            button = button,
+            isOn = function()
+                return self.tab == name
+            end,
+        }
     end
 
     ---------------------------------------------------------------- Home
@@ -139,13 +172,13 @@ function Toolbar.create(state, ui, parent)
         state.space = state.space == 'World' and 'Local' or 'World'
     end, function()
         return state.space == 'Local'
-    end, 'Gizmo space: World axes or the object\'s Local axes (X)', nil, 6)
+    end, "Gizmo space: World axes or the object's Local axes (X)", nil, 6)
     self.spaceCaption = spaceCaption
     local _, pivotCaption = toggle('Center', 'center', function()
         state.pivotMode = state.pivotMode == 'Center' and 'Origin' or 'Center'
     end, function()
         return state.pivotMode == 'Origin'
-    end, 'Pivot: the centre of the selection or each object\'s own origin')
+    end, "Pivot: the centre of the selection or each object's own origin")
     self.pivotCaption = pivotCaption
     divider()
     toggle('Snap', 'snap', function()
@@ -188,9 +221,14 @@ function Toolbar.create(state, ui, parent)
     quick('Spot light', 'Spot', 'light', 'Add a spot light in front of the camera')
     quick('Sun', 'Sun', 'light', 'Add a directional light (sun)')
     divider()
-    big('Import', 'import', function()
-        Importer.dialog(state)
-    end, 'Choose files on your computer to import: models, images, audio, fonts, anything (you can also drop files on the window)')
+    big(
+        'Import',
+        'import',
+        function()
+            Importer.dialog(state)
+        end,
+        'Choose files on your computer to import: models, images, audio, fonts, anything (you can also drop files on the window)'
+    )
 
     ---------------------------------------------------------------- View
     -- Grouped by purpose: the ground grid, what the viewport draws, and where the camera looks.
@@ -235,11 +273,19 @@ function Toolbar.create(state, ui, parent)
     }, 62, 52)
     divider()
     local environment = state.world.environment
-    toggle('Lights', 'light', function()
-        state.lightViz.enabled = not state.lightViz.enabled
-    end, function()
-        return state.lightViz.enabled
-    end, 'Show the light markers: icon, radius and range (the lights themselves keep working)', nil, 6)
+    toggle(
+        'Lights',
+        'light',
+        function()
+            state.lightViz.enabled = not state.lightViz.enabled
+        end,
+        function()
+            return state.lightViz.enabled
+        end,
+        'Show the light markers: icon, radius and range (the lights themselves keep working)',
+        nil,
+        6
+    )
     toggle('Shadows', 'shadow', function()
         environment.shadows.enabled = not environment.shadows.enabled
     end, function()
@@ -256,10 +302,17 @@ function Toolbar.create(state, ui, parent)
         return environment.debug.wireframe
     end, 'Draw every mesh as lines')
     divider()
-    big('Selected', 'frame', function()
-        local nodes = state.selection:items()
-        state:frame(#nodes > 0 and nodes or state.level.children)
-    end, 'Move the camera to see the selected objects, or everything when nothing is selected (F)', nil, 6)
+    big(
+        'Selected',
+        'frame',
+        function()
+            local nodes = state.selection:items()
+            state:frame(#nodes > 0 and nodes or state.level.children)
+        end,
+        'Move the camera to see the selected objects, or everything when nothing is selected (F)',
+        nil,
+        6
+    )
     big('Everything', 'cube', function()
         state:frame(state.level.children)
     end, 'Move the camera to see the whole level (Home)', 70)
@@ -269,18 +322,39 @@ function Toolbar.create(state, ui, parent)
 
     ---------------------------------------------------------------- Assets
     group = 'assets'
-    local _, targetCaption = toggle('Scene', 'folder', function()
-        state.importTarget = state.importTarget == 'shared' and 'scene' or 'shared'
-    end, function()
-        return state.importTarget == 'shared'
-    end, 'Where imports go: Scene copies the file into this level\'s assets folder (scene://); Shared points at a file of the project assets (shared://)', 72)
+    local _, targetCaption = toggle(
+        'Scene',
+        'folder',
+        function()
+            state.importTarget = state.importTarget == 'shared' and 'scene' or 'shared'
+        end,
+        function()
+            return state.importTarget == 'shared'
+        end,
+        "Where imports go: Scene copies the file into this level's assets folder (scene://); Shared points at a file of the project assets (shared://)",
+        72
+    )
     self.targetCaption = targetCaption
-    big('Scene folder', 'folder', function()
-        state.panels.browser:openSceneFolder()
-    end, 'Show the level\'s own assets folder in the file browser; drop models and images there', 72, 6)
-    big('Import', 'import', function()
-        Importer.dialog(state)
-    end, 'Copy files from your computer into the level files (you can also drop files on the window)', nil, 6)
+    big(
+        'Scene folder',
+        'folder',
+        function()
+            state.panels.browser:openSceneFolder()
+        end,
+        "Show the level's own assets folder in the file browser; drop models and images there",
+        72,
+        6
+    )
+    big(
+        'Import',
+        'import',
+        function()
+            Importer.dialog(state)
+        end,
+        'Copy files from your computer into the level files (you can also drop files on the window)',
+        nil,
+        6
+    )
     big('Assets', 'folder', function()
         state.panels.browser:openAssets()
     end, 'Browse the level files and the project assets')
@@ -316,7 +390,8 @@ end
 
 function Toolbar:update()
     local ui, state = self.ui, self.state
-    local mx, my = (Pointer.getX() - ui.offsetX) / ui.scale, (Pointer.getY() - ui.offsetY) / ui.scale
+    local mx, my =
+        (Pointer.getX() - ui.offsetX) / ui.scale, (Pointer.getY() - ui.offsetY) / ui.scale
     -- The hint search hit-tests every ribbon item: only when the pointer moved or now and then.
     self.ticks = (self.ticks or 0) + 1
     if mx ~= self.lastX or my ~= self.lastY or self.ticks % 15 == 0 then

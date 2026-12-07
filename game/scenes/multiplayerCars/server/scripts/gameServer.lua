@@ -59,13 +59,23 @@ function GameServer.new(context, options)
             self.hostPlayer = player -- the first client is the hosting machine's own player
         end
         self:onPlayerAdded(player)
-        self:log('%s joined (id %d)%s', player.name, player.id, player == self.hostPlayer and ' [HOST]' or '')
+        self:log(
+            '%s joined (id %d)%s',
+            player.name,
+            player.id,
+            player == self.hostPlayer and ' [HOST]' or ''
+        )
         self:publishHost()
     end)
     server.stateRejected:connect(function(player, _, reason)
         self.rejections = (self.rejections or 0) + 1
         if self.rejections <= 5 or self.rejections % 100 == 0 then
-            self:log('rejected a state from %s (%s), %d so far', player.name, reason, self.rejections)
+            self:log(
+                'rejected a state from %s (%s), %d so far',
+                player.name,
+                reason,
+                self.rejections
+            )
         end
     end)
     server.playerRemoved:connect(function(player)
@@ -228,7 +238,8 @@ function GameServer:startPlanner()
         return
     end
     local ok, planner = pcall(function()
-        return Plugins.require('pathfinding').RemotePlanner.new(self.nav, { size = 1, name = 'bots' })
+        return Plugins.require('pathfinding').RemotePlanner
+            .new(self.nav, { size = 1, name = 'bots' })
     end)
     if ok and planner:isThreaded() then
         self.planner = planner
@@ -657,7 +668,9 @@ function GameServer:shareCars(now)
             self.loans[netId] = nil -- somebody sat in it or the player left
         else
             local owner = self.bodies[self.playerCars[loan.player.id] or -1]
-            if owner and (owner.model.x - car.x) ^ 2 + (owner.model.z - car.z) ^ 2 < LEND_RANGE ^ 2 then
+            if
+                owner and (owner.model.x - car.x) ^ 2 + (owner.model.z - car.z) ^ 2 < LEND_RANGE ^ 2
+            then
                 loan.near = now
             elseif now - loan.near > LEND_KEEP then
                 self:endLoan(netId)
@@ -677,7 +690,12 @@ function GameServer:shareCars(now)
     for _, driverId in ipairs(self.order) do
         local driver = self.bodies[driverId]
         local player = self.server:getAuthority(driverId)
-        if driver and driver.mode == 'follow' and player and self.cars[driverId]:getDriver() == player.id then
+        if
+            driver
+            and driver.mode == 'follow'
+            and player
+            and self.cars[driverId]:getDriver() == player.id
+        then
             for _, netId in ipairs(self.order) do
                 local body, car = self.bodies[netId], self.cars[netId]
                 if

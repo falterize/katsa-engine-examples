@@ -70,14 +70,30 @@ local function edit(state)
     local ops, selection = state.ops, state.selection
     local has = selection:count() > 0
     return {
-        item('Undo', function()
-            state.undo:undo()
-            state:refresh()
-        end, { shortcut = shortcut(state, 'editorUndo'), enabled = state.undo:canUndo(), icon = 'undo' }),
-        item('Redo', function()
-            state.undo:redo()
-            state:refresh()
-        end, { shortcut = shortcut(state, 'editorRedo'), enabled = state.undo:canRedo(), icon = 'redo' }),
+        item(
+            'Undo',
+            function()
+                state.undo:undo()
+                state:refresh()
+            end,
+            {
+                shortcut = shortcut(state, 'editorUndo'),
+                enabled = state.undo:canUndo(),
+                icon = 'undo',
+            }
+        ),
+        item(
+            'Redo',
+            function()
+                state.undo:redo()
+                state:refresh()
+            end,
+            {
+                shortcut = shortcut(state, 'editorRedo'),
+                enabled = state.undo:canRedo(),
+                icon = 'redo',
+            }
+        ),
         SEPARATOR,
         item('Cut', function()
             state:cut()
@@ -201,7 +217,10 @@ function Menus.empty(state, point)
     local items = {
         item('Paste', function()
             state.ops:paste(state.level)
-        end, { shortcut = shortcut(state, 'editorPaste'), enabled = state.ops:hasClipboard() }),
+        end, {
+            shortcut = shortcut(state, 'editorPaste'),
+            enabled = state.ops:hasClipboard(),
+        }),
         item('Select all', function()
             state:selectAll()
         end, { shortcut = shortcut(state, 'editorSelectAll') }),
@@ -229,7 +248,11 @@ function Menus.asset(state, browser, file, kind)
     end
     return {
         item('Add as sprite quad', act('sprite')),
-        item('Use as texture of the selection', act('texture'), { enabled = state.selection:primary() ~= nil }),
+        item(
+            'Use as texture of the selection',
+            act('texture'),
+            { enabled = state.selection:primary() ~= nil }
+        ),
     }
 end
 
@@ -339,10 +362,18 @@ end
 local function view(state)
     local environment = state.world.environment
     return {
-        item('Grid', function()
-            state.grid:setVisible(not state.grid.visible)
-            state:savePrefs()
-        end, { checked = state.grid.visible, shortcut = shortcut(state, 'editorToggleGrid'), icon = 'grid' }),
+        item(
+            'Grid',
+            function()
+                state.grid:setVisible(not state.grid.visible)
+                state:savePrefs()
+            end,
+            {
+                checked = state.grid.visible,
+                shortcut = shortcut(state, 'editorToggleGrid'),
+                icon = 'grid',
+            }
+        ),
         item('Light gizmos', function()
             state.lightViz.enabled = not state.lightViz.enabled
         end, { checked = state.lightViz.enabled, icon = 'light' }),

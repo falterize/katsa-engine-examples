@@ -16,7 +16,8 @@ local ROW = 24
 local HIDDEN = { parent = true, ['add attribute'] = true }
 
 function Panel.create(state, ui, frame)
-    local self = setmetatable({ state = state, ui = ui, widgets = {}, frame = frame, open = {} }, Panel)
+    local self =
+        setmetatable({ state = state, ui = ui, widgets = {}, frame = frame, open = {} }, Panel)
     self.title = Kit.label(ui, frame, 'Properties', {
         position = { 0, 8, 0, 4 },
         size = { 1, -16, 0, 20 },
@@ -82,7 +83,8 @@ end
 
 function Panel:commit(key, component, value, vector)
     local state = self.state
-    local ok, message = state.ops:setProperty(state.selection:items(), key, component, value, vector)
+    local ok, message =
+        state.ops:setProperty(state.selection:items(), key, component, value, vector)
     if not ok then
         state:notify(message or 'The value was refused')
     end
@@ -124,7 +126,13 @@ function Panel:rebuild()
         local key, kind = row.key, row.kind
         local editable = not row.readOnly and not HIDDEN[key]
         local shown = not HIDDEN[key]
-            and (kind == 'boolean' or kind == 'number' or kind == 'string' or kind == 'vector' or kind == 'node')
+            and (
+                kind == 'boolean'
+                or kind == 'number'
+                or kind == 'string'
+                or kind == 'vector'
+                or kind == 'node'
+            )
         if shown then
             local caption = add(Kit.label(ui, self.scroll, key, {
                 position = { 0, 6, 0, y },
@@ -192,7 +200,12 @@ function Panel:rebuild()
                 end
                 for index = 1, count do
                     local box = add(Kit.make(ui, 'TextBox', {
-                        position = { 0.4 + 0.6 * (index - 1) / count, swatch * (1 - (index - 1) / count), 0, y },
+                        position = {
+                            0.4 + 0.6 * (index - 1) / count,
+                            swatch * (1 - (index - 1) / count),
+                            0,
+                            y,
+                        },
                         size = { 0.6 / count, -4 - swatch / count, 0, ROW - 2 },
                         fontSize = 12,
                         text = format(row.value[index]),
@@ -246,7 +259,16 @@ function Panel:rebuild()
     local visibleRows = {}
     for _, row in ipairs(sharedRows(nodes)) do
         local kind = row.kind
-        if not HIDDEN[row.key] and (kind == 'boolean' or kind == 'number' or kind == 'string' or kind == 'vector' or kind == 'node') then
+        if
+            not HIDDEN[row.key]
+            and (
+                kind == 'boolean'
+                or kind == 'number'
+                or kind == 'string'
+                or kind == 'vector'
+                or kind == 'node'
+            )
+        then
             visibleRows[#visibleRows + 1] = row
         end
     end

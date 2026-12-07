@@ -89,7 +89,8 @@ end
 
 function Rounds:finish()
     local key, score = self.roster:leader()
-    local message = key and ('%s wins with %d coins'):format(self.roster.entries[key].nickname, score)
+    local message = key
+            and ('%s wins with %d coins'):format(self.roster.entries[key].nickname, score)
         or 'Nobody collected a coin'
     self:clearCoins()
     self.clock = RESULTS

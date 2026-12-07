@@ -74,15 +74,23 @@ function Tooltip:update()
     local dt = math.min(0.1, now - (self.last or now))
     self.last = now
     local ui, state = self.ui, self.state
-    local mx, my = (Pointer.getX() - ui.offsetX) / ui.scale, (Pointer.getY() - ui.offsetY) / ui.scale
+    local mx, my =
+        (Pointer.getX() - ui.offsetX) / ui.scale, (Pointer.getY() - ui.offsetY) / ui.scale
     local pressed = Pointer.isDown(1) or Pointer.isDown(2)
     local popup = state.panels.popup
-    local blocked = pressed or (popup and popup:isOpen()) or (state.panels.colorPicker and state.panels.colorPicker:isOpen())
+    local blocked = pressed
+        or (popup and popup:isOpen())
+        or (state.panels.colorPicker and state.panels.colorPicker:isOpen())
     -- Hit-testing every registered widget costs real time; do it when the pointer moved, and
     -- otherwise only now and then (a panel may have changed under a resting pointer).
     self.frame = (self.frame or 0) + 1
     local found = self.found
-    if mx ~= self.lastX or my ~= self.lastY or blocked ~= self.lastBlocked or self.frame % 15 == 0 then
+    if
+        mx ~= self.lastX
+        or my ~= self.lastY
+        or blocked ~= self.lastBlocked
+        or self.frame % 15 == 0
+    then
         self.lastX, self.lastY, self.lastBlocked = mx, my, blocked
         found = nil
         local kept = {}

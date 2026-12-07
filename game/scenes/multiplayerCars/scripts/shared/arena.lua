@@ -191,7 +191,10 @@ function Arena.buildNav(Pathfinding, margin)
             return true
         end
         for _, column in ipairs(columns) do
-            if math.abs(x - column[1]) < 0.5 + margin and math.abs(z - column[2]) < 0.5 + margin then
+            if
+                math.abs(x - column[1]) < 0.5 + margin
+                and math.abs(z - column[2]) < 0.5 + margin
+            then
                 return true
             end
         end
@@ -203,10 +206,7 @@ function Arena.buildNav(Pathfinding, margin)
             and z > g.z0 + margin
             and z < g.z1 - margin
         -- The ramp corridor, from its foot to the opening in the curb.
-        local corridor = x > g.x1 - margin - 1
-            and x < r.x1
-            and z > r.z0 + 1.2
-            and z < r.z1 - 1.2
+        local corridor = x > g.x1 - margin - 1 and x < r.x1 and z > r.z0 + 1.2 and z < r.z1 - 1.2
         return not (inside or corridor)
     end
     nav:bake(function(level, x, z)

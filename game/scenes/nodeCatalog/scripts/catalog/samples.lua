@@ -110,10 +110,20 @@ local function tabOf(name)
     if name:match('^Sound') or name:find('Audio', 1, true) then
         return 'Audio'
     end
-    if name:find('Body', 1, true) or name:find('Collider', 1, true) or name:find('Constraint', 1, true) or name:find('Physics', 1, true) then
+    if
+        name:find('Body', 1, true)
+        or name:find('Collider', 1, true)
+        or name:find('Constraint', 1, true)
+        or name:find('Physics', 1, true)
+    then
         return 'Physics'
     end
-    if name:find('Animat', 1, true) or name:find('Bone', 1, true) or name:find('Track', 1, true) or name == 'Ramp' then
+    if
+        name:find('Animat', 1, true)
+        or name:find('Bone', 1, true)
+        or name:find('Track', 1, true)
+        or name == 'Ramp'
+    then
         return 'Animation'
     end
     local class = require('source.engine.nodes').classes[name]
@@ -194,7 +204,8 @@ local function constraint2D(scene, name)
                 bodyType = bodyType,
             })
         end
-        local anchor, weight = body('Anchor', 'Static', 600 + count * 60), body('Weight', 'Dynamic', 640 + count * 60)
+        local anchor, weight =
+            body('Anchor', 'Static', 600 + count * 60), body('Weight', 'Dynamic', 640 + count * 60)
         options.name = options.name or ('Catalog' .. kind)
         options.attachment0 = ui:create('Attachment2D', { name = 'Attachment0' }, anchor)
         options.attachment1 = ui:create('Attachment2D', { name = 'Attachment1' }, weight)
@@ -227,12 +238,19 @@ function Catalog.prepare(scene, name)
             if name == 'Constraint3D' then
                 node.kind = 'Spherical'
             end
-        elseif name == 'Node' or name == 'Node3D' or name == 'Folder' or name == 'StorageFolder' then
+        elseif
+            name == 'Node'
+            or name == 'Node3D'
+            or name == 'Folder'
+            or name == 'StorageFolder'
+        then
             node = scene.world:create(name, { name = 'Catalog' .. name })
         elseif name == 'Root' then
             node = scene.root
         elseif name == 'Node2D' then
-            node = scene.root:find('World3D/World2D'):create('Node2D', { name = 'CatalogNode2D', position = { 640, -300 } })
+            node = scene.root
+                :find('World3D/World2D')
+                :create('Node2D', { name = 'CatalogNode2D', position = { 640, -300 } })
         elseif name == 'VirtualJoystick' then
             node = scene.root:find('World3D/World2D'):create('VirtualJoystick', {
                 name = 'CatalogJoystick',
@@ -255,7 +273,9 @@ function Catalog.prepare(scene, name)
                 { name = 'BaseUINode', position = { 0, 16, 0, 140 }, size = { 0, 200, 0, 60 } },
                 scene.root:find('World3D/World2D').content
             )
-            scene.root:find('World3D/World2D'):text({ size = { 1, 0, 1, 0 }, text = 'Base UI node / child content' }, node)
+            scene.root
+                :find('World3D/World2D')
+                :text({ size = { 1, 0, 1, 0 }, text = 'Base UI node / child content' }, node)
         else
             error('Catalog sample missing for ' .. name)
         end

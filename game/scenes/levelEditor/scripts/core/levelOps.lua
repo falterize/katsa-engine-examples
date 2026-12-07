@@ -310,7 +310,11 @@ function Ops:reparent(nodes, newParent, before)
             for _, move in ipairs(moves) do
                 local node = self:node(move.id)
                 if node then
-                    place(node, self:node(toId) or self.content.level, beforeId and self:node(beforeId))
+                    place(
+                        node,
+                        self:node(toId) or self.content.level,
+                        beforeId and self:node(beforeId)
+                    )
                 end
             end
         else
@@ -318,7 +322,11 @@ function Ops:reparent(nodes, newParent, before)
                 local move = moves[index]
                 local node = self:node(move.id)
                 if node then
-                    place(node, self:node(move.from) or self.content.level, move.nextId and self:node(move.nextId))
+                    place(
+                        node,
+                        self:node(move.from) or self.content.level,
+                        move.nextId and self:node(move.nextId)
+                    )
                 end
             end
         end
@@ -359,8 +367,12 @@ function Ops:ungroup(group)
     end
     local rotation, scale = group.rotation or { 0, 0, 0 }, group.scale or { 1, 1, 1 }
     if
-        rotation[1] ~= 0 or rotation[2] ~= 0 or rotation[3] ~= 0
-        or scale[1] ~= 1 or scale[2] ~= 1 or scale[3] ~= 1
+        rotation[1] ~= 0
+        or rotation[2] ~= 0
+        or rotation[3] ~= 0
+        or scale[1] ~= 1
+        or scale[2] ~= 1
+        or scale[3] ~= 1
     then
         return false, 'Only groups without rotation or scale can be ungrouped'
     end
@@ -374,7 +386,13 @@ function Ops:ungroup(group)
     for _, child in ipairs(children) do
         local p = child.position
         if p and #p == 3 then -- a surface node keeps its place on the face
-            self:setProperty({ child }, 'position', nil, nil, { p[1] + offset[1], p[2] + offset[2], p[3] + offset[3] })
+            self:setProperty(
+                { child },
+                'position',
+                nil,
+                nil,
+                { p[1] + offset[1], p[2] + offset[2], p[3] + offset[3] }
+            )
         end
     end
     self:reparent(children, group.parent)
@@ -540,10 +558,22 @@ function Ops:dropToGround(nodes)
     undo:begin('Drop to ground')
     for _, node in ipairs(nodes) do
         local position, size = node.position, node.size
-        if position and size and #position == 3 and #size == 3 and not node.className:find('Light') then
+        if
+            position
+            and size
+            and #position == 3
+            and #size == 3
+            and not node.className:find('Light')
+        then
             local bottom = position[2] - math.abs(size[2]) / 2
             if math.abs(bottom) > 1e-4 then
-                self:setProperty({ node }, 'position', nil, nil, { position[1], position[2] - bottom, position[3] })
+                self:setProperty(
+                    { node },
+                    'position',
+                    nil,
+                    nil,
+                    { position[1], position[2] - bottom, position[3] }
+                )
                 moved = moved + 1
             end
         end

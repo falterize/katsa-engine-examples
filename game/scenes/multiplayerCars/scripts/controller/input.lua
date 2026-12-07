@@ -52,8 +52,8 @@ function Input:axes()
     end
     local keys = self.actions.keys
     local move = self.actions:value('Move')
-    local forward = ((keys.up) and 1 or 0) - ((keys.down) and 1 or 0)
-    local right = ((keys.right) and 1 or 0) - ((keys.left) and 1 or 0)
+    local forward = (keys.up and 1 or 0) - (keys.down and 1 or 0)
+    local right = (keys.right and 1 or 0) - (keys.left and 1 or 0)
     local function strongest(key, stick)
         return math.abs(stick) > math.abs(key) and stick or key
     end
@@ -138,7 +138,11 @@ function Input:chatClosed()
 end
 
 function Input:keypressed(key)
-    if (key == 'return' or key == 'kpenter') and self.session.mode == 'playing' and self:playing() then
+    if
+        (key == 'return' or key == 'kpenter')
+        and self.session.mode == 'playing'
+        and self:playing()
+    then
         self:openChat()
         return
     end
@@ -153,7 +157,8 @@ end
 -- camera zooms only when the game owns the mouse.
 function Input:wheelmoved(x, y)
     if not katsa.mouse.getRelativeMode() then
-        local ui, mx, my = self.scene.root:find('World3D/World2D'), katsa.mouse.getX(), katsa.mouse.getY()
+        local ui, mx, my =
+            self.scene.root:find('World3D/World2D'), katsa.mouse.getX(), katsa.mouse.getY()
         if ui:wheel(mx, my, y, x) or ui:blocksWorldClick(mx, my, true) then
             return true
         end
