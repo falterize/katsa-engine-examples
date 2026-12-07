@@ -120,10 +120,10 @@ function Interface.create(self)
         self.sound:stop()
     end)
     button('Playing true / false', 576, function()
-        self.sound.Playing = not self.sound.Playing
+        self.sound.playing = not self.sound.playing
     end)
     button('Enabled mute / unmute', 618, function()
-        self.sound.Enabled = not self.sound.Enabled
+        self.sound.enabled = not self.sound.enabled
     end)
     self.spatialButton = button('Spatial: OFF', 534, function()
         self.sound:stop()

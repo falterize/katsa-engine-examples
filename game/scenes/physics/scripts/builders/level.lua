@@ -102,12 +102,12 @@ function PhysicsExample.build(self, scene)
         transparency = 0.7,
         castShadow = false,
     }, trigger)
-    trigger:connect('triggerEntered', function(other)
+    trigger:connect('triggerEnter', function(other)
         if other == self.independentBody then
             indicator.color = { 0.2, 1, 0.25, 1 }
         end
     end)
-    trigger:connect('triggerExited', function(other)
+    trigger:connect('triggerExit', function(other)
         if other == self.independentBody then
             indicator.color = { 0.2, 0.65, 0.9, 1 }
         end

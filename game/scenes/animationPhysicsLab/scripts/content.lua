@@ -56,7 +56,7 @@ function Lab.new(scene)
     local names = {
         'BallSocketConstraint3D',
         'HingeConstraint3D',
-        'PrismaticConstraint3D',
+        'SliderConstraint3D',
         'RopeConstraint3D',
         'SpringConstraint3D',
         'CylindricalConstraint3D',

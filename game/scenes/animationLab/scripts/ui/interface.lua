@@ -48,10 +48,10 @@ function Interface.create(self)
         end)
     end
     button('Ramp Playing true / false', function()
-        self.ramp.Playing = not self.ramp.Playing
+        self.ramp.playing = not self.ramp.playing
     end)
     button('Ramp Enabled true / false', function()
-        self.ramp.Enabled = not self.ramp.Enabled
+        self.ramp.enabled = not self.ramp.enabled
     end)
     button('Edit Ramp / curves', function()
         local editor = self.scene:module('editor')
