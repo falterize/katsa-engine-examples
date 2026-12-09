@@ -1,5 +1,5 @@
-local Loader = require('source.engine.scenes.loader')
-local Catalog = require('source.engine.scenes.catalog')
+local Loader = require('source.engine.scenes.package.loader')
+local Catalog = require('source.engine.scenes.package.catalog')
 
 local Application = {}
 
@@ -8,10 +8,10 @@ function Application.new(manager, source, options)
     if package.settings.runtime == 'standalone' then
         options = options or {}
         options.modules = options.modules or require('game.runtime.modules').standalone
-        return require('source.engine.scenes.host').new(manager, package, options)
+        return require('source.engine.scenes.runtime.host').new(manager, package, options)
     end
     if package.settings.kind == 'interface' then
-        return require('source.engine.scenes.interface').new(manager, package, options)
+        return require('source.engine.scenes.runtime.interface').new(manager, package, options)
     end
     return require('game.runtime.game').new(
         manager,

@@ -1,6 +1,6 @@
 -- The `main.lua` of a map prefab scene: boxes marked with the `Solid` attribute (each client gives
 -- them physics, see scripts/game/solids.lua) around the origin of the prefab.
-local Packed = require('source.engine.scenes.packed.scene')
+local Packed = require('source.engine.scenes.package.packed.scene')
 
 local MapPrefab = {}
 

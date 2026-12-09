@@ -1,5 +1,5 @@
 -- The legacy Debug menu (F4) and its "Debug / F4" button. A project module: the engine ships the
--- Stats and Console overlays (`source/engine/debug/overlay.lua`) and the ImGui tools; this is the
+-- Stats and Console overlays (`source/engine/debug/console/overlay.lua`) and the ImGui tools; this is the
 -- in-scene UI version of the same switches, installed by the project's module list.
 local DebugMenu = { name = 'debugMenu' }
 DebugMenu.__index = DebugMenu

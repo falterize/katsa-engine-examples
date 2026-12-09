@@ -3,7 +3,7 @@
 -- plays through the network exactly like every other client.
 local World3D = require('source.engine.world.world')
 local Plugins = require('source.engine.plugins')
-local RootNode = require('source.engine.scenes.rootNode')
+local RootNode = require('source.engine.scenes.runtime.rootNode')
 local Statics = require('../../scripts.shared.arenaStatics')
 local GameServer = require('./gameServer')
 

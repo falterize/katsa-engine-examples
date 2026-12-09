@@ -1,5 +1,5 @@
 -- The scene's state machine is the shared engine one, starting in 'idle'.
-local StateMachine = require('source.engine.core.stateMachine')
+local StateMachine = require('source.engine.core.util.stateMachine')
 
 local Machine = {}
 

@@ -1,6 +1,6 @@
 local Net = require('source.engine.net')
 local World3D = require('source.engine.world.world')
-local RootNode = require('source.engine.scenes.rootNode')
+local RootNode = require('source.engine.scenes.runtime.rootNode')
 local AvatarEntity = require('../../scripts.shared.avatarEntity')
 local Arena = require('../../scripts.shared.arena')
 local Roster = require('./roster')

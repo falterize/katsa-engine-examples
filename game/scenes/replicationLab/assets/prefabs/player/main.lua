@@ -1,4 +1,4 @@
-return require('source.engine.scenes.packed.scene').define(function(scene, context)
+return require('source.engine.scenes.package.packed.scene').define(function(scene, context)
     scene:createPhysics3D({ unitsPerMeter = 1, gravity = { 0, -24.5, 0 }, fixedDelta = 1 / 60 })
     local world = scene.world
     local body = world:create('Body3D', {

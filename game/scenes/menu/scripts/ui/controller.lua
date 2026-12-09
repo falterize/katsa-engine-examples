@@ -2,7 +2,7 @@ local ipairs = require('source.engine.math.array').ipairs
 local UI = require('source.engine.ui')
 local Input = require('source.engine.input.input')
 local Version = require('source.engine.core.version')
-local Loader = require('source.engine.scenes.loader')
+local Loader = require('source.engine.scenes.package.loader')
 local Catalog = require('game.sceneCatalog')
 local Tags = require('game.sceneTags')
 

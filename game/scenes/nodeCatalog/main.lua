@@ -1,4 +1,4 @@
-local Cleanup = require('source.engine.core.cleanup')
+local Cleanup = require('source.engine.core.util.cleanup')
 
 local Scene = {}
 local systemSettings = {}
@@ -10,7 +10,7 @@ function Scene.create(scene, context)
     scene.state = state
     state.scene = scene
     state.package = context
-    state.systems = require('source.engine.scenes.systems').new(scene)
+    state.systems = require('source.engine.scenes.runtime.systems').new(scene)
     state:load()
     state.world3D = state.root:find('World3D')
     state.world2D = state.world3D:find('World2D')

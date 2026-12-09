@@ -1,4 +1,4 @@
-local Cleanup = require('source.engine.core.cleanup')
+local Cleanup = require('source.engine.core.util.cleanup')
 
 -- A looping showcase. Set KATSA_CLEAN=1 to hide the collection runtime UI, and KATSA_LOOP_FPS=<n>
 -- to advance by exactly 1/n second per rendered frame (offline capture of a seamless loop).

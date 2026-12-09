@@ -2,7 +2,7 @@ local ipairs = require('source.engine.math.array').ipairs
 local pairs = require('source.engine.math.array').pairs
 local Actions = require('./actions')
 local Picking = require('source.engine.world.picking')
-local Routing = require('source.engine.input.pointerRouting')
+local Routing = require('source.engine.input.pointers.pointerRouting')
 
 local hasWorldCamera, visualPanelAt = Routing.hasWorldCamera, Routing.visualPanelAt
 

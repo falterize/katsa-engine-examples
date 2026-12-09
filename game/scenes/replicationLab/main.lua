@@ -1,4 +1,4 @@
-local Cleanup = require('source.engine.core.cleanup')
+local Cleanup = require('source.engine.core.util.cleanup')
 
 local Scene = {}
 local systemSettings = {
@@ -21,7 +21,7 @@ function Scene.create(scene, context)
     scene:preparePresentation()
     context:require('scripts.ui.interface').create(state)
     -- Discovered once at creation; order and startup are controlled by this scene.
-    require('source.engine.scenes.systems').discover(scene, context, state, systemSettings)
+    require('source.engine.scenes.runtime.systems').discover(scene, context, state, systemSettings)
     return state
 end
 

@@ -1,17 +1,17 @@
 local ipairs = require('source.engine.math.array').ipairs
 local pairs = require('source.engine.math.array').pairs
-local Loader = require('source.engine.scenes.loader')
-local Systems = require('source.engine.scenes.systems')
+local Loader = require('source.engine.scenes.package.loader')
+local Systems = require('source.engine.scenes.runtime.systems')
 local World3D = require('source.engine.world.world')
 local Renderer = require('source.engine.graphics.pipeline.renderer')
 local UI = require('source.engine.ui')
 local Input = require('source.engine.input.input')
-local Modules = require('source.engine.scenes.modules')
-local SceneTime = require('source.engine.core.sceneTime')
+local Modules = require('source.engine.scenes.runtime.modules')
+local SceneTime = require('source.engine.core.loop.sceneTime')
 
 local Game = {}
-require('source.engine.scenes.sceneCamera').install(Game)
-require('source.engine.scenes.frame').install(Game)
+require('source.engine.scenes.runtime.sceneCamera').install(Game)
+require('source.engine.scenes.runtime.frame').install(Game)
 
 function Game.new(manager, zone, options)
     options = options or {}
@@ -60,7 +60,7 @@ function Game:load()
     self.package = self.options._package
         or Loader.open(
             self.options.package or self.zone,
-            require('source.engine.scenes.catalog'),
+            require('source.engine.scenes.package.catalog'),
             require('game.runtime.assetRoots').shared
         )
     self.settings = self.package.settings
@@ -72,7 +72,7 @@ function Game:load()
         World3D.new(self.resources, require('source.engine.graphics.lighting.defaults').create())
     self.world.prefabs:setScene(self)
     -- The top node: the main World3D (World2D inside it) and the storage containers hang from it.
-    self.root = require('source.engine.scenes.rootNode').create(self.world)
+    self.root = require('source.engine.scenes.runtime.rootNode').create(self.world)
     self.systems = Systems.new(self)
     self.world.audio = self.audio
     self.audio.worldRoot = self.world._node
@@ -261,7 +261,7 @@ end
 
 function Game:release()
     self:emit('release')
-    require('source.engine.core.cleanup').run({
+    require('source.engine.core.util.cleanup').run({
         function()
             if self.systems then
                 self.systems:release()
@@ -283,7 +283,7 @@ function Game:release()
             self.world:release()
         end,
         function()
-            require('source.engine.scenes.rootNode').release(self.root)
+            require('source.engine.scenes.runtime.rootNode').release(self.root)
         end,
         function()
             self.audio:release()
@@ -316,7 +316,7 @@ for _, path in ipairs({ 'sceneSimulation', 'sceneRendering' }) do
 end
 
 function Game:createPhysics2D(options, ui)
-    return require('source.engine.scenes.physics2D').create(self, options, ui)
+    return require('source.engine.scenes.runtime.physics2D').create(self, options, ui)
 end
 
 return Game

@@ -1,7 +1,7 @@
 -- The on-foot player: the StareShooter character controller (capsule Body3D, fixed-step state
 -- machine, crouch, walk/crouch blends) plus the `drive` and `passenger` states used while riding a
 -- car. The replicated model (pose, state and animation blends) is refreshed every step.
-local StateMachine = require('source.engine.core.stateMachine')
+local StateMachine = require('source.engine.core.util.stateMachine')
 local Math = require('./math')
 local WalkerEntity = require('../shared.walkerEntity')
 local Arena = require('../shared.arena')

@@ -7,7 +7,7 @@
 -- Console commands: help, status, players, kick, say, bots, cars, net, quit.
 local Net = require('source.engine.net')
 local ServerHost = require('./serverHost')
-local StdinConsole = require('source.engine.debug.stdinConsole')
+local StdinConsole = require('source.engine.debug.console.stdinConsole')
 
 local Dedicated = {}
 Dedicated.__index = Dedicated
