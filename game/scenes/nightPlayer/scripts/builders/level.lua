@@ -106,7 +106,7 @@ function NightPlayer.build(self, scene)
         scene.physics3D,
         self.player,
         scene.manager,
-        require('source.runtime.game').new,
+        require('game.runtime.game').new,
         'physics'
     )
     for _, data in ipairs({

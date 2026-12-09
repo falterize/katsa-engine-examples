@@ -34,7 +34,7 @@ function Scene:load()
             text = 'Back to scenes',
         }, self.panel)
         node:connect('press', function()
-            self.manager:switch(require('source.runtime.menu').new)
+            self.manager:switch(require('game.runtime.menu').new)
         end)
     end
     self.entries = Samples.entries()
@@ -106,7 +106,7 @@ function Scene:refill()
                     align = 'left',
                 }, self.list)
                 node:connect('press', function()
-                    self.manager:switch(require('source.runtime.game').new, entry.zone, entry.name)
+                    self.manager:switch(require('game.runtime.game').new, entry.zone, entry.name)
                 end)
             end
         end

@@ -332,7 +332,7 @@ function Catalog.prepare(scene, name)
             fontSize = 14,
         }, root)
         node:connect('press', function()
-            scene.manager:switch(require('source.runtime.nodeCatalog').new)
+            scene.manager:switch(require('game.runtime.nodeCatalog').new)
         end)
     end
     if name == 'Node' then

@@ -256,9 +256,9 @@ function Menu:update()
     self.pending = nil
     local scene, failure
     if pending.id == 'nodeCatalog' then
-        scene, failure = self.manager:switch(require('source.runtime.nodeCatalog').new)
+        scene, failure = self.manager:switch(require('game.runtime.nodeCatalog').new)
     else
-        scene, failure = self.manager:switch(require('source.runtime.application').new, pending.id)
+        scene, failure = self.manager:switch(require('game.runtime.application').new, pending.id)
     end
     if not scene and failure then
         -- The scene did not start: stay in the menu and say why instead of showing "Loading..."
@@ -323,7 +323,7 @@ function Menu:keypressed(key)
         return
     end
     if key == 'return' then
-        self.manager:switch(require('source.runtime.game').new)
+        self.manager:switch(require('game.runtime.game').new)
     end
 end
 

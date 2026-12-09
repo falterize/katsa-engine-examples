@@ -31,7 +31,7 @@ function Interface.create(self)
         scene.physics3D.paused = not scene.physics3D.paused
     end)
     button('Reset scene', 0, function()
-        scene.manager:switch(require('source.runtime.game').new, self.zone)
+        scene.manager:switch(require('game.runtime.game').new, self.zone)
     end)
     ui:text({
         position = { 0, 8, 0, 114 },

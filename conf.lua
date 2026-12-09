@@ -9,6 +9,7 @@ return {
     identity = 'katsa-engine', -- save folder name: Katsa/<identity>; keep it stable and unique
     console = true,
     externalStorage = true,
+    startup = 'game.runtime.startup', -- how scenes are opened (the project's runtime)
     startScene = 'game/scenes/menu', -- the scene selection menu
     scenes = 'game/scenes', -- every scene folder inside is a scene of this project
     -- sharedAssets = { 'extra/assets', '/absolute/folder' }, -- more shared:// folders
