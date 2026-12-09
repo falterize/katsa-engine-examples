@@ -24,32 +24,15 @@ function Scene.create(scene, context)
 end
 
 function Scene.update(state, dt)
-    if state.scene.focused then
-        state.scene.systems:update(dt)
-    else
-        -- Unfocused the lab still hosts: a frozen server would let the client time out and drop
-        -- every replicated node.
-        state.host:update(dt)
-        state.session:update(dt)
-    end
+    state.scene.systems:update(dt)
 end
 
 function Scene.update3D(state, dt)
-    if state.scene.focused then
-        state.scene.systems:update3D(dt)
-    end
+    state.scene.systems:update3D(dt)
 end
 
-function Scene.update2D(state, dt, realDt)
-    local scene = state.scene
-    if not scene.focused then
-        return
-    end
-    scene.root:find('World3D/World2D'):update(realDt or dt, dt)
-    for _, board in ipairs(scene.world.billboards) do
-        board.ui:update(realDt or dt)
-    end
-    scene.systems:update2D(dt, realDt)
+function Scene.update2D(state, dt)
+    state.scene.systems:update2D(dt)
 end
 
 function Scene.destroy(state)

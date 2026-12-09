@@ -14,7 +14,7 @@ function Methods:update(dt)
         }
     end
     if self.shadowCube then
-        local target = self.shadowMotion and math.sin(scene.time) * 55
+        local target = self.shadowMotion and math.sin(scene.time.elapsed) * 55
             or self.shadowCube.position[1]
         if dt > 0 then
             self.velocity[1], self.velocity[2], self.velocity[3] =

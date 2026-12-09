@@ -123,7 +123,7 @@ function Scene:resize(w, h)
     self.panel.size = { 0, math.min(760, self._ui.width - 24), 1, -24 }
 end
 
-function Scene:update(dt, realDt)
+function Scene:update(dt)
     self.input:update(dt)
 end
 

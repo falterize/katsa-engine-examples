@@ -10,7 +10,7 @@ function Scene.create(scene, context)
     scene.state = state
     state.scene = scene
     state.package = context
-    state.systems = require('source.engine.scenes.systems').new(state)
+    state.systems = require('source.engine.scenes.systems').new(scene)
     state:load()
     local systems = state.systems
     -- Discover once at creation; order and startup are controlled by this scene.
@@ -49,27 +49,15 @@ function Scene.create(scene, context)
 end
 
 function Scene.update(state, dt)
-    if state.scene.focused then
-        state.systems:update(dt)
-    end
+    state.systems:update(dt)
 end
 
 function Scene.update3D(state, dt)
-    if state.scene.focused then
-        state.world:updateNodes(dt)
-        state.systems:update3D(dt)
-    end
+    state.systems:update3D(dt)
 end
 
-function Scene.update2D(state, dt, realDt)
-    if not state.scene.focused then
-        return
-    end
-    state.root:find('World3D/World2D'):update(realDt or dt)
-    if state.update then
-        state:update(dt, realDt)
-    end
-    state.systems:update2D(dt, realDt)
+function Scene.update2D(state, dt)
+    state.systems:update2D(dt)
 end
 
 function Scene.destroy(state)

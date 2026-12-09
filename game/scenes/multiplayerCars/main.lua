@@ -10,29 +10,24 @@ function Scene.create(scene, context)
     scene:preparePresentation()
     local state = Session.new(scene)
     context.instance = state
+    scene.systems:add('simulation', context:require('systems.simulation').create(state), true)
     return state
 end
 
 function Scene.update(state, dt)
-    state:update(dt)
+    state.scene.systems:update(dt)
 end
 
--- Advances the world's nodes: the character animators and everything else that animates.
 function Scene.update3D(state, dt)
-    if state.scene.focused then
-        state.scene.world:updateNodes(dt)
-    end
+    state.scene.systems:update3D(dt)
 end
 
-function Scene.update2D(state, dt, realDt)
-    local scene = state.scene
-    if not scene.focused then
-        return
-    end
-    scene.root:find('World3D/World2D'):update(realDt or dt, dt)
+function Scene.update2D(state, dt)
+    state.scene.systems:update2D(dt)
 end
 
 function Scene.destroy(state)
+    state.scene.systems:release()
     state:release()
 end
 

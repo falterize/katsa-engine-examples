@@ -9,11 +9,11 @@ function Motion:update3D(dt)
     local scene = self.scene
     if scene.demoAnimations then
         local o = scene.world.byName
-        local angle = scene.time * 200
+        local angle = scene.time.elapsed * 200
         local cube = o.SpinningCube
         cube.position[2] = math.sin(math.rad(angle)) * 15
         cube.rotation[1], cube.rotation[2], cube.rotation[3] = angle, angle, angle
-        local v = math.min(math.sin(math.rad(scene.time * 250)), 0)
+        local v = math.min(math.sin(math.rad(scene.time.elapsed * 250)), 0)
         o.LeftCube.position[1] = v * 30
         o.RightCube.position[1] = 10 - v * 30
         for _, name in ipairs({ 'LeftCube', 'RightCube' }) do
@@ -22,10 +22,10 @@ function Motion:update3D(dt)
         end
     end
     local motion = scene.rainbowMotion
-    if motion.enabled and scene.time >= (scene.nextRainbow or 0) then
-        scene.nextRainbow = scene.time + 1 / motion.hz
-        local angle =
-            math.rad(math.sin(scene.time * 2 * math.pi / math.max(0.1, motion.period)) * motion.arc)
+    if motion.enabled and scene.time.elapsed >= (scene.nextRainbow or 0) then
+        scene.nextRainbow = scene.time.elapsed + 1 / motion.hz
+        local phase = scene.time.elapsed * 2 * math.pi / math.max(0.1, motion.period)
+        local angle = math.rad(math.sin(phase) * motion.arc)
         local l = scene.world.lights[2]
         l.position[1] = motion.center[1] + math.sin(angle) * motion.amplitude
         l.position[2] = motion.center[2]
