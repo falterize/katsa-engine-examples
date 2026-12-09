@@ -14,6 +14,7 @@ function Simulation:update2D(dt)
     if state.update then
         state:update(dt)
     end
+    state.world2D:updateNodes(dt) -- the catalog shows 2D emitters
 end
 
 return Simulation

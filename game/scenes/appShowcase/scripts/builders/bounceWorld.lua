@@ -59,7 +59,6 @@ function Bounce.create(scene)
         fixedDelta = 1 / 60,
     })
     -- The scene steps the simulation itself (systems/simulation.lua), exactly once per frame.
-    ui.autoUpdatePhysics = false
     self.width, self.height = 0, 0
     -- The 2D layer is fitted before the scene hears of a resize.
     scene:onResize(function()

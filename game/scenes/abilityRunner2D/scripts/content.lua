@@ -11,7 +11,7 @@ function Content.create(scene)
         touchRight = {},
     }
     local ui = scene.root:find('World3D/World2D')
-    ui.layoutMode, ui.autoUpdatePhysics = 'Fit', false
+    ui.layoutMode = 'Fit'
     state.physics = scene:createPhysics2D({
         unitsPerMeter = 64,
         gravity = 700,

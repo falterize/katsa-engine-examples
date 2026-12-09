@@ -10,7 +10,6 @@ function Content.create(scene)
         fixedDelta = 1 / 60,
         debug = true,
     })
-    scene.root:find('World3D/World2D').autoUpdatePhysics = false
     scene.statsHelp = '2D shapes, joints and triggers. Use the on-screen controls; F3: Stats.'
     scene.root:find('World3D/World2D').layoutMode = 'Fit'
     local state = { scene = scene, physics = physics }

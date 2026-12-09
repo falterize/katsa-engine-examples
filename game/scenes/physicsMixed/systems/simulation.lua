@@ -15,14 +15,8 @@ end
 
 function Simulation:update2D(dt)
     local ui = self.state.scene.root:find('World3D/World2D')
-    ui:stepPhysics(dt)
-    if ui.currentCamera then
-        ui.currentCamera:updateFollow()
-    end
-end
-
-function Simulation:release()
-    self.state.scene.root:find('World3D/World2D').autoUpdatePhysics = false
+    ui.physics2D:update(dt)
+    ui:updateNodes(dt)
 end
 
 return Simulation

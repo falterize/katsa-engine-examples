@@ -5,14 +5,11 @@ function Simulation.create(state)
     return setmetatable({ state = state }, Simulation)
 end
 
--- The 2D layer's physics is stepped here, once per frame (autoUpdatePhysics is off).
+-- The 2D layer is stepped here once per frame, like the 3D one: physics first, then its nodes.
 function Simulation:update2D(dt)
     local ui = self.state.scene.root:find('World3D/World2D')
-    ui:stepPhysics(dt)
-end
-
-function Simulation:release()
-    self.state.scene.root:find('World3D/World2D').autoUpdatePhysics = false
+    ui.physics2D:update(dt)
+    ui:updateNodes(dt)
 end
 
 function Simulation:update3D(dt)
