@@ -20,7 +20,7 @@ end
 
 -- The LOD demo's control: one slider for the maximum distance (all switch points follow it).
 function Interface.lodPanel(state, ui)
-    local Theme = require('source.engine.ui.theme')
+    local Theme = require('source.engine.ui.style.theme')
     local demo = state.lod
     local panel = ui:container({
         _viewportAuthored = true,

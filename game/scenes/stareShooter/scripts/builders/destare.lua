@@ -1,5 +1,5 @@
 local Models = require('source.engine.import.models')
-local Blend = require('source.engine.import.blend')
+local Blend = require('source.engine.import.formats.blend')
 
 -- Shows assets/models/Destare.blend (a .blend imported directly) a few steps from the spawn point.
 -- .blend files are converted by the installed Blender (KATSA_BLENDER or the usual install folders)

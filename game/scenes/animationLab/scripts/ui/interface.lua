@@ -1,6 +1,6 @@
 local ipairs = require('source.engine.math.array').ipairs
-local Theme = require('source.engine.ui.theme')
-local Tween = require('source.engine.animation.tween')
+local Theme = require('source.engine.ui.style.theme')
+local Tween = require('source.engine.animation.values.tween')
 
 local Interface = {}
 

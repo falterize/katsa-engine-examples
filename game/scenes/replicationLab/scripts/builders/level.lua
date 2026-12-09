@@ -1,4 +1,4 @@
-local Mesh = require('source.engine.composition.mesh')
+local Mesh = require('source.engine.world.builders.mesh')
 local Arena = require('../../scripts.shared.arena')
 
 -- The client's own world: light, sky, the ground and the two areas. These are local scenery; every

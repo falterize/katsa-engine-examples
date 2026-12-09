@@ -1,6 +1,6 @@
 -- Breaking, placing and picking blocks along the view ray, plus the black selection outline.
 local Geometry = require('source.engine.graphics.geometry.primitives')
-local Mesh = require('source.engine.composition.mesh')
+local Mesh = require('source.engine.world.builders.mesh')
 local Raycast = require('../world.raycast')
 
 local Interaction = {}

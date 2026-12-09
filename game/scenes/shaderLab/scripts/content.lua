@@ -1,6 +1,6 @@
 local ipairs = require('source.engine.math.array').ipairs
 local pairs = require('source.engine.math.array').pairs
-local Theme = require('source.engine.ui.theme')
+local Theme = require('source.engine.ui.style.theme')
 
 local Lab = {}
 Lab.__index = Lab

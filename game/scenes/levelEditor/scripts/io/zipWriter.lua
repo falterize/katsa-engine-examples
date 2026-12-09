@@ -1,4 +1,4 @@
--- Stored (uncompressed) ZIP writer. The engine only reads ZIP (`source/katsa/core/archive.lua`);
+-- Stored (uncompressed) ZIP writer. The engine only reads ZIP (`source/katsa/core/files/archive.lua`);
 -- a location file is written here and read back by that reader, so the layout follows what it
 -- expects: local headers, a central directory and an end record, STORE entries only, no ZIP64.
 local Crc32 = require('./crc32')

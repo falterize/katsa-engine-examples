@@ -5,7 +5,7 @@ local StateMachine = require('source.engine.core.util.stateMachine')
 local Math = require('./math')
 local WalkerEntity = require('../shared.walkerEntity')
 local Arena = require('../shared.arena')
-local StepValue = require('source.engine.animation.stepValue')
+local StepValue = require('source.engine.animation.values.stepValue')
 
 local Walker = {}
 Walker.__index = Walker

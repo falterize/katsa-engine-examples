@@ -1,8 +1,8 @@
 local unpack = require('source.engine.math.array').unpack
 local ipairs = require('source.engine.math.array').ipairs
 local pairs = require('source.engine.math.array').pairs
-local Mesh = require('source.engine.composition.mesh')
-local copy = require('source.engine.animation.bindings').copy
+local Mesh = require('source.engine.world.builders.mesh')
+local copy = require('source.engine.animation.clips.bindings').copy
 
 -- All effect presets and lab behavior belong to the example, not the engine.
 local Lab = {}

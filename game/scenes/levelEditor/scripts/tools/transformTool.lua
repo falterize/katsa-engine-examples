@@ -7,7 +7,7 @@ local Affine = require('source.engine.math.affine')
 local Gizmo = require('../view.gizmo')
 local GizmoMath = require('../core.gizmoMath')
 local M = require('source.engine.math.math3d')
-local Picking = require('source.engine.world.picking')
+local Picking = require('source.engine.world.simulation.picking')
 local Snap = require('../core.snap')
 local TreeModel = require('../core.treeModel')
 

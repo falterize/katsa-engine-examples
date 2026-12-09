@@ -1,4 +1,4 @@
-local Mesh = require('source.engine.composition.mesh')
+local Mesh = require('source.engine.world.builders.mesh')
 
 -- The Actor node in practice. A cube spins on the main thread; two buttons run the same heavy job
 -- (count the primes below LIMIT, split into CHUNKS ranges):

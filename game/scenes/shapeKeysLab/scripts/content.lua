@@ -1,5 +1,5 @@
 local Models = require('source.engine.import.models')
-local Mesh = require('source.engine.composition.mesh')
+local Mesh = require('source.engine.world.builders.mesh')
 
 -- Shape keys (Blender) arrive as glTF morph targets. assets/models/blob.glb is produced by
 -- tools/import/makeShapeKeyDemo.py (the same script writes a .blend when run inside Blender).

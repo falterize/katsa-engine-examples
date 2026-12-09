@@ -1,4 +1,4 @@
-local Mesh = require('source.engine.composition.mesh')
+local Mesh = require('source.engine.world.builders.mesh')
 
 -- Independent worlds share immutable resources, never lighting/camera/simulation state.
 
@@ -64,7 +64,7 @@ function Interface.create(self)
             blendMode = 'Add',
             gravityScale = 0,
             lifetimeBindings = {
-                color = require('source.engine.animation.sequence').linear(
+                color = require('source.engine.animation.clips.sequence').linear(
                     i == 1 and { 0.1, 0.5, 1 } or { 1, 0.3, 0.1 },
                     i == 1 and { 0.1, 0.5, 1 } or { 1, 0.3, 0.1 }
                 ),

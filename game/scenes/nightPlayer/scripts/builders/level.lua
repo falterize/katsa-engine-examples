@@ -1,5 +1,5 @@
 local ipairs = require('source.engine.math.array').ipairs
-local Mesh = require('source.engine.composition.mesh')
+local Mesh = require('source.engine.world.builders.mesh')
 local Character = require('source.engine.physics.3d.character')
 local UI = require('source.engine.ui')
 local object = require('./object')

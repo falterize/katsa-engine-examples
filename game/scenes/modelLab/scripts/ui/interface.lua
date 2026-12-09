@@ -1,7 +1,7 @@
 local ipairs = require('source.engine.math.array').ipairs
-local Mesh = require('source.engine.composition.mesh')
+local Mesh = require('source.engine.world.builders.mesh')
 local Models = require('source.engine.import.models')
-local Theme = require('source.engine.ui.theme')
+local Theme = require('source.engine.ui.style.theme')
 
 local Interface = {}
 

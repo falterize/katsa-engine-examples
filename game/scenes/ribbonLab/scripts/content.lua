@@ -1,4 +1,4 @@
-local Mesh = require('source.engine.composition.mesh')
+local Mesh = require('source.engine.world.builders.mesh')
 
 -- Four ribbons on one stage:
 --   * a red ball on a circle with a Single mode Trail3D (one node, always facing the camera),

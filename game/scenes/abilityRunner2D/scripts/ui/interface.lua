@@ -1,4 +1,4 @@
-local Theme = require('source.engine.ui.theme')
+local Theme = require('source.engine.ui.style.theme')
 local Interface = {}
 
 function Interface.create(state)

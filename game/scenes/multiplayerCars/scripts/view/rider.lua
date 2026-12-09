@@ -2,7 +2,7 @@
 -- along with the car's pose, and a Ramp moves it from where it stood to its seat (boarding) or the
 -- other way (leaving). Seat positions come from game/seats.lua.
 local Seats = require('../game.seats')
-local Sequence = require('source.engine.animation.sequence')
+local Sequence = require('source.engine.animation.clips.sequence')
 
 local Rider = {}
 Rider.__index = Rider

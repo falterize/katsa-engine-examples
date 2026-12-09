@@ -1,6 +1,6 @@
 -- Engine-facing half of `.katsa` export/import: turns the Level into a package (bytes) and a
 -- package back into a Level. Pure parts live in locationFormat, packagePaths and recent.
-local Archive = require('source.katsa.core.archive')
+local Archive = require('source.katsa.core.files.archive')
 local Clone = require('source.engine.nodes.core.clone')
 local AssetStore = require('./assetStore')
 local Format = require('./locationFormat')

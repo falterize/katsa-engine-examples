@@ -1,4 +1,4 @@
-local Mesh = require('source.engine.composition.mesh')
+local Mesh = require('source.engine.world.builders.mesh')
 
 -- The scene is one seamless loop: every moving part makes whole turns in LOOP seconds, and the
 -- palette is the logo's (crimson, magenta, violet on black).

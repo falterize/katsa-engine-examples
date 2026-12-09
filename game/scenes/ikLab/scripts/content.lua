@@ -1,4 +1,4 @@
-local Mesh = require('source.engine.composition.mesh')
+local Mesh = require('source.engine.world.builders.mesh')
 local Models = require('source.engine.import.models')
 
 -- The XBot faces the camera and both hands follow a ball that floats in front of its chest. The

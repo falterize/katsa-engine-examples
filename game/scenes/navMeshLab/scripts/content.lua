@@ -1,4 +1,4 @@
-local Mesh = require('source.engine.composition.mesh')
+local Mesh = require('source.engine.world.builders.mesh')
 local Arena = require('./builders.arena')
 local Yard = require('./builders.yard')
 local JumpLinks = require('./behaviors.jumpLinks')

@@ -1,7 +1,7 @@
 -- The 3D backdrop: a small world behind the interface (a ground of tiles, a ring of coloured
 -- solids turning around a pillar, a slowly orbiting camera). It only shows that a 3D world and the
 -- window's content scaling work together; nothing in it is physical.
-local Mesh = require('source.engine.composition.mesh')
+local Mesh = require('source.engine.world.builders.mesh')
 
 local Backdrop = {}
 Backdrop.__index = Backdrop

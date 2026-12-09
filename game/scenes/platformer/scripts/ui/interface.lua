@@ -1,5 +1,5 @@
 local ipairs = require('source.engine.math.array').ipairs
-local Theme = require('source.engine.ui.theme')
+local Theme = require('source.engine.ui.style.theme')
 
 local Interface = {}
 
@@ -72,7 +72,7 @@ function Interface.create(lab)
         }, panel)
         node:connect('press', function()
             lab.materialProgress = 1 - lab.materialProgress
-            local Tween = require('source.engine.animation.tween')
+            local Tween = require('source.engine.animation.values.tween')
             if lab.mixA then
                 lab.mixA:stop()
                 lab.mixB:stop()

@@ -1,4 +1,4 @@
-local Mesh = require('source.engine.composition.mesh')
+local Mesh = require('source.engine.world.builders.mesh')
 
 -- The walled arena: floor, four walls and three low curbs that agents can only jump over (a curb
 -- is higher than the walkable step but lower than the jump height).

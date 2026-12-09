@@ -1,4 +1,4 @@
-local FlipbookXml = require('source.engine.animation.formats.flipbookXml')
+local FlipbookXml = require('source.engine.animation.clips.formats.flipbookXml')
 local Animation = {}
 
 function Animation.create(state)

@@ -1,6 +1,6 @@
 local ipairs = require('source.engine.math.array').ipairs
-local Mesh = require('source.engine.composition.mesh')
-local Sequence = require('source.engine.animation.sequence')
+local Mesh = require('source.engine.world.builders.mesh')
+local Sequence = require('source.engine.animation.clips.sequence')
 
 local Lab = {}
 Lab.__index = Lab

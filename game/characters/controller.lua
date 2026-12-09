@@ -1,6 +1,6 @@
 local Machine = require('./machine')
 local Math = require('./math')
-local StepValue = require('source.engine.animation.stepValue')
+local StepValue = require('source.engine.animation.values.stepValue')
 
 local Player = {}
 Player.__index = Player

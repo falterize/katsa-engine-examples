@@ -1,4 +1,4 @@
-local Mesh = require('source.engine.composition.mesh')
+local Mesh = require('source.engine.world.builders.mesh')
 local Geometry = require('source.engine.graphics.geometry.primitives')
 
 local Level = {}

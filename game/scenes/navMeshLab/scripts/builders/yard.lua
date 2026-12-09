@@ -1,4 +1,4 @@
-local Mesh = require('source.engine.composition.mesh')
+local Mesh = require('source.engine.world.builders.mesh')
 local Arena = require('./arena')
 
 -- The jump yard east of the arena: a long curb, a pond (NavArea3D), a small platform reached by a
