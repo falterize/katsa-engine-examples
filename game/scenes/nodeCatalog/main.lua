@@ -12,6 +12,8 @@ function Scene.create(scene, context)
     state.package = context
     state.systems = require('source.engine.scenes.systems').new(scene)
     state:load()
+    state.world3D = state.root:find('World3D')
+    state.world2D = state.world3D:find('World2D')
     local systems = state.systems
     -- Discover once at creation; order and startup are controlled by this scene.
     local entries = {}
@@ -49,15 +51,15 @@ function Scene.create(scene, context)
 end
 
 function Scene.update(state, dt)
-    state.systems:update(dt)
-end
-
-function Scene.update3D(state, dt)
-    state.systems:update3D(dt)
-end
-
-function Scene.update2D(state, dt)
-    state.systems:update2D(dt)
+    local scene = state.scene
+    local time = scene.time
+    local dt3D = time:scaled(state.world3D)
+    state.systems:update(dt3D)
+    -- Everything below waits while the window is unfocused.
+    if scene.focused then
+        state.systems:update3D(dt3D)
+        state.systems:update2D(dt) -- each World2D applies its own TimeScale
+    end
 end
 
 function Scene.destroy(state)

@@ -184,10 +184,9 @@ function Lab:update(dt)
             entry.window:setSize(size[1], size[2])
         end
     end
-    self:serveWindows(dt)
 end
 
--- The motion of the panel windows; main.lua also calls it while the scene is unfocused.
+-- The motion of the panel windows; the simulation system calls it every frame, focused or not.
 function Lab:serveWindows(dt)
     if not self.paused then
         self.time = self.time + dt

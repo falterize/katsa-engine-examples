@@ -15,10 +15,6 @@ function Server.update(state, dt)
     state:update(dt)
 end
 
-function Server.update3D() end
-
-function Server.update2D() end
-
 function Server.destroy(state)
     state:release()
 end

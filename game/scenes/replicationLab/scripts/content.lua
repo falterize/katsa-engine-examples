@@ -88,6 +88,14 @@ function Content:teleport(x, y, z)
 end
 
 -- One frame after the physics step: drive the animation graph and publish the pose.
+-- The hosting side and the client connection: a frozen server would let the client time out and
+-- drop every replicated node, so this runs every frame, with or without the window focus.
+function Content:serveNetwork(dt)
+    self.host:update(dt)
+    self.session:update(dt)
+end
+
+-- The local player's state sent to the server and the views built from the replicas (focused only).
 function Content:updateNetwork(dt)
     local player = self.player
     local matrix = player.body.node:getRenderWorldMatrix()
@@ -107,8 +115,6 @@ function Content:updateNetwork(dt)
         player.walkScale,
         player.input.crouch == true
     )
-    self.host:update(dt)
-    self.session:update(dt)
     self.solids:update(dt)
     for _, view in pairs(self.views) do
         view:update()

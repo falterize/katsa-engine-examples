@@ -13,6 +13,8 @@ function Scene.create(scene, context)
     state.scene = scene
     state.context = context
     context.instance = state
+    state.world3D = scene.root:find('World3D')
+    state.world2D = state.world3D:find('World2D')
     scene:preparePresentation()
     context:require('scripts.ui.interface').create(state)
     -- F4, Stats, Console and the Profiler are ImGui windows when the native library loads; say so
@@ -62,15 +64,15 @@ function Scene.create(scene, context)
 end
 
 function Scene.update(state, dt)
-    state.scene.systems:update(dt)
-end
-
-function Scene.update3D(state, dt)
-    state.scene.systems:update3D(dt)
-end
-
-function Scene.update2D(state, dt)
-    state.scene.systems:update2D(dt)
+    local scene = state.scene
+    local time = scene.time
+    local dt3D = time:scaled(state.world3D)
+    scene.systems:update(dt3D)
+    -- Everything below waits while the window is unfocused.
+    if scene.focused then
+        scene.systems:update3D(dt3D)
+        scene.systems:update2D(dt) -- each World2D applies its own TimeScale
+    end
 end
 
 function Scene.destroy(state)

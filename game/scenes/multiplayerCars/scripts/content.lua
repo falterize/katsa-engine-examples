@@ -804,16 +804,9 @@ function Session:updateRenderPoses(dt)
     end
 end
 
-function Session:update(dt)
-    -- Unfocused: only the network side runs, so a hosted game keeps answering players.
-    if not self.scene.focused then
-        if self.server or self.client then
-            self:updateNetwork(dt)
-        end
-        return
-    end
+-- Everything but the network side (see updateNetwork): runs only while the window is focused.
+function Session:updateGameplay(dt)
     local keys = self.scene.input.actions.keys
-    self:updateNetwork(dt)
     self:updateVoice(dt)
     if self.mode == 'menu' then
         self.lanTimer = self.lanTimer - dt
