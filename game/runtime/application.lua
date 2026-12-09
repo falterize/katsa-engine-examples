@@ -10,9 +10,6 @@ function Application.new(manager, source, options)
         options.modules = options.modules or require('game.runtime.modules').standalone
         return require('source.engine.scenes.runtime.host').new(manager, package, options)
     end
-    if package.settings.kind == 'interface' then
-        return require('source.engine.scenes.runtime.interface').new(manager, package, options)
-    end
     return require('game.runtime.game').new(
         manager,
         package.id,

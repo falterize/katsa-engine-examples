@@ -1,5 +1,5 @@
 local Conf = {
-    kind = 'interface',
+    runtime = 'standalone',
 }
 
 return Conf

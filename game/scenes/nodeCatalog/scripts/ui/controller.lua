@@ -1,19 +1,22 @@
 local ipairs = require('source.engine.math.array').ipairs
-local Input = require('source.engine.input.input')
 local Samples = require('../catalog.samples')
 
 local Scene = {}
 Scene.__index = Scene
 
 function Scene.new(manager)
-    return setmetatable({ manager = manager, simulation = false }, Scene)
+    return setmetatable({ manager = manager }, Scene)
 end
 
 function Scene:load()
+    -- The host made the world, UI and input; the catalog fills the UI.
+    local scene = self.scene
     self.settings = self.package.settings
-    self.resources = self.manager.resources:scope({}, self.package.paths)
-    require('source.engine.ui.scene.sceneRoot').create(self, 1280, 720)
-    self.input = Input.new(self)
+    self.resources = scene.resources
+    self.root, self.world, self._ui, self.input = scene.root, scene.world, scene._ui, scene.input
+    scene:onResize(function(width, height)
+        self:resize(width, height)
+    end)
     self.panel = self._ui:container({
         position = { 0.5, 0, 0.5, 0 },
         size = { 1, -24, 1, -24 },
@@ -119,42 +122,7 @@ function Scene:refill()
 end
 
 function Scene:resize(w, h)
-    self._ui:fit(w, h)
     self.panel.size = { 0, math.min(760, self._ui.width - 24), 1, -24 }
-end
-
-function Scene:update(dt)
-    self.input:update(dt)
-end
-
-function Scene:draw()
-    katsa.graphics.clear(0.025, 0.04, 0.065, 1)
-    self._ui:draw()
-end
-
-function Scene:pointerpressed(id, x, y)
-    self.input:press(id, x, y)
-end
-
-function Scene:pointermoved(id, x, y, dx, dy)
-    self.input:move(id, x, y, dx, dy)
-end
-
-function Scene:pointerreleased(id, x, y)
-    self.input:release(id, x, y)
-end
-
-function Scene:wheelmoved(x, y)
-    self._ui:wheel(katsa.mouse.getX(), katsa.mouse.getY(), y, x)
-end
-
-function Scene:exit()
-    self.input:reset()
-end
-
-function Scene:release()
-    self.world:release()
-    self.resources:release()
 end
 
 return Scene

@@ -1,6 +1,5 @@
 local ipairs = require('source.engine.math.array').ipairs
 local UI = require('source.engine.ui')
-local Input = require('source.engine.input.input')
 local Version = require('source.engine.core.version')
 local Loader = require('source.engine.scenes.package.loader')
 local Catalog = require('game.sceneCatalog')
@@ -10,15 +9,25 @@ local Menu = {}
 Menu.__index = Menu
 
 function Menu.new(manager)
-    return setmetatable({ manager = manager, simulation = false }, Menu)
+    return setmetatable({ manager = manager }, Menu)
 end
 
 function Menu:load()
+    -- The host made the world, UI and input; the menu fills the UI and answers the keys it leaves.
+    local scene = self.scene
     self.settings = self.package.settings
-    self.resources = self.manager.resources:scope({}, self.package.paths)
-    require('source.engine.ui.scene.sceneRoot').create(self, 1280, 720)
+    self.resources = scene.resources
+    self.root, self.world, self._ui, self.input = scene.root, scene.world, scene._ui, scene.input
     self._ui.content.name = 'Menu'
-    self.input = Input.new(self)
+    scene:onResize(function(width, height)
+        self:resize(width, height)
+    end)
+    table.insert(scene.moduleList, {
+        name = 'menuKeys',
+        keyUnhandled = function(_, key)
+            return self:keyUnhandled(key)
+        end,
+    })
     local panel = self._ui:container({
         position = { 0.5, 0, 0.5, 0 },
         size = { 1, -24, 1, -24 },
@@ -270,21 +279,14 @@ function Menu:update()
     end
 end
 
-function Menu:draw()
-    katsa.graphics.clear(0.025, 0.04, 0.065, 1)
-    self._ui:draw()
-    self._paintRevision = self._ui.revision
-end
-
 function Menu:canReuseWindowFrame()
     -- Observe direct property edits as well as input-driven invalidation before
     -- reusing the presented image. Animated UI must continue rendering normally.
     self._ui:layout()
-    return not self._ui.animated and self._paintRevision == self._ui.revision
+    return not self._ui.animated and self.scene._paintRevision == self._ui.revision
 end
 
 function Menu:resize(w, h)
-    self._ui:fit(w, h)
     self.menuPanel.size = { 0, math.min(760, self._ui.width - 24), 1, -24 }
     -- The scroll viewport must fit inside the panel's clipped area after rotation.
     local width = math.min(264, self._ui.width - 56)
@@ -298,50 +300,16 @@ function Menu:resize(w, h)
     self._ui:invalidate()
 end
 
-function Menu:pointerpressed(id, x, y)
-    self.input:press(id, x, y)
-end
-
-function Menu:pointermoved(id, x, y, dx, dy)
-    self.input:move(id, x, y, dx, dy)
-end
-
-function Menu:pointerreleased(id)
-    self.input:release(id)
-end
-
-function Menu:wheelmoved(x, y)
-    self._ui:wheel(katsa.mouse.getX(), katsa.mouse.getY(), y, x)
-end
-
-function Menu:keypressed(key)
-    -- A focused search box owns the keyboard (Backspace, arrows, Enter ...).
-    if self.input:keypressed(key) then
-        return
-    end
+-- Return starts the default scene; a focused search box owns the keyboard first.
+function Menu:keyUnhandled(key)
     if require('source.engine.ui.widgets.textFocus').current then
-        return
+        return false
     end
     if key == 'return' then
         self.manager:switch(require('game.runtime.game').new)
+        return true
     end
-end
-
-function Menu:textinput(text)
-    self.input:textinput(text)
-end
-
-function Menu:keyreleased(key)
-    self.input:keyreleased(key)
-end
-
-function Menu:exit()
-    self.input:reset()
-end
-
-function Menu:release()
-    self.world:release()
-    self.resources:release()
+    return false
 end
 
 return Menu
