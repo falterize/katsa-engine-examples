@@ -1,4 +1,3 @@
-local Clock = require('source.engine.world.clock')
 local Simulation = {}
 Simulation.__index = Simulation
 
@@ -8,8 +7,8 @@ end
 
 function Simulation:update2D(dt)
     local state, ui = self.state, self.state.scene.root:find('World3D/World2D')
-    state.controller:update(Clock.delta(ui, dt))
-    ui:updatePhysics(dt)
+    state.controller:update(dt)
+    ui:stepPhysics(dt)
     if ui.currentCamera then
         ui.currentCamera:updateFollow()
     end

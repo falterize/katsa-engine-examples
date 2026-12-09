@@ -8,7 +8,7 @@ end
 -- The 2D layer's physics is stepped here, once per frame (autoUpdatePhysics is off).
 function Simulation:update2D(dt)
     local ui = self.state.scene.root:find('World3D/World2D')
-    ui:updatePhysics(dt)
+    ui:stepPhysics(dt)
 end
 
 function Simulation:release()

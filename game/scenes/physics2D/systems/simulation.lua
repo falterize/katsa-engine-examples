@@ -15,7 +15,7 @@ end
 
 function Simulation:update2D(dt)
     local ui = self.state.world2D
-    ui:updatePhysics(dt)
+    ui:stepPhysics(dt)
     if ui.currentCamera then
         ui.currentCamera:updateFollow()
     end

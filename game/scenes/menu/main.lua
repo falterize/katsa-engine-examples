@@ -58,7 +58,7 @@ function Scene.update(state, dt)
     -- Everything below waits while the window is unfocused.
     if scene.focused then
         state.systems:update3D(dt3D)
-        state.systems:update2D(dt) -- each World2D applies its own TimeScale
+        state.systems:update2D(time:scaled(state.world2D))
     end
 end
 

@@ -1,4 +1,3 @@
-local Clock = require('source.engine.world.clock')
 local Animation = {}
 Animation.__index = Animation
 
@@ -9,7 +8,6 @@ end
 
 function Animation:update2D(dt)
     local state = self.state
-    dt = Clock.delta(state.scene.root:find('World3D/World2D'), dt)
     if dt <= 0 then
         return
     end
