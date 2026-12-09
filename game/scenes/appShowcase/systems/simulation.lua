@@ -8,7 +8,7 @@ end
 -- The 2D layer is stepped here once per frame, like the 3D one: physics first, then its nodes.
 function Simulation:update2D(dt)
     local ui = self.state.scene.root:find('World3D/World2D')
-    ui.physics2D:update(dt)
+    ui.physics:update(dt)
     ui:updateNodes(dt)
 end
 

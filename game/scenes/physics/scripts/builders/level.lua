@@ -59,7 +59,7 @@ function PhysicsExample.build(self, scene)
         { color = { 0.8, 0.2, 0.3 } },
         { velocity = { 35, 0, 0 } }
     )
-    scene.physics:createJoint(
+    scene.physics3D:createJoint(
         'Spherical',
         anchor.physics,
         weight.physics,

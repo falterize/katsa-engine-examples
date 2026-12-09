@@ -7,7 +7,7 @@ function Object.create(scene, name, position, size, properties, bodySettings)
     properties.size = size
     local mesh = require('source.engine.composition.mesh').create(scene.world, properties)
     if bodySettings then
-        scene.physics:addBody(mesh, bodySettings)
+        scene.physics3D:addBody(mesh, bodySettings)
     end
     return mesh
 end

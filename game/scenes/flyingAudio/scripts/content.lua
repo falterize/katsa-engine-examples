@@ -14,7 +14,7 @@ function Demo.new(scene)
         orbitTime = 0,
     }, Demo)
     scene:createPhysics3D({ unitsPerMeter = 20, interpolate = true })
-    scene.world.physics = scene.physics
+    scene.world.physics = scene.physics3D
     scene.camera.position = { 0, 65, -160 }
     scene.camera.rotation = { -12, 0, 0 }
     scene.camera.drawDistance = 1000
@@ -38,7 +38,7 @@ function Demo.new(scene)
         color = { 255, 225, 190 },
     })
     require('scene.scripts.builders.level').build(self, scene)
-    scene.physics.beforeStep = function(_, fixedDelta)
+    scene.physics3D.beforeStep = function(_, fixedDelta)
         self:beforeStep(fixedDelta)
     end
     return self

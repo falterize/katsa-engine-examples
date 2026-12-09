@@ -58,7 +58,7 @@ function Interface.create(self)
         self:dropBalls()
     end)
     button('Physics debug', function()
-        scene.physics.debugEnabled = not scene.physics.debugEnabled
+        scene.physics3D.debugEnabled = not scene.physics3D.debugEnabled
     end)
     button('Bone debug', function()
         self.animator.debugEnabled = not self.animator.debugEnabled

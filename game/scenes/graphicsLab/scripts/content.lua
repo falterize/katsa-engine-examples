@@ -7,7 +7,6 @@ function Lab.new(scene)
     local self = setmetatable({ scene = scene }, Lab)
     local w = scene.world
     scene:createPhysics3D({ unitsPerMeter = 20, interpolate = true })
-    w.physics = scene.physics
     scene.camera.position = { 0, 80, -165 }
     scene.camera.rotation = { -12, 0, 0 }
     scene.camera.drawDistance = 1500
@@ -154,7 +153,7 @@ function Lab.new(scene)
 end
 
 function Lab:update(dt)
-    self.scene.physics:update(dt)
+    self.scene.physics3D:update(dt)
     self.scene.world:updateNodes(dt)
 end
 

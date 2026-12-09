@@ -125,7 +125,7 @@ function Content:updateNetwork(dt)
 end
 
 function Content:release()
-    self.scene.physics.beforeStep = nil
+    self.scene.physics3D.beforeStep = nil
     katsa.mouse.setRelativeMode(false)
     self.solids:release()
     self.session:release()

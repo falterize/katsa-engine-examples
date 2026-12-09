@@ -14,7 +14,7 @@ function Lab.new(scene)
     require('scene.scripts.lighting.directional').create(scene.world).enabled = true
     scene.world.environment.shadows.enabled = true
     scene:createPhysics3D({ unitsPerMeter = 20 })
-    scene.world.physics = scene.physics
+    scene.world.physics = scene.physics3D
     scene.camera.position = { 0, 65, -105 }
     scene.camera.rotation = { -10, 0, 0 }
     Mesh.create(scene.world, {
@@ -103,7 +103,7 @@ function Lab.new(scene)
 end
 
 function Lab:update(dt)
-    self.scene.physics:update(dt)
+    self.scene.physics3D:update(dt)
     self.scene.world:updateNodes(dt)
     if self.info then
         self.info.text = 'XBot: 2 source meshes / '

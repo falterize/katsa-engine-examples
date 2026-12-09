@@ -9,7 +9,7 @@ function Lab.new(scene)
     local self = setmetatable({ scene = scene, collected = 0, velocity = {}, state = '' }, Lab)
     local world = scene.world
     scene:createPhysics3D({ unitsPerMeter = 20, interpolate = true })
-    world.physics = scene.physics
+    world.physics = scene.physics3D
     world.environment.debug.gizmos.enabled = false
     world.environment.fog.enabled = false
     require('scene.scripts.lighting.directional').create(world).enabled = true
@@ -98,13 +98,13 @@ function Lab.new(scene)
         mode = 'ThirdPerson',
         target = focus,
         distance = 65,
-        physics = scene.physics,
+        physics = scene.physics3D,
         filter = scene.character.rayFilter,
         positionSmooth = 14,
     })
     self.camera:update(0, true)
     self.abilities = scene.package:require('scripts.behaviors.abilities').new(self)
-    scene.physics.beforeStep = function(_, dt)
+    scene.physics3D.beforeStep = function(_, dt)
         self.abilities:step(dt)
     end
     local actions = scene.input.actions
@@ -163,7 +163,7 @@ function Lab:update(dt)
             math.min(180, math.max(36, scene.root:find('World3D/World2D').height * 0.66 - 165)),
         }
     end
-    scene.physics:update(dt)
+    scene.physics3D:update(dt)
     local v = self.body.physics:getVelocity(self.velocity)
     local speed = math.sqrt(v[1] ^ 2 + v[3] ^ 2)
     local c = scene.character

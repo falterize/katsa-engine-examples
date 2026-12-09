@@ -213,7 +213,7 @@ function Lab:update(dt)
     for _, patrol in ipairs(self.patrols) do
         patrol:update(dt)
     end
-    self.scene.physics:update(dt)
+    self.scene.physics3D:update(dt)
     for _, made in ipairs(self.walkers) do
         made:update(dt)
     end

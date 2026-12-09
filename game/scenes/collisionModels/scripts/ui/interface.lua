@@ -28,7 +28,7 @@ function Interface.create(self)
         return node
     end
     button('Simulation pause / resume', 0, function()
-        scene.physics.paused = not scene.physics.paused
+        scene.physics3D.paused = not scene.physics3D.paused
     end)
     button('Reset scene', 0, function()
         scene.manager:switch(require('source.runtime.game').new, self.zone)
@@ -49,8 +49,8 @@ function Interface.create(self)
                 or 'sphere'
         end)
         button('Interpolation ON/OFF', 0, function(n)
-            scene.physics:setInterpolation(not scene.physics.interpolate)
-            n.text = scene.physics.interpolate and 'Interpolation: ON' or 'Interpolation: OFF'
+            scene.physics3D:setInterpolation(not scene.physics3D.interpolate)
+            n.text = scene.physics3D.interpolate and 'Interpolation: ON' or 'Interpolation: OFF'
         end)
         button('Reset independent body', 0, function()
             self.independentBody.physics:teleport({ -130, 75, 80 })

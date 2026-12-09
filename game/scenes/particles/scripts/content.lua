@@ -112,7 +112,7 @@ function Lab.new(scene)
     scene.world.environment.fog.enabled = false
     scene.world.environment.shadows.enabled = false
     scene:createPhysics3D({ unitsPerMeter = 20 })
-    scene.world.physics = scene.physics
+    scene.world.physics = scene.physics3D
     Mesh.create(scene.world, {
         name = 'ParticleFloor',
         position = { 0, -5, 70 },
@@ -181,7 +181,7 @@ function Lab:restorePreset(emitter)
 end
 
 function Lab:update(dt)
-    self.scene.physics:update(dt)
+    self.scene.physics3D:update(dt)
     self.scene.world:updateNodes(dt)
     if self.status then
         self.scene.package:require('scripts.ui.panels.controls').update(self)

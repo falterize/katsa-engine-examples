@@ -87,10 +87,10 @@ function Demo:update(dt)
         self:spawn()
     end
     self.scene.world:updateNodes(dt)
-    self.scene.physics:update(dt)
+    self.scene.physics3D:update(dt)
     self.count.text = string.format(
         'Bodies: %d | dropped: %d/%d',
-        #self.scene.physics.bodies,
+        #self.scene.physics3D.bodies,
         #self.items,
         self.limit
     )

@@ -49,7 +49,7 @@ function Orbit:update()
     finish[1], finish[2], finish[3] =
         start[1] + x * offset, pivotY + y * offset, start[3] + z * offset
     if self.distance > 0.5 then
-        local hit = self.scene.physics:raycast(start, finish, player.rayFilter, self.hit)
+        local hit = self.scene.physics3D:raycast(start, finish, player.rayFilter, self.hit)
         if hit then
             for i = 1, 3 do
                 finish[i] = hit.position[i] + hit.normal[i] * 0.05

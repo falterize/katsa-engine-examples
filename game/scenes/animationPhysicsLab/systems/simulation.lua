@@ -7,7 +7,7 @@ end
 
 function Simulation:update3D(dt)
     local lab = self.lab
-    lab.scene.physics:update(dt)
+    lab.scene.physics3D:update(dt)
     lab.scene.world:updateNodes(dt)
     if lab.info then
         lab.info.text = string.format(

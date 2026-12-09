@@ -18,16 +18,16 @@ function Simulation:update3D(dt)
         self.beforeStep = function(_, step)
             state.player:step(step)
         end
-        state.scene.physics.beforeStep = self.beforeStep
+        state.scene.physics3D.beforeStep = self.beforeStep
     end
-    state.scene.physics:update(dt)
+    state.scene.physics3D:update(dt)
     state.scene.world:updateNodes(dt)
     state:updateNetwork(dt)
     state.orbit:update()
 end
 
 function Simulation:release()
-    self.state.scene.physics.beforeStep = nil
+    self.state.scene.physics3D.beforeStep = nil
 end
 
 return Simulation

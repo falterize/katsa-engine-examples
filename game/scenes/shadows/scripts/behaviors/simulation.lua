@@ -22,7 +22,7 @@ function Methods:update(dt)
             self.shadowCube.physics:setVelocity(self.velocity)
         end
     end
-    scene.physics:update(dt)
+    scene.physics3D:update(dt)
     scene.world:updateNodes(dt)
 end
 

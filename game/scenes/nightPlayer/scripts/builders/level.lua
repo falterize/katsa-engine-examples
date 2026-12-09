@@ -74,7 +74,7 @@ function NightPlayer.build(self, scene)
         scene.camera,
         { height = 32, radius = 8, speed = 65, jumpSpeed = 95 }
     )
-    scene.physics.beforeStep = function()
+    scene.physics3D.beforeStep = function()
         scene.character:step()
     end
     self.flashlight = scene.world:create('SpotLight3D', {
@@ -95,7 +95,7 @@ function NightPlayer.build(self, scene)
         size = { 50, 6, 50 },
         launchSpeed = 160,
     })
-    self.trampoline:bindPhysics(scene.physics, self.player)
+    self.trampoline:bindPhysics(scene.physics3D, self.player)
     self.trampoline:setProcess(true)
     self.portalButton = scene.world:create('SceneButton', {
         name = 'SceneButton',
@@ -103,7 +103,7 @@ function NightPlayer.build(self, scene)
         size = { 35, 6, 35 },
     })
     self.portalButton:bindPhysics(
-        scene.physics,
+        scene.physics3D,
         self.player,
         scene.manager,
         require('source.runtime.game').new,
@@ -159,7 +159,7 @@ function NightPlayer.build(self, scene)
         target = self.head,
         offset = { 0, 15, 0 },
         distance = 75,
-        physics = scene.physics,
+        physics = scene.physics3D,
         filter = scene.character.rayFilter,
     })
 end

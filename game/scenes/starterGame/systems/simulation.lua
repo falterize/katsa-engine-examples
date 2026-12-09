@@ -10,8 +10,8 @@ function Simulation:update3D(dt)
     if state.preferences.rotationEnabled then
         state.cube.rotation[2] = (state.cube.rotation[2] + dt * 30) % 360
     end
-    if state.scene.physics then
-        state.scene.physics:update(dt)
+    if state.scene.physics3D then
+        state.scene.physics3D:update(dt)
     end
     state.scene.world:updateNodes(dt)
 end

@@ -73,7 +73,7 @@ function Session.new(scene)
     ArenaView.build(scene)
     profiler:markLoad('Cars: arena meshes and colliders')
     -- The on-foot player steps with the physics world; the car server and client chain after it.
-    scene.physics.beforeStep = function(_, dt)
+    scene.physics3D.beforeStep = function(_, dt)
         if self.walker then
             self.walker:step(dt)
         end
@@ -710,7 +710,7 @@ function Session:updateNetwork(dt)
     end
     if self.client and self.client:simulates() then
         -- A player simulates the car it drives and keeps stand-ins for the others.
-        self.scene.physics:update(dt)
+        self.scene.physics3D:update(dt)
         self.client:afterPhysics()
         profiler:finish('Cars: physics', stamp)
     end

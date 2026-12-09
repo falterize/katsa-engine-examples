@@ -12,7 +12,7 @@ function Lab.new(scene)
     scene.camera.position = { 0, 40, -120 }
     scene.camera.rotation = { -12, 0, 0 }
     scene:createPhysics3D({ unitsPerMeter = 20 })
-    scene.world.physics = scene.physics
+    scene.world.physics = scene.physics3D
     self.body = scene.world:create(
         'Body3D',
         { name = 'AnimatedPlatform', bodyType = 'Kinematic', position = { -35, 10, 50 } }
@@ -50,7 +50,7 @@ end
 
 function Lab:update(dt)
     self.scene.world:updateNodes(dt)
-    self.scene.physics:update(dt)
+    self.scene.physics3D:update(dt)
 end
 
 return Lab

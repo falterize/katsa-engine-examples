@@ -13,7 +13,7 @@ function Methods:update(dt)
             ),
         }
     end
-    scene.physics:update(dt)
+    scene.physics3D:update(dt)
     scene.world:updateNodes(dt)
     if self.head then
         local camera = scene.camera

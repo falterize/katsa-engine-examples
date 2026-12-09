@@ -42,7 +42,7 @@ function Methods:update(dt)
         self.velocity[1], self.velocity[2], self.velocity[3] = 0, 0, 0
         self.flying.physics:setVelocity(self.velocity)
     end
-    scene.physics:update(dt)
+    scene.physics3D:update(dt)
     scene.world:updateNodes(dt)
 end
 

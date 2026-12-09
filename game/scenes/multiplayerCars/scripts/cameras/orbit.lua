@@ -136,7 +136,7 @@ function Orbit:update(px, py, pz)
     local start, finish = self.start, self.finish
     start[1], start[2], start[3] = px, py, pz
     finish[1], finish[2], finish[3] = px + x * offset, py + y * offset, pz + z * offset
-    local physics = self.scene.physics
+    local physics = self.scene.physics3D
     if self.distance > 0.5 and physics then
         local hit = physics:raycast(start, finish, self.filter, self.hit)
         if hit then

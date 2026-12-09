@@ -87,7 +87,7 @@ function Interface.create(self)
         self.animator.debugEnabled = not self.animator.debugEnabled
     end)
     button('Physics debug ON / OFF', function()
-        scene.physics.debugEnabled = not scene.physics.debugEnabled
+        scene.physics3D.debugEnabled = not scene.physics3D.debugEnabled
     end)
     button('Animation pause / resume', function()
         if self.track.state == 'Paused' then

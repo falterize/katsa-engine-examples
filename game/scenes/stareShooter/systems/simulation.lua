@@ -14,9 +14,9 @@ function Simulation:update3D(dt)
                 state.player:step(step)
             end
         end
-        state.scene.physics.beforeStep = self.beforeStep
+        state.scene.physics3D.beforeStep = self.beforeStep
     end
-    state.scene.physics:update(dt)
+    state.scene.physics3D:update(dt)
     state.ragdoll:follow()
     state.animation:update(dt)
     state.scene.world:updateNodes(dt)
@@ -24,7 +24,7 @@ function Simulation:update3D(dt)
 end
 
 function Simulation:release()
-    self.state.scene.physics.beforeStep = nil
+    self.state.scene.physics3D.beforeStep = nil
 end
 
 return Simulation
