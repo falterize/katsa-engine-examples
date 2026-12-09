@@ -4,6 +4,7 @@ local Models = require('source.engine.import.models')
 local Math = require('./math')
 local WalkerEntity = require('../shared.walkerEntity')
 local Rider = require('../view.rider')
+local HeadStatus = require('../view.headStatus')
 
 local WalkerView = {}
 WalkerView.__index = WalkerView
@@ -24,6 +25,7 @@ function WalkerView.new(scene, netId, model)
     -- The pivot carries the model so a Ramp can slide it between a seat and the ground.
     self.pivot = world:create('Node3D', { name = 'WalkerPivot' .. netId }, self.root)
     self.rider = Rider.new(world, self.root, self.pivot)
+    self.status = HeadStatus.new(world, self.root, 'HeadStatus' .. netId)
     local asset = Models.load('scene://models/character.glb', scene.resources)
     Models.instantiate(world, asset, {
         name = 'WalkerModel' .. netId,

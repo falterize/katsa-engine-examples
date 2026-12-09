@@ -21,6 +21,7 @@ local Menu = Interface.Menu
 local Hud = Interface.Hud
 local Social = require('./ui.controller')
 local Voice = require('./game.voice')
+local WebcamShare = require('./game.webcamShare')
 
 local Session = {}
 -- Exposed so tests can build a second, independent client and physics world.
@@ -150,6 +151,24 @@ function Session.new(scene)
                     self.hud:flash('Voice chat: ' .. reason)
                 end
                 self.social:setMicStatus(self.voice:getStatus(), self.voice:getMicrophoneName())
+            end
+        end,
+        toggleWebcam = function()
+            if self.webcam then
+                local ok, reason = self.webcam:setEnabled(not self.webcam:isEnabled())
+                if not ok and reason then
+                    self.hud:flash('Webcam: ' .. reason)
+                end
+                self.social:setWebcamStatus(self.webcam:isEnabled(), self.webcam:getCameraName())
+            end
+        end,
+        cycleWebcam = function()
+            if self.webcam then
+                local _, reason = self.webcam:cycleCamera()
+                if reason then
+                    self.hud:flash('Webcam: ' .. reason)
+                end
+                self.social:setWebcamStatus(self.webcam:isEnabled(), self.webcam:getCameraName())
             end
         end,
         cycleClientNet = function()
@@ -382,6 +401,11 @@ function Session:startClient(address, port, name, adminToken)
         end
     end)
     self.client = client
+    self.webcam = WebcamShare.new(client, {
+        isMicOn = function()
+            return self.voice ~= nil and self.voice:getStatus() == 'ready'
+        end,
+    })
     self.voice = Voice.new(client, {
         listenerAt = function()
             local position = self.camera.position
@@ -473,6 +497,10 @@ function Session:join(address, port, name)
 end
 
 function Session:leave(message)
+    if self.webcam then
+        self.webcam:destroy()
+        self.webcam = nil
+    end
     if self.voice then
         self.voice:destroy()
         self.voice = nil
@@ -686,6 +714,30 @@ function Session:updateVoice(dt)
     self.social:setSpeaking(meters)
 end
 
+-- Microphone and webcam indicators over every walker's head. Player 0 in the voice and webcam
+-- tables is you.
+function Session:updateHeadStatus(dt)
+    local voice, webcam = self.voice, self.webcam
+    if webcam then
+        webcam:update(dt)
+    end
+    if not voice or not self.client then
+        return
+    end
+    local ownId = self.client:getPlayerId()
+    for _, view in pairs(self.walkerViews) do
+        local playerId = view.model.playerId
+        local id = playerId == ownId and 0 or playerId
+        local picture = webcam and id and webcam:getPicture(id) or nil
+        view.status:update(
+            dt,
+            id and voice:getLevel(id) or 0,
+            picture,
+            id ~= nil and voice:spokeRecently(id) or false
+        )
+    end
+end
+
 -- Names the simulated network conditions on the player list's buttons ('off', 'poor' ...).
 function Session:refreshNetwork()
     local function label(conditions)
@@ -881,6 +933,7 @@ function Session:updateGameplay(dt)
     for _, view in pairs(self.walkerViews) do
         view:update(dt, self:rideOf(view))
     end
+    self:updateHeadStatus(dt)
     for _, proxy in pairs(self.walkerProxies) do
         proxy:update()
     end

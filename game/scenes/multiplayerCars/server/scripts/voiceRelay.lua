@@ -23,6 +23,25 @@ function VoiceRelay.bind(server)
         gate.tokens = gate.tokens - 1
         remote:fireOthers(player, player.id, bytes)
     end)
+    VoiceRelay.bindWebcam(server)
+end
+
+-- Webcam thumbnails (24x18, one byte per pixel) of the players, relayed the same way, at most
+-- about eight pictures a second per player.
+function VoiceRelay.bindWebcam(server)
+    local remote = server.server:remote('webcam'):unreliable()
+    local last = {}
+    remote:onServer(function(player, bytes)
+        if type(bytes) ~= 'string' or #bytes ~= 432 then
+            return
+        end
+        local now = server.server.time
+        if last[player.id] and now - last[player.id] < 0.12 then
+            return
+        end
+        last[player.id] = now
+        remote:fireOthers(player, player.id, bytes)
+    end)
 end
 
 return VoiceRelay

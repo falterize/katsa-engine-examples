@@ -14,7 +14,8 @@ local function styled(ui, node, radius)
     return node
 end
 
--- callbacks: send(text), kick(playerId), hostCommand(name), cycleMicrophone()
+-- callbacks: send(text), kick(playerId), hostCommand(name), cycleMicrophone(), toggleWebcam(),
+-- cycleWebcam()
 function Social.create(scene, callbacks)
     local ui = scene.root:find('World3D/World2D')
     local self = setmetatable({ ui = ui, callbacks = callbacks, lines = {}, open = false }, Social)
@@ -94,6 +95,28 @@ function Social.create(scene, callbacks)
     self.mic:connect('press', function()
         callbacks.cycleMicrophone()
     end)
+    -- Webcam row: switch on/off, and pick the next camera.
+    self.webcam = ui:labelButton({
+        position = { 0, 12, 1, -66 },
+        size = { 0.72, -14, 0, 26 },
+        text = '',
+        fontSize = 13,
+        backgroundColor = { 0.15, 0.22, 0.3 },
+    }, self.players)
+    self.webcam:connect('press', function()
+        callbacks.toggleWebcam()
+    end)
+    self.webcamNext = ui:labelButton({
+        position = { 0.72, 0, 1, -66 },
+        size = { 0.28, -12, 0, 26 },
+        text = 'Next camera',
+        fontSize = 13,
+        backgroundColor = { 0.15, 0.22, 0.3 },
+    }, self.players)
+    self.webcamNext:connect('press', function()
+        callbacks.cycleWebcam()
+    end)
+    self.webcam.text = 'Webcam: off (click to show it over your head)'
     self.list = ui:scroll({
         position = { 0, 12, 0, 48 },
         size = { 1, -24, 1, -196 },
@@ -265,6 +288,13 @@ function Social:setMicStatus(status, name)
     self.mic.text = status == 'ready'
         and ('Microphone: ' .. tostring(name or 'default') .. ' (hold V to talk, click to change)')
         or ('Microphone: ' .. tostring(status) .. ' (click to try another)')
+end
+
+-- Webcam button of the player list.
+function Social:setWebcamStatus(enabled, name)
+    self.webcam.text = enabled
+            and ('Webcam: ' .. tostring(name or 'default') .. ' (click to turn off)')
+        or 'Webcam: off (click to show it over your head)'
 end
 
 function Social:isTyping()

@@ -257,6 +257,17 @@ function Voice:getMeters()
     return list
 end
 
+-- The current loudness (0..1) of a player (0 = you), regardless of distance.
+function Voice:getLevel(id)
+    return decayed(self.levels[id], self.now)
+end
+
+-- True while the player has spoken within the last `seconds` (default 4).
+function Voice:spokeRecently(id, seconds)
+    local time = self.speakingSince[id]
+    return time ~= nil and self.now - time < (seconds or 4)
+end
+
 -- Player ids that spoke in the last moments.
 function Voice:getSpeaking()
     local list = {}
