@@ -1,11 +1,12 @@
 -- Push-to-talk voice chat over the game's network connection.
 --
--- The microphone (katsa.audio.openCapture) is read while the talk key is held, compressed with
+-- The microphone (the mediaDevices plugin) is read while the talk key is held, compressed with
 -- μ-law to one byte per sample and sent to the server in ~80 ms packets over an unreliable
 -- remote. The server relays each packet to the other players, whose clients decode it into a
 -- queue source placed at the speaker, so voices are 3D and fade with distance. Desktop only: no
 -- microphone, no capture.
 local MuLaw = require('source.engine.audio.muLaw')
+local Plugins = require('source.engine.plugins')
 
 local Voice = {}
 Voice.__index = Voice
@@ -70,17 +71,55 @@ end
 
 function Voice:isAvailable()
     if self.capture == nil then
-        local capture, reason = katsa.audio.openCapture(self.rate)
+        local Devices = Plugins.require('mediaDevices')
+        local capture, reason = Devices.openMicrophone({
+            device = self.device,
+            sampleRate = self.rate,
+        })
         self.capture = capture or false
         self.problem = reason
-        local devices = katsa.audio.getCaptureDevices()
         katsa.log.log(
-            capture and ('[voice] microphone ready: ' .. tostring(devices[1]))
+            capture and ('[voice] microphone ready: ' .. tostring(capture:getDevice()))
                 or ('[voice] ' .. tostring(reason)),
             'multiplayerCars'
         )
     end
     return self.capture ~= false
+end
+
+-- Name of the microphone in use (or the one that will be), nil for the system default.
+function Voice:getMicrophoneName()
+    if self.capture then
+        return self.capture:getDevice()
+    end
+    return self.device
+end
+
+-- Switches to the next microphone of the list (wrapping around); keeps talking if it was on.
+-- Returns the new name, or nil and a reason.
+function Voice:cycleMicrophone()
+    local list = Plugins.require('mediaDevices').getMicrophones()
+    if #list == 0 then
+        return nil, 'no microphone found'
+    end
+    local current = self:getMicrophoneName()
+    local index = 0
+    for position, entry in ipairs(list) do
+        if entry.name == current then
+            index = position
+        end
+    end
+    local name = list[index % #list + 1].name
+    if self.capture then
+        local ok, reason = self.capture:setDevice(name)
+        if not ok then
+            return nil, reason
+        end
+    else
+        self.capture = nil -- opened again, on the new device, at the next check
+    end
+    self.device = name
+    return name
 end
 
 -- Hold to talk: true while the key is down.

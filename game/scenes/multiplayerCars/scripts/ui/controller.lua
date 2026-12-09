@@ -14,7 +14,7 @@ local function styled(ui, node, radius)
     return node
 end
 
--- callbacks: send(text), kick(playerId), hostCommand(name)
+-- callbacks: send(text), kick(playerId), hostCommand(name), cycleMicrophone()
 function Social.create(scene, callbacks)
     local ui = scene.root:find('World3D/World2D')
     local self = setmetatable({ ui = ui, callbacks = callbacks, lines = {}, open = false }, Social)
@@ -84,14 +84,16 @@ function Social.create(scene, callbacks)
         fontSize = 22,
         align = 'left',
     }, self.players)
-    self.mic = ui:text({
-        position = { 0, 16, 1, -26 },
-        size = { 1, -32, 0, 20 },
+    self.mic = ui:labelButton({
+        position = { 0, 12, 1, -34 },
+        size = { 1, -24, 0, 26 },
         text = '',
         fontSize = 13,
-        align = 'left',
-        textColor = { 0.6, 0.75, 0.9 },
+        backgroundColor = { 0.15, 0.22, 0.3 },
     }, self.players)
+    self.mic:connect('press', function()
+        callbacks.cycleMicrophone()
+    end)
     self.list = ui:scroll({
         position = { 0, 12, 0, 48 },
         size = { 1, -24, 1, -196 },
@@ -257,10 +259,12 @@ function Social:setTyping(typing)
     end
 end
 
--- Microphone line of the player list: 'ready', or why there is none.
-function Social:setMicStatus(text_)
-    self.mic.text = text_ == 'ready' and 'Microphone: ready (hold V to talk)'
-        or ('Microphone: ' .. tostring(text_))
+-- Microphone button of the player list: the device and 'ready' (press: next microphone), or why
+-- there is none.
+function Social:setMicStatus(status, name)
+    self.mic.text = status == 'ready'
+        and ('Microphone: ' .. tostring(name or 'default') .. ' (hold V to talk, click to change)')
+        or ('Microphone: ' .. tostring(status) .. ' (click to try another)')
 end
 
 function Social:isTyping()

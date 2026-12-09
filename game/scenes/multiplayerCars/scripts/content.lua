@@ -143,6 +143,15 @@ function Session.new(scene)
                 end)
             end
         end,
+        cycleMicrophone = function()
+            if self.voice then
+                local _, reason = self.voice:cycleMicrophone()
+                if reason then
+                    self.hud:flash('Voice chat: ' .. reason)
+                end
+                self.social:setMicStatus(self.voice:getStatus(), self.voice:getMicrophoneName())
+            end
+        end,
         cycleClientNet = function()
             if self.client then
                 self.client.client:getConditions():cycle()
@@ -641,7 +650,7 @@ function Session:onMenuToggled(open)
     self.hud:setMenuOpen(open)
     self.social:setMenuOpen(open)
     if open and self.voice then
-        self.social:setMicStatus(self.voice:getStatus())
+        self.social:setMicStatus(self.voice:getStatus(), self.voice:getMicrophoneName())
     end
     self:refreshPlayers()
 end
