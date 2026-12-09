@@ -1,4 +1,9 @@
-local requests = { Jump = 'jump', Dash = 'dash', Slide = 'slide', Respawn = 'respawn' }
+local requests = {
+    runnerJump = 'jump',
+    runnerDash = 'dash',
+    runnerSlide = 'slide',
+    runnerRespawn = 'respawn',
+}
 local Player = {}
 Player.__index = Player
 
@@ -12,14 +17,9 @@ function Player.new(state)
         slideTime = 0,
         motion = 'Idle',
     }, Player)
-    local actions = state.scene.input.actions
-    for name, key in pairs({ Dash = 'lshift', Slide = 'c', Respawn = 'r' }) do
-        if actions.values[name] == nil then
-            actions:define(name, { key = key })
-        end
-    end
+    local map = state.scene.input.map
     for name, request in pairs(requests) do
-        actions:on(name, function()
+        map:onPressed(name, function()
             self:request(request)
         end)
     end
@@ -64,14 +64,6 @@ function Player:update(dt)
     end
     local state, object = self.state, self.state.player
     local body = object.physics
-    -- Minimal hosts do not dispatch action listeners; consume the same named
-    -- actions here as well, without polling OS keys or changing mobile controls.
-    local actions = state.scene.input.actions
-    for name, request in pairs(requests) do
-        if actions:consume(name) then
-            self:request(request)
-        end
-    end
     if self.respawnRequested then
         self.respawnRequested = false
         self:respawn()
@@ -88,7 +80,7 @@ function Player:update(dt)
     if self.grounded then
         self.jumps = 0
     end
-    local move = state.scene.input.actions:value('Move')[1]
+    local move = state.scene.input.map:getAxis('runnerLeft', 'runnerRight')
     if next(state.touchLeft) then
         move = move - 1
     end

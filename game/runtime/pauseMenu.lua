@@ -1,7 +1,7 @@
--- Esc pause menu as a module a scene attaches in its main.lua:
+-- Esc pause menu, a scene module. The project's module list installs it (freezing game time while
+-- open); a scene's main.lua can replace it:
 --
---     require('./pauseMenu').attach(scene)        -- freezes game time while open
---     require('./pauseMenu').attach(scene, true)  -- keeps time running (hosted multiplayer)
+--     require('game.runtime.pauseMenu').attach(scene, true)  -- keeps time running (hosted multiplayer)
 --
 -- It is an overlay inside the scene, not a scene of its own, so the scene keeps updating under it.
 -- Opening sets the time scale to 0 and closing restores the previous value; with `keepTime`
@@ -9,9 +9,16 @@
 local PauseMenu = {}
 PauseMenu.__index = PauseMenu
 
+-- The module-list entry: the default menu, which freezes time while open.
+function PauseMenu.install(scene)
+    local menu = setmetatable({ scene = scene, keepTime = false, name = 'pauseMenu' }, PauseMenu)
+    scene.pauseMenu = menu
+    return menu
+end
+
 function PauseMenu.attach(scene, keepTime)
     local menu = setmetatable({ scene = scene, keepTime = keepTime == true }, PauseMenu)
-    -- A scene may attach again (keepTime): the new menu replaces the default one as a module.
+    -- Attaching replaces the installed menu as a module.
     local list = scene.moduleList or {}
     scene.moduleList = list
     for index = #list, 1, -1 do

@@ -4,6 +4,7 @@
 -- the touch layout (joystick + camera drag, only on phones/tablets), the Run and Crouch toggles
 -- for touch, and the typing/menu states of a multiplayer lobby.
 local Base = require('source.engine.input.input')
+local Controller = require('game.runtime.input.controller')
 
 local Input = setmetatable({}, { __index = Base })
 Input.__index = Input
@@ -17,7 +18,8 @@ function Input.new(scene, session)
     local touch = isTouchDevice()
     -- The layout drives the Move/Look actions; on a desktop its joystick and drag regions are
     -- never offered (see press), the mouse and keys do the work.
-    local self = setmetatable(Base.new(scene, scene.controls), Input)
+    local self = setmetatable(Base.new(scene), Input)
+    Controller.install(self, scene.controls)
     self.session, self.captureWanted, self.touchDevice = session, true, touch
     self.menuKey = 'tab'
     self.runToggled, self.crouchToggled = false, false

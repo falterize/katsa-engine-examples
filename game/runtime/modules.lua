@@ -5,10 +5,14 @@
 return {
     -- The full runtime: the demonstration runtime for the example scenes.
     game = {
+        'game.runtime.overlays',
+        'game.runtime.touchControls',
+        'game.runtime.freeCamera',
         'source.engine.debug.overlay',
         'game.runtime.debugMenu',
         'game.runtime.navigation',
         'game.runtime.editor',
+        'game.runtime.pauseMenu', -- last: Esc reaches the tools first
     },
     -- The standalone host of independent games: only the Stats and Console overlays.
     standalone = {

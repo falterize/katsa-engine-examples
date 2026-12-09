@@ -1,3 +1,4 @@
+require('game.runtime.input.virtualJoystick')
 local ipairs = require('source.engine.math.array').ipairs
 local pairs = require('source.engine.math.array').pairs
 

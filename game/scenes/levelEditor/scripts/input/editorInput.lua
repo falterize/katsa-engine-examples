@@ -3,12 +3,14 @@
 -- click (a press that no UI node took). Everything else is an action read from the map.
 local Pointer = require('./pointer')
 local Base = require('source.engine.input.input')
+local Controller = require('game.runtime.input.controller')
 
 local Input = setmetatable({}, { __index = Base })
 Input.__index = Input
 
 function Input.new(scene, state)
-    local self = setmetatable(Base.new(scene, scene.controls), Input)
+    local self = setmetatable(Base.new(scene), Input)
+    Controller.install(self, scene.controls)
     self.state = state
     self.lookActive = false
     -- The engine's default free camera would also read W/A/S/D and the mouse.

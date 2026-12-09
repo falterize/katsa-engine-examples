@@ -1,6 +1,7 @@
 -- Third-person character input shared by the character scenes: move, look, jump, crouch, sprint,
 -- mouse capture and the menu toggle. A scene sets `input.keyHandler(key)` for its own keys.
 local Base = require('source.engine.input.input')
+local Controller = require('game.runtime.input.controller')
 
 local Input = setmetatable({}, { __index = Base })
 Input.__index = Input
@@ -11,7 +12,8 @@ local function isTouchDevice()
 end
 
 function Input.new(scene, player, orbit)
-    local self = setmetatable(Base.new(scene, scene.controls), Input)
+    local self = setmetatable(Base.new(scene), Input)
+    Controller.install(self, scene.controls)
     self.player, self.orbit, self.captureWanted = player, orbit, true
     self.touchDevice = isTouchDevice()
     -- Touch: held Jump, toggled Run and Crouch (the on-screen buttons built by `draw`).

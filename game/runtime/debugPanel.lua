@@ -1,5 +1,5 @@
-local ipairs = require('../../source.engine.math.array').ipairs
-local PhysicsFields = require('../../source.engine.debug.physicsFields')
+local ipairs = require('source.engine.math.array').ipairs
+local PhysicsFields = require('source.engine.debug.physicsFields')
 
 local Debug = {}
 

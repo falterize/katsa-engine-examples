@@ -1,5 +1,5 @@
 local Loader = require('source.engine.scenes.loader')
-local Catalog = require('../../source.engine.scenes.catalog')
+local Catalog = require('source.engine.scenes.catalog')
 
 local Application = {}
 

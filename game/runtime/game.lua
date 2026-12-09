@@ -82,25 +82,9 @@ function Game:load()
     self._ui.name = 'World2D'
     -- Reference layout is converted to viewport fractions after construction.
     self._ui.layoutMode = 'Fit'
-    -- Scene-owned mobile layout. One pointer stays assigned until release.
-    self.controls = {
-        joystick = { x = 125, y = 570, radius = 88 },
-        camera = { x = 0, y = 138, width = 1280, height = 582 },
-        speed = 75,
-        verticalSpeed = 50,
-        sensitivity = 0.1,
-    }
     self._ui.content.name = 'GameHUD'
-    self._ui.overlays = self._ui:canvasGroup({
-        position = { 0, 0, 0, 0 },
-        size = { 0, 1280, 0, 720 },
-        name = 'Overlays',
-        zIndex = 50,
-    })
-    self.input = Input.new(self, self.controls)
+    self.input = Input.new(self)
     Modules.install(self, self.options.modules or require('game.runtime.modules').game)
-    -- Default Esc menu; a scene's main.lua calls attach(scene, true) to keep time running.
-    require('game.runtime.pauseMenu').attach(self)
     profiler:markLoad('World, renderer and UI')
     self.package:registerNodes(self.world, self.settings.nodes or {})
     require('source.engine.plugins').activateFor(self.world, self.settings.plugins)
@@ -120,7 +104,6 @@ function Game:preparePresentation()
     if self.character then
         self.world:setInteractionSource(self.character.body.node)
     end
-    self:buildUI()
     self:emit('presentation')
 end
 
@@ -132,20 +115,6 @@ end
 
 function Game:resize(w, h)
     self._ui:fit(w, h)
-    if self.controls then
-        local vw, vh = self._ui.width, self._ui.height
-        if not self.controls.joystick.custom and not self.controls.joystick.relocated then
-            self.controls.joystick.x = vw * 125 / 1280
-            self.controls.joystick.y = vh * 570 / 720
-            self.controls.joystick.radius = math.min(vw / 1280, vh / 720) * 88
-        else
-            local j = self.controls.joystick
-            j.radius = math.min(j.radius, math.min(vw, vh) / 2)
-            j.x = math.max(j.radius, math.min(vw - j.radius, j.x))
-            j.y = math.max(j.radius, math.min(vh - j.radius, j.y))
-        end
-        self.controls.camera = { x = 0, y = vh * 138 / 720, width = vw, height = vh * 582 / 720 }
-    end
     self:emit('resize', w, h)
     if self.demo and self.demo.toolbar then
         self.demo.toolbar.size = { 0, math.min(340, self._ui.width - 24), 0.45, -24 }
@@ -204,9 +173,7 @@ function Game:keypressed(key)
     if self.input:keypressed(key) then
         return
     end
-    if key == 'escape' then
-        self.pauseMenu:toggle()
-    elseif self:consume('keyUnhandled', key) then
+    if self:consume('keyUnhandled', key) then
         return
     elseif key == 'space' and self.character then
         -- Jump is dispatched through the named action in Input:update.
@@ -221,7 +188,7 @@ function Game:keyreleased(key)
 end
 
 function Game:gamepadpressed(pad, button)
-    if button == 'start' then
+    if button == 'start' and self.pauseMenu then
         self.pauseMenu:toggle()
         return
     end
@@ -254,7 +221,9 @@ function Game:resume()
 end
 
 function Game:exit()
-    self.pauseMenu:close()
+    if self.pauseMenu then
+        self.pauseMenu:close()
+    end
     self:emit('exit')
     self.input:reset()
     self.audio:stop()
@@ -340,7 +309,7 @@ end
 
 Modules.extend(Game)
 
-for _, path in ipairs({ 'sceneUI', 'sceneSimulation', 'sceneRendering' }) do
+for _, path in ipairs({ 'sceneSimulation', 'sceneRendering' }) do
     for name, method in pairs(require('game.runtime.game.' .. path)) do
         Game[name] = method
     end

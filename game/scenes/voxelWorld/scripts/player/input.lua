@@ -1,6 +1,7 @@
 -- Keyboard and mouse of the voxel player: look (captured mouse), walk/fly keys, the hotbar and
 -- the break/place buttons. Tab frees the mouse for the engine menu and the block picker.
 local Base = require('source.engine.input.input')
+local Controller = require('game.runtime.input.controller')
 
 local Input = setmetatable({}, { __index = Base })
 Input.__index = Input
@@ -8,7 +9,8 @@ Input.__index = Input
 local REPEAT_DELAY, DOUBLE_TAP = 0.22, 0.3
 
 function Input.new(scene, state)
-    local self = setmetatable(Base.new(scene, scene.controls), Input)
+    local self = setmetatable(Base.new(scene), Input)
+    Controller.install(self, scene.controls)
     self.state, self.captureWanted = state, true
     self.menuKey = scene.settings.presentation.menuKey or 'tab'
     self.buttons, self.cooldown, self.lastSpace = {}, 0, -1

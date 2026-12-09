@@ -1,3 +1,4 @@
+require('game.runtime.input.virtualJoystick')
 -- On-screen controls for touch screens, drawn over the viewport: a move stick (forward/back and
 -- strafe), a look stick, Up, Down and Fast buttons. They drive the fly camera through
 -- FlyCamera:setTouch. Positions are fractions of the viewport and sizes are diameters, both
