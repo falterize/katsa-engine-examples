@@ -20,6 +20,9 @@ function Scene.create(scene, context)
 end
 
 function Scene.update(state, dt)
+    if not state.scene.focused then
+        return
+    end
     state.scene.systems:update(dt)
     if state.captureStep then
         state:update(state.captureStep)
@@ -27,13 +30,16 @@ function Scene.update(state, dt)
 end
 
 function Scene.update3D(state, dt)
-    if not state.captureStep then
+    if state.scene.focused and not state.captureStep then
         state.scene.systems:update3D(dt)
     end
 end
 
 function Scene.update2D(state, dt, realDt)
     local scene = state.scene
+    if not scene.focused then
+        return
+    end
     scene.root:find('World3D/World2D'):update(realDt or dt, dt)
     scene.systems:update2D(dt, realDt)
 end

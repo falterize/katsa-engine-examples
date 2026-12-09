@@ -19,11 +19,16 @@ end
 
 -- Advances the world's nodes: the character animators and everything else that animates.
 function Scene.update3D(state, dt)
-    state.scene.world:updateNodes(dt)
+    if state.scene.focused then
+        state.scene.world:updateNodes(dt)
+    end
 end
 
 function Scene.update2D(state, dt, realDt)
     local scene = state.scene
+    if not scene.focused then
+        return
+    end
     scene.root:find('World3D/World2D'):update(realDt or dt, dt)
 end
 

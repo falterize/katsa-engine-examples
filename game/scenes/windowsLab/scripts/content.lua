@@ -187,13 +187,7 @@ function Lab:update(dt)
     self:serveWindows(dt)
 end
 
--- Runs while the main window is not focused (the scene's full update is frozen then): the panels
--- keep orbiting, so clicking another application does not stop them.
-function Lab:updateInBackground(dt)
-    self:serveWindows(dt)
-end
-
--- The motion of the panel windows, shared by update and updateInBackground.
+-- The motion of the panel windows; main.lua also calls it while the scene is unfocused.
 function Lab:serveWindows(dt)
     if not self.paused then
         self.time = self.time + dt

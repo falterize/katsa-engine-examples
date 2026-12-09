@@ -48,15 +48,25 @@ function Scene.create(scene, context)
 end
 
 function Scene.update(state, dt)
-    state.scene.systems:update(dt)
+    if state.scene.focused then
+        state.scene.systems:update(dt)
+    else
+        -- The panel windows keep orbiting while another application has the focus.
+        state:serveWindows(dt)
+    end
 end
 
 function Scene.update3D(state, dt)
-    state.scene.systems:update3D(dt)
+    if state.scene.focused then
+        state.scene.systems:update3D(dt)
+    end
 end
 
 function Scene.update2D(state, dt, realDt)
     local scene = state.scene
+    if not scene.focused then
+        return
+    end
     scene.root:find('World3D/World2D'):update(realDt or dt, dt)
     for _, board in ipairs(scene.world.billboards) do
         board.ui:update(realDt or dt)

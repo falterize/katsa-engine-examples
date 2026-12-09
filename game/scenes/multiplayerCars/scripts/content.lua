@@ -568,13 +568,6 @@ function Session:updateWalkerCamera(dt, walker)
     )
 end
 
--- With the window unfocused only the network side runs, so a hosted game keeps answering players.
-function Session:updateInBackground(dt)
-    if self.server or self.client then
-        self:updateNetwork(dt)
-    end
-end
-
 -- Two-finger pinch zooms the camera (touch screens); the rules live in controller/pinch.lua.
 function Session:pointerpressed(id, x, y)
     Pinch.pressed(self, id, x, y)
@@ -812,6 +805,13 @@ function Session:updateRenderPoses(dt)
 end
 
 function Session:update(dt)
+    -- Unfocused: only the network side runs, so a hosted game keeps answering players.
+    if not self.scene.focused then
+        if self.server or self.client then
+            self:updateNetwork(dt)
+        end
+        return
+    end
     local keys = self.scene.input.actions.keys
     self:updateNetwork(dt)
     self:updateVoice(dt)

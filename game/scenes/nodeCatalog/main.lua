@@ -49,15 +49,22 @@ function Scene.create(scene, context)
 end
 
 function Scene.update(state, dt)
-    state.systems:update(dt)
+    if state.scene.focused then
+        state.systems:update(dt)
+    end
 end
 
 function Scene.update3D(state, dt)
-    state.world:updateNodes(dt)
-    state.systems:update3D(dt)
+    if state.scene.focused then
+        state.world:updateNodes(dt)
+        state.systems:update3D(dt)
+    end
 end
 
 function Scene.update2D(state, dt, realDt)
+    if not state.scene.focused then
+        return
+    end
     state.root:find('World3D/World2D'):update(realDt or dt)
     if state.update then
         state:update(dt, realDt)
