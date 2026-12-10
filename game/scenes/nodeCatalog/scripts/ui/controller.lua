@@ -109,7 +109,7 @@ function Scene:refill()
                     align = 'left',
                 }, self.list)
                 node:connect('press', function()
-                    self.manager:switch(require('game.runtime.game').new, entry.zone, entry.name)
+                    self.manager:switch(require('game.runtime.application').new, entry.zone, entry.name)
                 end)
             end
         end

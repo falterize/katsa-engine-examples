@@ -33,20 +33,20 @@ function Content.new(scene)
             return true
         end
         if key == 'f6' then
-            scene.demo.retro.enabled = not scene.demo.retro.enabled
+            scene.state.retro.enabled = not scene.state.retro.enabled
             return true
         end
         if key == 'f7' then
-            scene.demo.datamosh.enabled = not scene.demo.datamosh.enabled
+            scene.state.datamosh.enabled = not scene.state.datamosh.enabled
             return true
         end
         if key == 'f9' then
-            scene.demo.outline.enabled = not scene.demo.outline.enabled
+            scene.state.outline.enabled = not scene.state.outline.enabled
             return true
         end
         if key == 'f8' then
             -- Holds the frame on screen as the datamosh reference (see `pin` in datamosh.glsl).
-            local effect = scene.demo.datamosh
+            local effect = scene.state.datamosh
             effect.uniforms = { pin = (effect.uniforms.pin or 0) > 0.5 and 0 or 1 }
             return true
         end

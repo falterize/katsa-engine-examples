@@ -29,7 +29,7 @@ function Content.new(scene)
     scene.input = Input.new(scene, player, orbit)
     scene.input.keyHandler = function(key)
         -- Enter opens the chat box; once it is open the key must reach the box to send the line.
-        local chat = scene.demo and scene.demo.chat
+        local chat = scene.state and scene.state.chat
         if key == 'return' and chat and not chat.typing then
             chat:open()
             return true

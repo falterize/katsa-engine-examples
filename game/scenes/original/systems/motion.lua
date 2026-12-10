@@ -2,7 +2,19 @@ local Motion = {}
 Motion.__index = Motion
 
 function Motion.create(state, scene)
-    return setmetatable({ scene = scene }, Motion)
+    -- Space starts and stops the animated cubes; billboards drift while `billboardMotion` is on.
+    scene.demoAnimations, scene.billboardMotion = false, true
+    local self = setmetatable({ scene = scene }, Motion)
+    scene.moduleList[#scene.moduleList + 1] = {
+        keyUnhandled = function(_, key)
+            if key ~= 'space' then
+                return false
+            end
+            scene.demoAnimations = not scene.demoAnimations
+            return true
+        end,
+    }
+    return self
 end
 
 function Motion:update3D(dt)

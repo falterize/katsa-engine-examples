@@ -48,4 +48,14 @@ function FreeCamera:beforeUI()
     end
 end
 
+-- Orthographic free cameras have no dolly zoom (moving does not change scale), so the wheel
+-- adjusts magnification instead, when no UI took it.
+function FreeCamera:wheelUnhandled(_, y)
+    local scene = self.scene
+    local camera = scene.camera
+    if scene.freeDebugCamera and camera and camera.orthographic and y ~= 0 then
+        camera:zoomBy(y)
+    end
+end
+
 return FreeCamera

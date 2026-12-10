@@ -225,12 +225,12 @@ function Catalog.prepare(scene, name)
     if scene.nodeSampleControls then
         scene.nodeSampleControls:destroy()
     end
-    local node = scene.demo and scene.demo.root and exact(scene.demo.root, name)
+    local node = scene.state and scene.state.root and exact(scene.state.root, name)
         or exact(scene.root:find('World3D'), name)
         or exact(scene.root:find('World3D/World2D'), name)
     if not node then
         if name:find('Constraint3D$') then
-            local source = scene.demo.constraints[1]
+            local source = scene.state.constraints[1]
             node = scene.world:create(name, {
                 name = 'Catalog' .. name,
                 attachment0 = source.attachment0,
@@ -266,7 +266,7 @@ function Catalog.prepare(scene, name)
             node = scene.world:create(
                 name,
                 { name = 'BaseSoundEffect', enabled = false, effectType = 'reverb' },
-                scene.demo.sound
+                scene.state.sound
             )
         elseif name == 'UINode' then
             node = scene.root:find('World3D/World2D'):create(

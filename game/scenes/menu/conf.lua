@@ -1,6 +1,8 @@
 local Conf = {
-    runtime = 'standalone',
-    plugins = { devTools = false }, -- an independent scene: no tool bar
+    -- An independent scene: viewport UI layout, no project modules and no tool bar.
+    uiReference = false,
+    modules = { 'source.engine.debug.console.overlay' },
+    plugins = { devTools = false },
 }
 
 return Conf

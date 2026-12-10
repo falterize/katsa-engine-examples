@@ -306,7 +306,7 @@ function Menu:keyUnhandled(key)
         return false
     end
     if key == 'return' then
-        self.manager:switch(require('game.runtime.game').new)
+        self.manager:switch(require('game.runtime.application').new)
         return true
     end
     return false

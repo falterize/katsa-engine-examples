@@ -107,6 +107,9 @@ function Motion.create(state, scene)
     local self = Motion.new(scene)
     scene.stressMotion = self
     self:buildUI()
+    scene:onResize(function()
+        self:resize()
+    end)
     return self
 end
 

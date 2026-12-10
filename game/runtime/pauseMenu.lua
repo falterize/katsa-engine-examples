@@ -166,4 +166,22 @@ function PauseMenu:keypressed(key)
     return false
 end
 
+-- The gamepad Start button opens and closes the menu too.
+function PauseMenu:gamepadpressed(_, button)
+    if button == 'start' then
+        self:toggle()
+        return true
+    end
+    return false
+end
+
+-- Leaving the scene never leaves game time frozen.
+function PauseMenu:exit()
+    self:close()
+end
+
+function PauseMenu:release()
+    self:close()
+end
+
 return PauseMenu
