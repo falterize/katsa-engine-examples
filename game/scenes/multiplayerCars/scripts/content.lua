@@ -226,7 +226,7 @@ end
 -- follow the switch Environment.debug.pathfinding.drawPaths (with enabled). A route disappears with its bot's car.
 function Session:updateBotRoute()
     local client = self.client
-    local Debug = require('source.plugins.pathfinding').Debug
+    local Debug = require('source.plugins.world.pathfinding').Debug
     self.fedRoutes = self.fedRoutes or {}
     for netId, route in pairs(client.botRoutes) do
         if not client.cars[netId] and netId ~= 0 then
