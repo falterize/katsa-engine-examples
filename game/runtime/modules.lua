@@ -11,5 +11,6 @@ return {
     -- console overlay: the ImGui host takes F1/F3/F4 first, the overlay is the fallback.
     '@plugins',
     'source.engine.debug.console.overlay',
-    'game.runtime.pauseMenu', -- last: Esc reaches the tools first
+    'game.runtime.pauseMenu', -- Esc reaches the tools first
+    'game.runtime.referenceLayout', -- last: converts the pixel UI of every module above
 }
