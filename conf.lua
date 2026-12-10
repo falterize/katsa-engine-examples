@@ -11,7 +11,7 @@ return {
     externalStorage = true,
     startup = 'game.runtime.startup', -- how scenes are opened (the project's runtime)
     startScene = 'game/scenes/menu', -- the scene selection menu
-    plugins = { devTools = true }, -- tool bar, F1 console, F4 debug, Explorer, Properties
+    plugins = { devTools = true }, -- tool bar, F1 console, F4 debug, Explorer, Properties (brings imgui and profiler)
     scenes = 'game/scenes', -- every scene folder inside is a scene of this project
     -- sharedAssets = { 'extra/assets', '/absolute/folder' }, -- more shared:// folders
 }
