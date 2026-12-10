@@ -1,6 +1,15 @@
 local Conf = {
     presentation = { navigation = false, menuKey = 'tab', menuButton = true },
     cameraButtons = false,
+    input = {
+        voxelForward = { 'key:w' },
+        voxelBack = { 'key:s' },
+        voxelLeft = { 'key:a' },
+        voxelRight = { 'key:d' },
+        voxelJump = { 'key:space' },
+        voxelDescend = { 'key:lshift' },
+        voxelSprint = { 'key:lctrl' },
+    },
     voxels = {
         seed = 1337,
         viewDistance = 6, -- chunks around the player that are drawn

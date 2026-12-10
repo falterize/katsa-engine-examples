@@ -36,12 +36,12 @@ function Input:update(dt)
         katsa.mouse.setRelativeMode(playing)
     end
     Base.update(self, dt)
-    local walker, down = self.state.walker, katsa.keyboard.isDown
-    walker.forward = playing and ((down('w') and 1 or 0) - (down('s') and 1 or 0)) or 0
-    walker.strafe = playing and ((down('d') and 1 or 0) - (down('a') and 1 or 0)) or 0
-    walker.jump = playing and down('space')
-    walker.descend = playing and down('lshift')
-    walker.sprint = playing and down('lctrl')
+    local walker, map = self.state.walker, self.scene.input.map
+    walker.forward = playing and map:getAxis('voxelBack', 'voxelForward') or 0
+    walker.strafe = playing and map:getAxis('voxelLeft', 'voxelRight') or 0
+    walker.jump = playing and map:isDown('voxelJump')
+    walker.descend = playing and map:isDown('voxelDescend')
+    walker.sprint = playing and map:isDown('voxelSprint')
     self.cooldown = math.max(0, self.cooldown - dt)
     if playing and self.cooldown == 0 then
         -- Holding a button repeats the action, like creative mode.

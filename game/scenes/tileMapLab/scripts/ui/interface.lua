@@ -42,7 +42,7 @@ function Interface.create(state)
             painting = false
         end
         if painting and phase ~= 'release' then
-            local erase = state.erasing or katsa.keyboard.isDown('lctrl', 'rctrl')
+            local erase = state.erasing or state.scene.input.map:isDown('eraseModifier')
             state:paint(x, y, erase)
         end
     end)

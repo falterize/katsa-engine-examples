@@ -50,7 +50,7 @@ local function rgbToHsv(r, g, b)
 end
 
 function ColorPicker.create(state, ui)
-    return setmetatable({ state = state, ui = ui, wasDown = false, wasEscape = false }, ColorPicker)
+    return setmetatable({ state = state, ui = ui, wasDown = false }, ColorPicker)
 end
 
 function ColorPicker:isOpen()
@@ -233,7 +233,6 @@ end
 
 function ColorPicker:update()
     local down = Pointer.isDown(1) or Pointer.isDown(2)
-    local escape = katsa.keyboard.isDown('escape')
     if self.window then
         local ui = self.ui
         local mx, my =
@@ -246,7 +245,7 @@ function ColorPicker:update()
             elseif not rectangle(self.window, mx, my) then
                 self:close()
             end
-        elseif escape and not self.wasEscape then
+        elseif self.state.scene.input.map:justPressed('editorCancel') then
             self:close()
         end
         if self.window and self.dragging then
@@ -257,7 +256,7 @@ function ColorPicker:update()
             end
         end
     end
-    self.wasDown, self.wasEscape = down, escape
+    self.wasDown = down
 end
 
 return ColorPicker

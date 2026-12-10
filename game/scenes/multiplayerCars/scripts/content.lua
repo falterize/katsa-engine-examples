@@ -692,7 +692,7 @@ function Session:updateVoice(dt)
     local input = self.scene.input
     local held = not input.touchDevice
         and input:playing()
-        and katsa.keyboard.isDown(input.talkKey or 'v')
+        and input.map:isDown('talk')
     if held and not self.micWarned and voice:getStatus() ~= 'ready' then
         self.micWarned = true -- once per session: the reason stays in the player list
         self.hud:flash('Voice chat: ' .. voice:getStatus())

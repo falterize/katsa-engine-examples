@@ -45,6 +45,7 @@ local Conf = {
         editorSelectAll = ctrl('a'),
         editorCreate = { 'key:lshift+key:a', 'key:rshift+key:a' },
         editorDelete = { 'key:delete' },
+        editorCancel = { 'key:escape' },
         editorSave = ctrl('s'),
         editorOpen = ctrl('o'),
     },

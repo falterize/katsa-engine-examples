@@ -14,7 +14,7 @@ local ITEM, SEPARATOR, SEARCH = 22, 7, 30
 
 function Popup.create(state, ui)
     return setmetatable(
-        { state = state, ui = ui, wasDown = false, wasEscape = false, rows = {} },
+        { state = state, ui = ui, wasDown = false, rows = {} },
         Popup
     )
 end
@@ -184,7 +184,6 @@ end
 
 function Popup:update()
     local down = Pointer.isDown(1) or Pointer.isDown(2)
-    local escape = katsa.keyboard.isDown('escape')
     if self.window then
         local ui = self.ui
         local mx, my =
@@ -196,11 +195,11 @@ function Popup:update()
             and not (self.ignore and self.ignore(mx, my))
         then
             self:close()
-        elseif escape and not self.wasEscape then
+        elseif self.state.scene.input.map:justPressed('editorCancel') then
             self:close()
         end
     end
-    self.wasDown, self.wasEscape = down, escape
+    self.wasDown = down
 end
 
 return Popup

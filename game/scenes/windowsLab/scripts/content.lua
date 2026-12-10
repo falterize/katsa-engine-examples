@@ -72,7 +72,7 @@ Lab.TRANSPARENT = { 0.03, 0.04, 0.06, 0.35 }
 Lab.SOLID = { 0.03, 0.04, 0.06, 1 }
 
 function Lab.new(scene)
-    local self = setmetatable({ scene = scene, time = 0, windows = {}, wasDown = {} }, Lab)
+    local self = setmetatable({ scene = scene, time = 0, windows = {} }, Lab)
     local world = scene.world
     world.environment.debug.gizmos.enabled = false
     scene.clearColor = Lab.TRANSPARENT
@@ -121,43 +121,36 @@ function Lab.new(scene)
     return self
 end
 
--- Edge-triggered key press that does not depend on the scene's input actions.
-function Lab:pressed(key)
-    local down = katsa.keyboard.isDown(key)
-    local pressed = down and not self.wasDown[key]
-    self.wasDown[key] = down
-    return pressed
-end
-
 function Lab:update(dt)
     self.scene.world:updateNodes(dt)
-    if self:pressed('space') then
+    local map = self.scene.input.map
+    if map:justPressed('labPause') then
         self.paused = not self.paused
     end
-    if self:pressed('t') then
+    if map:justPressed('labOpacity') then
         self.opaque = self.opaque == false
         katsa.window.setOpacity(self.opaque and 1 or 0.5)
     end
-    if self:pressed('b') then
+    if map:justPressed('labBorder') then
         katsa.window.setBorderless(not katsa.window.isBorderless())
     end
-    if self:pressed('v') then
+    if map:justPressed('labMoves') then
         self.modeIndex = (self.modeIndex or 1) % #MODES + 1
     end
-    if self:pressed('y') then
+    if map:justPressed('labTransparency') then
         self.flat = not self.flat
         katsa.window.setTransparent(not self.flat)
         -- The background decides what is seen: translucent when transparent, solid when not.
         self.scene.clearColor = self.flat and Lab.SOLID or Lab.TRANSPARENT
     end
-    if self:pressed('o') then
+    if map:justPressed('labPanels') then
         self.free = not self.free
         for _, entry in ipairs(self.windows) do
             entry.window:setOwned(not self.free)
             entry.window:setAlwaysOnTop(self.free == true)
         end
     end
-    if self:pressed('s') then
+    if map:justPressed('labVsync') then
         self.vsyncOff = not self.vsyncOff
         katsa.window.setVSync(self.vsyncOff and 0 or 1)
     end
@@ -178,10 +171,10 @@ function Lab:update(dt)
         end
         self.statusAge = 0
     end
-    if self:pressed('m') then
+    if map:justPressed('labMiniGame') then
         self:toggleMiniGame()
     end
-    if self:pressed('r') then
+    if map:justPressed('labSize') then
         self.sizeIndex = (self.sizeIndex or 1) % #SIZES + 1
         local size = SIZES[self.sizeIndex]
         for _, entry in ipairs(self.windows) do

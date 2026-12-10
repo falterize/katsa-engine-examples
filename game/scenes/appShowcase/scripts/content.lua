@@ -34,7 +34,6 @@ function Content.new(scene)
             self:quit()
         end,
     })
-    self.escapeWasDown = false
     return self
 end
 
@@ -90,11 +89,9 @@ function Content:update(dt)
     self.scene.world:updateNodes(dt)
     self.backdrop:update(dt)
     self.bounce:update(dt)
-    local escape = katsa.keyboard.isDown('escape')
-    if escape and not self.escapeWasDown then
+    if self.scene.input.map:justPressed('quit') then
         self:quit()
     end
-    self.escapeWasDown = escape
     if self.timeline then
         self.timeline:update(dt)
     end
