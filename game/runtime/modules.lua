@@ -5,17 +5,18 @@
 return {
     -- The full runtime: the demonstration runtime for the example scenes.
     game = {
-        'game.runtime.overlays',
+        'source.engine.scenes.runtime.overlays',
         'game.runtime.touchControls',
         'game.runtime.freeCamera',
+        -- The scene modules of the enabled plugins (devTools: editor, Debug menu) come before the
+        -- console overlay: the ImGui host takes F1/F3/F4 first, the overlay is the fallback.
+        '@plugins',
         'source.engine.debug.console.overlay',
-        'game.runtime.debugMenu',
-        'game.runtime.navigation',
-        'game.runtime.editor',
         'game.runtime.pauseMenu', -- last: Esc reaches the tools first
     },
-    -- The standalone host of independent games: only the Stats and Console overlays.
+    -- The standalone host of independent games: the Console overlay and the plugins' modules.
     standalone = {
+        '@plugins',
         'source.engine.debug.console.overlay',
     },
 }

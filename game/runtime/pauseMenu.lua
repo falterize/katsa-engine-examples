@@ -16,6 +16,37 @@ function PauseMenu.install(scene)
     return menu
 end
 
+-- The ImGui tool bar gets the project's own buttons: back to the scene menu and the pause menu.
+function PauseMenu:imguiAttached(host)
+    local scene = self.scene
+    local manager = scene.manager
+    local function click()
+        scene.audio:play('assets/audio/effects/click.wav', { group = 'ui', timeScaled = false })
+    end
+    if manager.homeScene then
+        host:addToolbarItem({
+            id = 'menu',
+            label = 'Menu',
+            order = 10,
+            onClick = function()
+                click()
+                host:defer(function()
+                    manager:switch(manager.sceneFactory, manager.homeScene)
+                end)
+            end,
+        })
+    end
+    host:addToolbarItem({
+        id = 'pause',
+        label = 'Pause',
+        order = 20,
+        onClick = function()
+            click()
+            scene.pauseMenu:toggle()
+        end,
+    })
+end
+
 function PauseMenu.attach(scene, keepTime)
     local menu = setmetatable({ scene = scene, keepTime = keepTime == true }, PauseMenu)
     -- Attaching replaces the installed menu as a module.

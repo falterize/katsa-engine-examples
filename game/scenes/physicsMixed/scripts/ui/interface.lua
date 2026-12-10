@@ -70,8 +70,10 @@ function Interface.create(state)
     button('FOV -', function()
         ui.currentCamera.fov = math.max(20, ui.currentCamera.fov - 10)
     end)
+    local editor = scene:module('editor')
+    -- The ImGui tool bar has its own Menu button.
     if
-        not scene:module('navigation')
+        not (editor and editor.imgui)
         and scene.manager.sceneFactory
         and scene.manager.startScene
     then
