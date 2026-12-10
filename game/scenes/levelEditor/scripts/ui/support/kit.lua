@@ -44,6 +44,8 @@ function Kit.labelButton(ui, parent, text, width, height, onPress, ...)
         size = { 0, width, 0, height },
         text = text,
         fontSize = 13,
+        textScaled = true,
+        maxTextSize = 13,
     }, parent, ...)
     if onPress then
         node:connect('press', onPress)

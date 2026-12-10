@@ -5,7 +5,6 @@ local Interface = {}
 function Interface.create(state)
     local scene, ui = state.scene, state.scene.root:find('World3D/World2D')
     local panel = ui:container({
-        _viewportAuthored = true,
         name = 'TreeControls',
         position = { 0, 12, 0, 112 },
         size = { 0, 270, 0, 322 },

@@ -53,6 +53,8 @@ function Panel.create(state, ui)
                 size = { 0, 56, 0, 56 },
                 text = Layout.LABEL[name],
                 fontSize = 13,
+                textScaled = true,
+                maxTextSize = 13,
                 interactable = false,
             }, self.root, 'tool')
         end

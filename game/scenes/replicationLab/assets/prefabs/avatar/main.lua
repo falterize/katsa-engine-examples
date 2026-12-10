@@ -25,6 +25,8 @@ return require('source.engine.scenes.package.packed.scene').define(function(scen
         size = { 1, 0, 1, 0 },
         text = 'Player',
         fontSize = 52,
+        textScaled = true,
+        maxTextSize = 52,
         textColor = { 1, 1, 1 },
         backgroundTransparency = 1,
     }, board)

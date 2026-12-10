@@ -6,14 +6,12 @@ local Controls = {}
 function Controls.build(lab)
     local scene, ui = lab.scene, lab.scene.root:find('World3D/World2D')
     lab.panel = ui:container({
-        _viewportAuthored = true,
         name = 'ParticleControls',
         position = { 0, 12, 0, 112 },
         size = { 0, 310, 1, -206 },
         backgroundColor = { 0.025, 0.05, 0.08 },
     }, ui.content)
     lab.collapse = ui:labelButton({
-        _viewportAuthored = true,
         position = { 0, 12, 0, 74 },
         size = { 0, 210, 0, 32 },
         text = '− Particle controls',

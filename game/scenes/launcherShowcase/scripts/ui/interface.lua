@@ -59,7 +59,6 @@ function Interface.create(state)
         name = 'Launcher',
         position = { 0, 0, 0, 56 },
         size = { 1, 0, 1, -56 },
-        _viewportAuthored = true,
     }, ui.content, 'root')
     state.root = root
     make(ui, 'ImageRect', {

@@ -12,5 +12,4 @@ return {
     '@plugins',
     'source.engine.debug.console.overlay',
     'game.runtime.pauseMenu', -- Esc reaches the tools first
-    'game.runtime.referenceLayout', -- last: converts the pixel UI of every module above
 }

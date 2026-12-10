@@ -6,7 +6,6 @@ local Interface = {}
 function Interface.create(lab)
     local scene, ui = lab.scene, lab.scene.root:find('World3D/World2D')
     lab.status = ui:text({
-        _viewportAuthored = true,
         name = 'RunnerStatus',
         position = { 0.5, 0, 0, 112 },
         anchorPoint = { 0.5, 0 },
@@ -22,7 +21,6 @@ function Interface.create(lab)
     for i, action in ipairs(actions) do
         do
             local node = ui:labelButton({
-                _viewportAuthored = true,
                 name = action .. 'Action',
                 position = { 1, -12, 1, -18 - (i - 1) * 52 },
                 anchorPoint = { 1, 1 },
@@ -40,7 +38,6 @@ function Interface.create(lab)
         end
     end
     local panel = ui:scroll({
-        _viewportAuthored = true,
         name = 'RunnerControls',
         position = { 0, 12, 0, 155 },
         size = { 0, 245, 0, 180 },

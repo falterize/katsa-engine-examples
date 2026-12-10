@@ -4,7 +4,6 @@ local Interface = {}
 
 function Interface.create(self)
     self.focusButton = self.scene.root:find('World3D/World2D'):labelButton({
-        _viewportAuthored = true,
         position = { 0, 12, 0, 66 },
         size = { 0, 180, 0, 38 },
         text = 'Focus spawn controls',

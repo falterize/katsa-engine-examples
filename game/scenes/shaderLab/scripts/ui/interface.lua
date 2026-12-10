@@ -8,7 +8,6 @@ local Interface = {}
 function Interface.create(self)
     local scene, ui = self.scene, self.scene.root:find('World3D/World2D')
     self.root = ui:container({
-        _viewportAuthored = true,
         name = 'ShaderShowcase',
         position = { 0, 12, 0, 112 },
         size = { 1, -24, 1, -128 },

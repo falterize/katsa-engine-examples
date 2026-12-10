@@ -73,6 +73,8 @@ local function build(world, entry, parent, root, Shapes)
             size = { 1, 0, 1, 0 },
             text = boardText,
             fontSize = 28,
+            textScaled = true,
+            maxTextSize = 28,
             backgroundColor = { 0.04, 0.06, 0.1 },
             backgroundTransparency = 0.35,
         }, node.ui.content)

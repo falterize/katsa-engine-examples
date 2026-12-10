@@ -48,6 +48,8 @@ function Browser.create(state, ui, frame)
         position = { 0, 312, 0, 3 },
         size = { 1, -320, 0, 24 },
         fontSize = 13,
+        textScaled = true,
+        maxTextSize = 13,
         text = '',
         visible = false,
         interactable = false,
@@ -56,6 +58,8 @@ function Browser.create(state, ui, frame)
         position = { 0, 312, 0, 3 },
         size = { 0, 220, 0, 24 },
         fontSize = 13,
+        textScaled = true,
+        maxTextSize = 13,
         text = '',
         placeholderText = 'file name',
         visible = false,
@@ -84,6 +88,8 @@ function Browser.create(state, ui, frame)
         position = { 0, 8, 0, 2 },
         size = { 1, -16, 1, -4 },
         fontSize = 12,
+        textScaled = true,
+        maxTextSize = 12,
     }, 'text')
     self.actions = Kit.make(ui, 'Frame', {
         position = { 0, 4, 1, -FOOT },
@@ -175,6 +181,8 @@ function Browser:row(y, label, onPress, selected, thumb, onMenu, onRelease)
         text = label,
         align = 'left',
         fontSize = 13,
+        textScaled = true,
+        maxTextSize = 13,
     }, self.scroll, 'row', selected and 'selected' or nil))
     if onPress then
         button:connect('press', onPress)
@@ -721,6 +729,8 @@ function Browser:buildConsole()
             position = { 0, 6, 0, y + 2 },
             size = { 1, -12, 0, 18 },
             fontSize = 13,
+            textScaled = true,
+            maxTextSize = 13,
         }, entry.level == 'info' and 'text' or entry.level))
         y = y + 22
     end

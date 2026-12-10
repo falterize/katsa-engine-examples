@@ -161,6 +161,8 @@ function Settings:toggleRow(y, label, get, set)
             size = { 0, 90, 0, ROW - 6 },
             text = get() and 'On' or 'Off',
             fontSize = 13,
+            textScaled = true,
+            maxTextSize = 13,
         }, self.scroll, 'tool', get() and 'on' or nil)
         button:connect('press', function()
             set(not get())
@@ -180,6 +182,8 @@ function Settings:buildAppearance()
                 size = { 0, 90, 0, ROW - 6 },
                 text = name:sub(1, 1):upper() .. name:sub(2),
                 fontSize = 13,
+                textScaled = true,
+                maxTextSize = 13,
             }, self.scroll, 'tool', state.prefs.theme == name and 'on' or nil))
             button:connect('press', function()
                 self:setTheme(name)

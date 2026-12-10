@@ -9,12 +9,16 @@ function Interface.create(state)
         size = { 1, -48, 0, 36 },
         text = scene.package.menu.title .. ' | Box2D | F3: Stats',
         fontSize = 25,
+        textScaled = true,
+        maxTextSize = 25,
     }, ui.content)
     state.triggerLabel = ui:text({
         position = { 0, 24, 0, 112 },
         size = { 0, 300, 0, 28 },
         text = 'Trigger entries: 0',
         fontSize = 18,
+        textScaled = true,
+        maxTextSize = 18,
     }, ui.content)
     local panel = ui:scroll({
         name = 'PhysicsControls',
@@ -35,6 +39,8 @@ function Interface.create(state)
                 size = { 1, -16, 0, 35 },
                 text = text,
                 fontSize = 15,
+                textScaled = true,
+                maxTextSize = 15,
             }, panel)
             if callback then
                 node:connect('press', callback)

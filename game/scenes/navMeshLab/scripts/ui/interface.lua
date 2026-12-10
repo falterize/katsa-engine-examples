@@ -5,7 +5,6 @@ local Interface = {}
 function Interface.create(state)
     local scene, ui = state.scene, state.scene.root:find('World3D/World2D')
     local panel = ui:container({
-        _viewportAuthored = true,
         name = 'NavControls',
         position = { 0, 12, 0, 112 },
         size = { 0, 290, 0, 330 },

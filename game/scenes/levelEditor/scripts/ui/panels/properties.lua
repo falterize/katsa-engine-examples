@@ -22,12 +22,16 @@ function Panel.create(state, ui, frame)
         position = { 0, 8, 0, 4 },
         size = { 1, -16, 0, 20 },
         fontSize = 14,
+        textScaled = true,
+        maxTextSize = 14,
     }, 'title')
     self.name = Kit.make(ui, 'TextBox', {
         name = 'NameField',
         position = { 0, 8, 0, 28 },
         size = { 1, -16, 0, 24 },
         fontSize = 14,
+        textScaled = true,
+        maxTextSize = 14,
         placeholderText = 'Name',
         visible = false,
     }, frame, 'field')
@@ -150,6 +154,8 @@ function Panel:rebuild()
                     size = width,
                     text = row.value and 'true' or 'false',
                     fontSize = 13,
+                    textScaled = true,
+                    maxTextSize = 13,
                 }, self.scroll, 'tool', row.value and 'on' or nil))
                 button:connect('press', function()
                     self:commit(key, nil, not row.value)
@@ -160,6 +166,8 @@ function Panel:rebuild()
                     size = width,
                     text = tostring(row.value),
                     fontSize = 13,
+                    textScaled = true,
+                    maxTextSize = 13,
                 }, self.scroll, 'tool'))
                 button:connect('press', function()
                     -- A scrolling list (searchable when long) instead of cycling by clicks.
@@ -208,6 +216,8 @@ function Panel:rebuild()
                         },
                         size = { 0.6 / count, -4 - swatch / count, 0, ROW - 2 },
                         fontSize = 12,
+                        textScaled = true,
+                        maxTextSize = 12,
                         text = format(row.value[index]),
                     }, self.scroll, 'field'))
                     box:connect('submitted', function(_, text)
@@ -219,6 +229,8 @@ function Panel:rebuild()
                     position = at,
                     size = width,
                     fontSize = 13,
+                    textScaled = true,
+                    maxTextSize = 13,
                     text = format(row.value),
                 }, self.scroll, 'field'))
                 box:connect('submitted', function(_, text)
@@ -283,6 +295,8 @@ function Panel:rebuild()
             text = ('%s  %s  (%d)'):format(open and 'v' or '>', group.name, #group.rows),
             align = 'left',
             fontSize = 13,
+            textScaled = true,
+            maxTextSize = 13,
         }, self.scroll, 'tab'))
         header:connect('press', function()
             self.open[group.name] = not open

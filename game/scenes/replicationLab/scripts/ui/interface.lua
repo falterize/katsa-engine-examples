@@ -20,7 +20,6 @@ function Interface.create(state)
     })
     if scene.settings.presentation.menuButton ~= false then
         scene.input.menuButton = ui:labelButton({
-            _viewportAuthored = true,
             name = 'EngineMenuToggle',
             position = { 1, -16, 1, -16 },
             size = { 0, 150, 0, 48 },

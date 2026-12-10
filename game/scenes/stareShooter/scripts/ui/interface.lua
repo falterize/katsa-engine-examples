@@ -3,7 +3,6 @@ local Interface = {}
 -- A bottom-right button; `lift` is the distance from the bottom edge in pixels.
 local function cornerButton(ui, name, text, lift, onPress)
     local button = ui:labelButton({
-        _viewportAuthored = true,
         name = name,
         position = { 1, -16, 1, -lift },
         size = { 0, 150, 0, 48 },
@@ -23,7 +22,6 @@ function Interface.lodPanel(state, ui)
     local Theme = require('source.engine.ui.style.theme')
     local demo = state.lod
     local panel = ui:container({
-        _viewportAuthored = true,
         name = 'LodControls',
         position = { 1, -12, 0, 12 },
         anchorPoint = { 1, 0 },
@@ -67,7 +65,6 @@ function Interface.create(state)
         scene.world.shaderLayers:add('Screen')
     end
     state.retro = ui:create('Shader2D', {
-        _viewportAuthored = true,
         name = 'RetroScreen',
         size = { 1, 0, 1, 0 },
         shaderPath = 'scene://shaders/retro.glsl',
@@ -83,7 +80,6 @@ function Interface.create(state)
         scene.world.shaderLayers:add('Datamosh')
     end
     state.datamosh = ui:create('Shader2D', {
-        _viewportAuthored = true,
         name = 'Datamosh',
         size = { 1, 0, 1, 0 },
         shaderPath = 'scene://shaders/datamosh.glsl',
@@ -99,7 +95,6 @@ function Interface.create(state)
         scene.world.shaderLayers:add('Outline')
     end
     state.outline = ui:create('Shader2D', {
-        _viewportAuthored = true,
         name = 'CharacterOutline',
         size = { 1, 0, 1, 0 },
         shaderPath = 'scene://shaders/outline.glsl',
@@ -122,7 +117,6 @@ function Interface.create(state)
     end
     -- Preserve the source Sprite2D's authored 324,323 center and 0.5962963 scale.
     state.hud = ui:create('ImageRect', {
-        _viewportAuthored = true,
         name = 'CharacterHUD',
         position = { 0, 324, 0, 323 },
         size = { 0, 644, 0, 644 },

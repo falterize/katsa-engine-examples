@@ -5,7 +5,6 @@ local Interface = {}
 function Interface.create(self)
     local scene, ui = self.scene, self.scene.root:find('World3D/World2D')
     local panel = ui:scroll({
-        _viewportAuthored = true,
         name = 'MaximumGraphicsControls',
         position = { 0, 12, 0, 112 },
         size = { 0, 280, 0.66, -124 },

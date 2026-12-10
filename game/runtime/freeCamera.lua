@@ -16,7 +16,8 @@ function FreeCamera:presentation()
     local scene = self.scene
     for i, label in ipairs({ 'UP', 'DOWN' }) do
         local node = scene._ui:labelButton({
-            position = { 0, 1120, 0, 490 + (i - 1) * 80 },
+            position = { 1, -30, 1, -230 + (i - 1) * 80 },
+            anchorPoint = { 1, 0 },
             size = { 0, 130, 0, 62 },
             backgroundColor = { 0.1, 0.2, 0.3 },
             backgroundTransparency = 0.2,

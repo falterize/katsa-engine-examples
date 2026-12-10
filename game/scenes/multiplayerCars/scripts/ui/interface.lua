@@ -31,6 +31,8 @@ function Menu.create(scene, callbacks)
             size = { 0, 194, 0, 30 },
             text = 'Car hits: ' .. names.soft,
             fontSize = 14,
+            textScaled = true,
+            maxTextSize = 14,
             backgroundColor = BUTTON,
         }, self.panel)
         self.collisionToggle:connect('press', function()
@@ -50,6 +52,8 @@ function Menu.create(scene, callbacks)
             size = { 0, 194, 0, 30 },
             text = 'Server window: ON',
             fontSize = 14,
+            textScaled = true,
+            maxTextSize = 14,
             backgroundColor = BUTTON,
         }, self.panel)
         self.windowToggle:connect('press', function()
@@ -62,6 +66,8 @@ function Menu.create(scene, callbacks)
         size = { 1, -40, 0, 36 },
         text = 'KATSA CARS / multiplayer',
         fontSize = 26,
+        textScaled = true,
+        maxTextSize = 26,
         align = 'left',
     }, self.panel)
     ui:text({
@@ -69,6 +75,8 @@ function Menu.create(scene, callbacks)
         size = { 1, -40, 0, 22 },
         text = 'WASD move or drive, Space jump / handbrake drift, Shift run or nitro, E enter / exit a car, N watch an ad for nitro',
         fontSize = 15,
+        textScaled = true,
+        maxTextSize = 15,
         textColor = { 0.5, 0.75, 0.9 },
         align = 'left',
     }, self.panel)
@@ -78,6 +86,8 @@ function Menu.create(scene, callbacks)
         text = 'Player',
         placeholderText = 'Your name',
         fontSize = 16,
+        textScaled = true,
+        maxTextSize = 16,
         backgroundColor = BUTTON,
     }, self.panel)
     do
@@ -86,6 +96,8 @@ function Menu.create(scene, callbacks)
             size = { 0.5, -26, 0, 38 },
             text = 'Host a game',
             fontSize = 17,
+            textScaled = true,
+            maxTextSize = 17,
             backgroundColor = { 0.12, 0.35, 0.22 },
         }, self.panel)
         node:connect('press', function()
@@ -101,6 +113,8 @@ function Menu.create(scene, callbacks)
         size = { 1, -40, 0, 22 },
         text = 'Games on your network',
         fontSize = 15,
+        textScaled = true,
+        maxTextSize = 15,
         align = 'left',
     }, self.panel)
     self.list = ui:scroll({
@@ -114,6 +128,8 @@ function Menu.create(scene, callbacks)
         size = { 1, -20, 0, 30 },
         text = 'Searching...',
         fontSize = 14,
+        textScaled = true,
+        maxTextSize = 14,
         align = 'left',
     }, self.list)
     self.address = ui:create('TextBox', {
@@ -122,6 +138,8 @@ function Menu.create(scene, callbacks)
         text = '127.0.0.1:7777',
         placeholderText = 'address:port',
         fontSize = 16,
+        textScaled = true,
+        maxTextSize = 16,
         backgroundColor = BUTTON,
     }, self.panel)
     do
@@ -130,6 +148,8 @@ function Menu.create(scene, callbacks)
             size = { 0.5, -26, 0, 38 },
             text = 'Join address',
             fontSize = 17,
+            textScaled = true,
+            maxTextSize = 17,
             backgroundColor = BUTTON,
         }, self.panel)
         node:connect('press', function()
@@ -144,6 +164,8 @@ function Menu.create(scene, callbacks)
         size = { 1, -40, 0, 50 },
         text = '',
         fontSize = 14,
+        textScaled = true,
+        maxTextSize = 14,
         textColor = { 1, 0.8, 0.45 },
         align = 'left',
     }, self.panel)
@@ -187,6 +209,8 @@ function Menu:setServers(servers)
                 server.port
             ),
             fontSize = 15,
+            textScaled = true,
+            maxTextSize = 15,
             backgroundColor = BUTTON,
         }, self.list)
         self.rows[index]:connect('press', function()
@@ -228,6 +252,8 @@ function Hud.create(scene, callbacks)
         size = { 0.6, 0, 0, 56 },
         text = '',
         fontSize = 17,
+        textScaled = true,
+        maxTextSize = 17,
         align = 'left',
     }, self.root)
     self.barBack = ui:container({
@@ -259,6 +285,8 @@ function Hud.create(scene, callbacks)
         size = { 0, 260, 0, 22 },
         text = 'NITRO',
         fontSize = 14,
+        textScaled = true,
+        maxTextSize = 14,
         align = 'left',
     }, self.root)
     self.speed = ui:text({
@@ -267,6 +295,8 @@ function Hud.create(scene, callbacks)
         anchorPoint = { 1, 0 },
         text = '0 km/h',
         fontSize = 28,
+        textScaled = true,
+        maxTextSize = 28,
         align = 'right',
     }, self.root)
     self.sitButton = button(ui, {
@@ -275,6 +305,8 @@ function Hud.create(scene, callbacks)
         anchorPoint = { 1, 0 },
         text = 'Enter car (E)',
         fontSize = 15,
+        textScaled = true,
+        maxTextSize = 15,
         backgroundColor = { 0.085, 0.135, 0.19 },
     }, self.root)
     if callbacks.sit then
@@ -286,6 +318,8 @@ function Hud.create(scene, callbacks)
         anchorPoint = { 1, 0 },
         text = 'Nitro: watch ad (N)',
         fontSize = 15,
+        textScaled = true,
+        maxTextSize = 15,
         backgroundColor = { 0.35, 0.2, 0.55 },
     }, self.root)
     if callbacks.ad then
@@ -298,6 +332,8 @@ function Hud.create(scene, callbacks)
             anchorPoint = { 1, 0 },
             text = 'Leave game',
             fontSize = 15,
+            textScaled = true,
+            maxTextSize = 15,
             backgroundColor = { 0.4, 0.15, 0.15 },
         }, self.root)
         if callbacks.leave then
@@ -311,6 +347,8 @@ function Hud.create(scene, callbacks)
         anchorPoint = { 1, 0 },
         text = 'Jump',
         fontSize = 20,
+        textScaled = true,
+        maxTextSize = 20,
         backgroundColor = { 0.12, 0.3, 0.45 },
     }, self.root)
     if callbacks.jump then
@@ -323,6 +361,8 @@ function Hud.create(scene, callbacks)
         anchorPoint = { 1, 0 },
         text = 'Drift',
         fontSize = 20,
+        textScaled = true,
+        maxTextSize = 20,
         backgroundColor = { 0.45, 0.25, 0.1 },
     }, self.root)
     if callbacks.driftDown then
@@ -342,6 +382,8 @@ function Hud.create(scene, callbacks)
         anchorPoint = { 1, 0 },
         text = 'Run: OFF',
         fontSize = 18,
+        textScaled = true,
+        maxTextSize = 18,
         backgroundColor = HUD_OFF,
     }, self.root)
     if callbacks.run then
@@ -353,6 +395,8 @@ function Hud.create(scene, callbacks)
         anchorPoint = { 1, 0 },
         text = 'Crouch: OFF',
         fontSize = 18,
+        textScaled = true,
+        maxTextSize = 18,
         backgroundColor = HUD_OFF,
     }, self.root)
     if callbacks.crouch then
@@ -363,6 +407,8 @@ function Hud.create(scene, callbacks)
         size = { 0, 56, 0, 56 },
         text = '+',
         fontSize = 28,
+        textScaled = true,
+        maxTextSize = 28,
         backgroundColor = HUD_OFF,
     }, self.root)
     self.zoomIn:connect('press', function()
@@ -373,6 +419,8 @@ function Hud.create(scene, callbacks)
         size = { 0, 56, 0, 56 },
         text = '-',
         fontSize = 28,
+        textScaled = true,
+        maxTextSize = 28,
         backgroundColor = HUD_OFF,
     }, self.root)
     self.zoomOut:connect('press', function()
@@ -385,6 +433,8 @@ function Hud.create(scene, callbacks)
         anchorPoint = { 1, 1 },
         text = 'Menu (Tab)',
         fontSize = 18,
+        textScaled = true,
+        maxTextSize = 18,
         backgroundColor = { 0.08, 0.16, 0.25 },
     }, self.root)
     if callbacks.menu then
@@ -397,6 +447,8 @@ function Hud.create(scene, callbacks)
         anchorPoint = { 1, 1 },
         text = 'Chat (Enter)',
         fontSize = 16,
+        textScaled = true,
+        maxTextSize = 16,
         backgroundColor = { 0.08, 0.16, 0.25 },
     }, self.root)
     if callbacks.chat then
@@ -408,6 +460,8 @@ function Hud.create(scene, callbacks)
         anchorPoint = { 0.5, 0 },
         text = '',
         fontSize = 18,
+        textScaled = true,
+        maxTextSize = 18,
         textColor = { 1, 0.85, 0.4 },
     }, self.root)
     return self

@@ -92,6 +92,8 @@ function Popup:fill(filter)
                 text = (entry.icon and '       ' or '') .. mark .. entry.label,
                 align = 'left',
                 fontSize = 13,
+                textScaled = true,
+                maxTextSize = 13,
             }, self.scroll, 'row', enabled and nil or 'disabled')
             self.rows[#self.rows + 1] = row
             if entry.icon then
@@ -108,6 +110,8 @@ function Popup:fill(filter)
                     size = { 0, 92, 0, ITEM },
                     align = 'right',
                     fontSize = 12,
+                    textScaled = true,
+                    maxTextSize = 12,
                 }, 'muted')
             end
             y = y + ITEM
@@ -144,6 +148,8 @@ function Popup:show(items, x, y, opts)
             position = { 0, 6, 0, 4 },
             size = { 1, -12, 0, 24 },
             fontSize = 13,
+            textScaled = true,
+            maxTextSize = 13,
             text = '',
             placeholderText = 'Search...',
         }, self.window, 'field')

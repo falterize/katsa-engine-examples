@@ -40,6 +40,8 @@ function Social.create(scene, callbacks)
         size = { 1, -24, 1, -16 },
         text = '',
         fontSize = 15,
+        textScaled = true,
+        maxTextSize = 15,
         align = 'left',
         verticalAlign = 'bottom',
         interactable = false,
@@ -51,6 +53,8 @@ function Social.create(scene, callbacks)
         text = '',
         placeholderText = 'Say something... (Enter to send, Esc to cancel)',
         fontSize = 15,
+        textScaled = true,
+        maxTextSize = 15,
         backgroundColor = { 0.085, 0.135, 0.19 },
         visible = false,
         onSubmit = function(_, text)
@@ -83,6 +87,8 @@ function Social.create(scene, callbacks)
         size = { 1, -32, 0, 30 },
         text = 'Players',
         fontSize = 22,
+        textScaled = true,
+        maxTextSize = 22,
         align = 'left',
     }, self.players)
     self.mic = ui:labelButton({
@@ -90,6 +96,8 @@ function Social.create(scene, callbacks)
         size = { 1, -24, 0, 26 },
         text = '',
         fontSize = 13,
+        textScaled = true,
+        maxTextSize = 13,
         backgroundColor = { 0.15, 0.22, 0.3 },
     }, self.players)
     self.mic:connect('press', function()
@@ -101,6 +109,8 @@ function Social.create(scene, callbacks)
         size = { 0.72, -14, 0, 26 },
         text = '',
         fontSize = 13,
+        textScaled = true,
+        maxTextSize = 13,
         backgroundColor = { 0.15, 0.22, 0.3 },
     }, self.players)
     self.webcam:connect('press', function()
@@ -111,6 +121,8 @@ function Social.create(scene, callbacks)
         size = { 0.28, -12, 0, 26 },
         text = 'Next camera',
         fontSize = 13,
+        textScaled = true,
+        maxTextSize = 13,
         backgroundColor = { 0.15, 0.22, 0.3 },
     }, self.players)
     self.webcamNext:connect('press', function()
@@ -142,6 +154,8 @@ function Social.create(scene, callbacks)
                 size = { 0.25, -4, 1, 0 },
                 text = tool[1],
                 fontSize = 14,
+                textScaled = true,
+                maxTextSize = 14,
                 backgroundColor = index > 2 and { 0.5, 0.2, 0.15 } or { 0.1, 0.32, 0.45 },
             }, self.hostTools)
             node:connect('press', function()
@@ -160,6 +174,8 @@ function Social.create(scene, callbacks)
         size = { 0.5, -4, 1, 0 },
         text = '',
         fontSize = 13,
+        textScaled = true,
+        maxTextSize = 13,
         backgroundColor = { 0.2, 0.25, 0.3 },
     }, self.net)
     self.netClient:connect('press', function()
@@ -170,6 +186,8 @@ function Social.create(scene, callbacks)
         size = { 0.5, -2, 1, 0 },
         text = '',
         fontSize = 13,
+        textScaled = true,
+        maxTextSize = 13,
         backgroundColor = { 0.2, 0.25, 0.3 },
     }, self.net)
     self.netServer:connect('press', function()
@@ -244,6 +262,8 @@ function Social:setSpeaking(meters)
                 size = { 1, -12, 1, 0 },
                 text = '',
                 fontSize = 14,
+                textScaled = true,
+                maxTextSize = 14,
                 align = 'left',
             }, row.frame)
             ui:create('UICorner', { radius = { 0, 6 } }, row.frame)
@@ -331,6 +351,8 @@ function Social:setPlayers(players, hostId, myId)
             size = { 1, -170, 0, 34 },
             text = player.name .. tags,
             fontSize = 17,
+            textScaled = true,
+            maxTextSize = 17,
             align = 'left',
             textColor = player.id == hostId and { 1, 0.8, 0.3 } or { 1, 1, 1 },
         }, self.list)
@@ -339,6 +361,8 @@ function Social:setPlayers(players, hostId, myId)
             size = { 0, 64, 0, 34 },
             text = player.ping and (math.floor(player.ping + 0.5) .. ' ms') or '-',
             fontSize = 15,
+            textScaled = true,
+            maxTextSize = 15,
             align = 'right',
             textColor = pingColor(player.ping),
         }, self.list)
@@ -349,6 +373,8 @@ function Social:setPlayers(players, hostId, myId)
                     size = { 0, 90, 0, 34 },
                     text = 'Kick',
                     fontSize = 15,
+                    textScaled = true,
+                    maxTextSize = 15,
                     backgroundColor = { 0.5, 0.15, 0.15 },
                 }, self.list)
                 node:connect('press', function()

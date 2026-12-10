@@ -8,7 +8,6 @@ local Interface = {}
 function Interface.create(self)
     local scene, ui = self.scene, self.scene.root:find('World3D/World2D')
     local panel = ui:container({
-        _viewportAuthored = true,
         name = 'ModelControls',
         position = { 0, 12, 0, 112 },
         size = { 0, 265, 0.66, -124 },

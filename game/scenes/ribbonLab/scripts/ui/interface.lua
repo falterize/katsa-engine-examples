@@ -45,7 +45,6 @@ end
 function Interface.create(self)
     local ui = self.scene.root:find('World3D/World2D')
     local controls = ui:container({
-        _viewportAuthored = true,
         name = 'RibbonControls',
         visible = false,
         position = { 0, 12, 0, 112 },

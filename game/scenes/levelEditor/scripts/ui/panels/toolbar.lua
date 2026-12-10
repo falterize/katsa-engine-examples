@@ -61,6 +61,8 @@ function Toolbar.create(state, ui, parent)
             size = { 1, 0, 0, 16 },
             align = 'center',
             fontSize = 12,
+            textScaled = true,
+            maxTextSize = 12,
         }, 'text')
         describe(button, hint)
         add({ w = width, gap = gap, nodes = { { node = button, dx = 0, dy = 2 } } })

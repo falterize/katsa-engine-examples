@@ -7,6 +7,8 @@ local function input(ui, parent, name, y, text, multiline)
         text = text,
         placeholderText = 'Type here',
         fontSize = 17,
+        textScaled = true,
+        maxTextSize = 17,
         multiline = multiline,
         backgroundColor = { 0.08, 0.16, 0.24 },
         backgroundTransparency = 0,
@@ -20,6 +22,8 @@ function Examples.create(state, left)
         size = { 1, -24, 0, 32 },
         text = 'TextBox / selection + clipboard',
         fontSize = 19,
+        textScaled = true,
+        maxTextSize = 19,
     }, left)
     state.textBox =
         input(ui, left, 'GalleryTextBox', 850, 'Select, copy, paste and edit this text', false)
@@ -67,6 +71,8 @@ function Examples.create(state, left)
             size = { 0, 280, 0, 36 },
             text = 'Test world TextBoxes',
             fontSize = 17,
+            textScaled = true,
+            maxTextSize = 17,
         }, ui.content)
         node:connect('press', function(button)
             local show = not board.visible

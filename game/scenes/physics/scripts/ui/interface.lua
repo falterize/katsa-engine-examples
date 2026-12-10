@@ -3,7 +3,6 @@ local Interface = {}
 function Interface.create(self)
     local scene, ui = self.scene, self.scene.root:find('World3D/World2D')
     self.toolbar = ui:scroll({
-        _viewportAuthored = true,
         name = 'Lab controls',
         position = { 0, 12, 0, 112 },
         size = { 0, 340, 0.45, -24 },

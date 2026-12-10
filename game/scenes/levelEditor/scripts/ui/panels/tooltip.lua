@@ -64,6 +64,8 @@ function Tooltip:show(entry, mx, my)
         position = { 0, 8, 0, 6 },
         size = { 1, -16, 1, -12 },
         fontSize = 12,
+        textScaled = true,
+        maxTextSize = 12,
     }, 'text')
     self.state.styler:apply(self.window)
     self.shown = entry

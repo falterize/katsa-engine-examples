@@ -15,6 +15,8 @@ function Chat.create(ui, callbacks)
         anchorPoint = { 0, 1 },
         text = '',
         fontSize = 16,
+        textScaled = true,
+        maxTextSize = 16,
         align = 'left',
         verticalAlign = 'bottom',
         interactable = false,
@@ -27,6 +29,8 @@ function Chat.create(ui, callbacks)
         text = '',
         placeholderText = 'Say something (Enter sends, Esc cancels)',
         fontSize = 16,
+        textScaled = true,
+        maxTextSize = 16,
         backgroundColor = { 0.085, 0.135, 0.19 },
         visible = false,
     }, ui.content)

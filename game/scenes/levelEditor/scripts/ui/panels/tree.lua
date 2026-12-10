@@ -183,6 +183,8 @@ function Tree:rebuild()
             text = label,
             align = 'left',
             fontSize = 13,
+            textScaled = true,
+            maxTextSize = 13,
         }, self.scroll, 'row'))
         if selected then
             name:addTag('selected')
@@ -195,6 +197,8 @@ function Tree:rebuild()
                     size = { 0, CLASS_WIDTH - 4, 0, ROW },
                     align = 'right',
                     fontSize = 11,
+                    textScaled = true,
+                    maxTextSize = 11,
                 }, 'classTag')
             )
             kind.interactable = false
@@ -439,6 +443,8 @@ function Tree:beginDrag()
         size = { 0, 150, 0, 20 },
         text = text,
         fontSize = 13,
+        textScaled = true,
+        maxTextSize = 13,
         zIndex = 60,
         interactable = false,
         position = { 0, 0, 0, 0 },

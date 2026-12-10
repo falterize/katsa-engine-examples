@@ -8,7 +8,6 @@ function Interface.create(self)
     local ui = self.scene.root:find('World3D/World2D')
     local panel = ui:create('Frame', {
         name = 'AudioLab',
-        _viewportAuthored = true,
         position = { 0.5, 0, 0.58, 0 },
         size = { 0.78, 0, 0.68, 0 },
         anchorPoint = { 0.5, 0.5 },

@@ -69,7 +69,6 @@ function Motion:buildUI()
     local ui = self.scene.root:find('World3D/World2D')
     self.panel = ui:container({
         name = 'StressMotionControls',
-        _viewportAuthored = true,
         position = { 0, 10, 0, 104 },
         size = { 0, 320, 0, 30 },
         backgroundTransparency = 1,

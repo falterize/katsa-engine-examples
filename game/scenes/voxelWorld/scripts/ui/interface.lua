@@ -48,6 +48,8 @@ local function hotbar(state, ui)
         anchorPoint = { 0.5, 0 },
         size = { 0, 240, 0, 24 },
         fontSize = 18,
+        textScaled = true,
+        maxTextSize = 18,
         interactable = false,
     }, ui.content)
     local cells = {}
@@ -92,6 +94,8 @@ local function picker(state, ui)
         position = { 0, 8, 0, 4 },
         size = { 1, -16, 0, 22 },
         fontSize = 16,
+        textScaled = true,
+        maxTextSize = 16,
         text = 'Click a block to put it in the selected slot (E closes)',
     }, panel)
     for index, block in ipairs(blocks.list) do

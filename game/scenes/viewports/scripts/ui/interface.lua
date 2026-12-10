@@ -8,7 +8,6 @@ function Interface.create(self)
     local scene, ui = self.scene, self.scene.root:find('World3D/World2D')
     for i = 1, 2 do
         local frame = ui:create('ViewportFrame', {
-            _viewportAuthored = true,
             name = 'Viewport' .. i,
             position = { (i - 1) * 0.5, 12, 0, 124 },
             size = { 0.5, -24, 1, -206 },

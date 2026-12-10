@@ -6,7 +6,6 @@ function Interface.create(self)
     local ui = self.scene.root:find('World3D/World2D')
     local root = ui:container({
         name = 'UIGallery',
-        _viewportAuthored = true,
         position = { 0.5, 0, 0.6, 0 },
         size = { 0.82, 0, 0.65, 0 },
         anchorPoint = { 0.5, 0.5 },
@@ -87,6 +86,8 @@ function Interface.create(self)
         size = { 1, -24, 0, 35 },
         text = 'Slider: 50%',
         fontSize = 20,
+        textScaled = true,
+        maxTextSize = 20,
     }, left)
     do
         local node = ui:slider({

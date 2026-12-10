@@ -3,7 +3,6 @@ local Interface = {}
 function Interface.create(self)
     local scene, ui = self.scene, self.scene.root:find('World3D/World2D')
     self.toolbar = ui:scroll({
-        _viewportAuthored = true,
         name = 'Lab controls',
         position = { 0, 12, 0, 112 },
         size = { 0, 340, 0.45, -24 },
@@ -74,7 +73,6 @@ function Interface.create(self)
     }, self.toolbar)
     self.toolbar.canvasSize[4] = 326
     self.jumpButton = ui:labelButton({
-        _viewportAuthored = true,
         position = { 1, -14, 1, -150 },
         size = { 0, 90, 0, 48 },
         anchorPoint = { 1, 1 },
@@ -89,7 +87,6 @@ function Interface.create(self)
     end)
     do
         local node = ui:labelButton({
-            _viewportAuthored = true,
             position = { 1, -14, 1, -204 },
             size = { 0, 90, 0, 42 },
             anchorPoint = { 1, 1 },

@@ -89,6 +89,8 @@ function Lab.new(scene)
         size = { 1, -28, 1, -20 },
         text = 'Transparent main window\nT  opacity     B  title bar     F11  fullscreen\nM  mini game window     R  resize windows     Space  pause\nV  move mode     Y  transparency     O  owned     S  vsync',
         fontSize = 17,
+        textScaled = true,
+        maxTextSize = 17,
         align = 'left',
     }, card)
     self.status = ui:text({
@@ -96,6 +98,8 @@ function Lab.new(scene)
         size = { 1, -28, 0, 40 },
         text = '',
         fontSize = 15,
+        textScaled = true,
+        maxTextSize = 15,
         textColor = { 0.6, 0.9, 0.7 },
         align = 'left',
     }, card)

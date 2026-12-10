@@ -187,6 +187,8 @@ function ColorPicker:show(row, x, y)
         position = { 0, PAD + 50, 0, HEIGHT - PAD - 22 },
         size = { 1, -(PAD * 2 + 50), 0, 22 },
         fontSize = 13,
+        textScaled = true,
+        maxTextSize = 13,
     }, 'muted')
     self:refresh()
     self.state.styler:apply(self.window)

@@ -33,6 +33,8 @@ function Prompt.create(state, ui)
         position = { 0, 14, 0, 40 },
         size = { 1, -28, 0, 28 },
         fontSize = 14,
+        textScaled = true,
+        maxTextSize = 14,
         text = '',
     }, self.window, 'field')
     self.field:connect('submitted', function(_, text)

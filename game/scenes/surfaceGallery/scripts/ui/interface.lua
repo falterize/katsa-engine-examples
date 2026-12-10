@@ -121,7 +121,6 @@ function Interface.create(self)
     self.videoBillboard.ui:create('UICorner', { radius = { 0, 14 } }, inner)
     local ui = self.scene.root:find('World3D/World2D')
     local controls = ui:container({
-        _viewportAuthored = true,
         name = 'SurfaceControls',
         visible = false,
         position = { 0, 12, 0, 112 },
@@ -161,7 +160,6 @@ function Interface.create(self)
     do
         local corner = ui:video({
             name = 'ScreenVideo',
-            _viewportAuthored = true,
             position = { 1, -12, 1, -90 },
             anchorPoint = { 1, 1 },
             size = { 0, 192, 0, 108 },
@@ -230,6 +228,8 @@ function Interface.create(self)
         anchorPoint = { 0.5, 0.5 },
         text = 'Walk around the six local faces. Touch a panel.',
         fontSize = 20,
+        textScaled = true,
+        maxTextSize = 20,
     }, self.scene.root:find('World3D/World2D').content)
 end
 

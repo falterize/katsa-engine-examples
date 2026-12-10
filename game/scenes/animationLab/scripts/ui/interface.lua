@@ -7,7 +7,6 @@ local Interface = {}
 function Interface.create(self)
     local ui = self.scene.root:find('World3D/World2D')
     self.panel = ui:container({
-        _viewportAuthored = true,
         name = 'AnimationControls',
         position = { 0, 12, 0, 112 },
         size = { 0, 290, 0.66, -124 },
