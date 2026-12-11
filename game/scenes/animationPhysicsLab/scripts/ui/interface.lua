@@ -89,7 +89,8 @@ function Interface.create(self)
         position = { 0, 8, 0, y },
         size = { 1, -16, 0, 100 },
         text = 'Same Order blends weights. Higher Order overrides masked bones. Inspect '
-            .. 'constraints to choose attachments.',
+            .. 'constraints to choose attachments. The cyan marker is a separate node that a '
+            .. 'RemoteTransform3D keeps above the hand.',
         fontSize = 13,
         verticalAlign = 'top',
     }, panel)

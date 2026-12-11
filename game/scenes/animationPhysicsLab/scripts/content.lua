@@ -121,6 +121,21 @@ function Lab.new(scene)
             color = { 0.95, 0.55, 0.1 },
         }, weight)
         local endpoint = w:create('Attachment3D', { name = 'HandRopeEndpoint' }, weight)
+        -- The marker lives at the world root. A RemoteTransform3D under the hand tool pushes its
+        -- world position onto it every frame, without making the marker a child of the model.
+        self.handMarker = Mesh.create(w, {
+            name = 'HandMarker',
+            kind = 'sphere',
+            size = { 5, 5, 5 },
+            color = { 0.2, 0.85, 1 },
+        })
+        w:create('RemoteTransform3D', {
+            name = 'HandMarkerRemote',
+            target = self.handMarker,
+            position = { 0, 12, 0 },
+            updateRotation = false,
+            updateScale = false,
+        }, self.attachment)
         self.handRope = w:create('RopeConstraint3D', {
             name = 'AnimatedHandRope',
             attachment0 = self.attachment,
