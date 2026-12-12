@@ -107,7 +107,7 @@ function Loader.create(scene, context)
         type(data.version) == 'number' and data.version >= 1 and data.version <= SUPPORTED,
         'Unsupported location version ' .. tostring(data.version)
     )
-    local world = scene.world
+    local world = scene.root:find({ className = 'World3D' })
     local level = world:create('Node3D', { name = 'Level' })
     for _, entry in ipairs(data.nodes) do
         build(world, entry, level, context.root, Shapes)

@@ -46,7 +46,7 @@ function Content.new(scene)
     }, Content)
     self.host = GameServer.new(scene.resources, settings, scene.manager):start()
     self.nickname = 'Player' .. math.random(100, 999)
-    self.session = Session.new(scene.world, {
+    self.session = Session.new(scene.root:find({ className = 'World3D' }), {
         parent = scene.root:find('World3D'),
         port = settings.port,
         nickname = self.nickname,

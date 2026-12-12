@@ -58,7 +58,7 @@ end
 function Dedicated.new(scene, options)
     local self = setmetatable({ scene = scene, options = options, uptime = 0 }, Dedicated)
     katsa.process.attachConsole() -- a runtime built without a console gets one (Windows)
-    self.host = ServerHost.new(scene.world.resources, {
+    self.host = ServerHost.new(scene.resources, {
         port = options.port,
         name = options.name,
         maxPlayers = options.maxPlayers,

@@ -52,7 +52,7 @@ function CollisionModels.build(self, scene)
                 { collider = { shape = 'Sphere', radius = 6 }, restitution = 0.35 }
             )
         end
-        local board = UI.newBillboard(scene.world, {
+        local board = scene.root:find({ className = 'World3D' }):create('BillboardUI', {
             name = 'LODLabel' .. i,
             adornee = mesh,
             position = { 0, 65, 0 },
@@ -73,7 +73,7 @@ function CollisionModels.build(self, scene)
     end
     local converted = Models.load('assets/models/examples/converted.glb', scene.resources)
     local parts = Models.instantiate(
-        scene.world,
+        scene.root:find({ className = 'World3D' }),
         converted,
         { name = 'PhysicalGLB', position = { 0, 90, 180 }, size = { 20, 20, 20 } }
     )

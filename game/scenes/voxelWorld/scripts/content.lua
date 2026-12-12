@@ -12,7 +12,7 @@ Content.__index = Content
 
 function Content.new(scene)
     local settings = scene.settings
-    local world = scene.world
+    local world = scene.root:find({ className = 'World3D' })
     local environment = world.environment
     environment.debug.gizmos.enabled = false
     environment.shadows.enabled = false

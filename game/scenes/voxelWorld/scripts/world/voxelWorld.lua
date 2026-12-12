@@ -22,7 +22,7 @@ function VoxelWorld.new(scene, context, blocks, settings)
         size = blocks.CHUNK * blocks.CHUNK * blocks.HEIGHT,
         stats = { chunks = 0, faces = 0, meshes = 0, generateMs = 0, meshMs = 0, uploadMs = 0 },
     }, VoxelWorld)
-    local world = scene.world
+    local world = scene.root:find({ className = 'World3D' })
     -- The block shader (occlusion shade, tile repeat) applies to every chunk mesh below it.
     self.group = world:create('Shader3D', {
         name = 'Chunks',

@@ -52,7 +52,7 @@ local function light(world, parent, name, x, y, z, color)
 end
 
 function CarView.new(scene, netId, model)
-    local world = scene.world
+    local world = scene.root:find({ className = 'World3D' })
     local color = model.isBot and { 0.12, 0.12, 0.14 } or PALETTE[(netId - 1) % #PALETTE + 1]
     local self = setmetatable({
         model = model,
@@ -172,7 +172,7 @@ function CarView:shedWheel(index)
     local x = car.x + rx * offset[1] + fx * offset[2]
     local z = car.z + rz * offset[1] + fz * offset[2]
     local y = car.y - car.config.rideHeight + car.config.hubHeight + 0.1
-    local world = self.scene.world
+    local world = self.scene.root:find({ className = 'World3D' })
     -- A repaired car can lose the same wheel again while the first one still rolls around (debris
     -- lives 25 s), and object names are unique, so every lost wheel gets a number of its own.
     self.shedCount = (self.shedCount or 0) + 1
@@ -316,7 +316,7 @@ function CarView:destroy()
         self.engine:destroy()
     end
     self.root:destroy()
-    CarNode.release(self.scene.world, self.netId)
+    CarNode.release(self.scene.root:find({ className = 'World3D' }), self.netId)
 end
 
 return CarView

@@ -177,8 +177,7 @@ end
 -- Builds every piece once under an `Arena` Node3D. `visualize(world, piece, parent)` (optional)
 -- adds the piece's visible mesh; physics-only callers pass nil. Returns whether the bodies could
 -- be created.
-function Statics.build(scene, visualize)
-    local world = scene.world
+function Statics.build(world, visualize)
     local pieces = statics()
     local arena = world:create('Node3D', { name = 'Arena' })
     local bodies = false

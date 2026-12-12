@@ -1,14 +1,11 @@
-local ipairs = require('source.engine.math.array').ipairs
-
 -- Example-only shared directional setup; every source is a real hierarchy node.
 local Directional = {}
 
 function Directional.create(world, name)
     name = name or 'Sun'
-    for _, node in ipairs(world.directionalLights) do
-        if node.name == name and not node.destroyed then
-            return node
-        end
+    local existing = world:find({ className = 'DirectionalLight3D', name = name }, true)
+    if existing then
+        return existing
     end
     return world:create('DirectionalLight3D', {
         name = name,

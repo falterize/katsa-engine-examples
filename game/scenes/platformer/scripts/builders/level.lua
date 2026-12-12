@@ -3,7 +3,7 @@ local ipairs = require('source.engine.math.array').ipairs
 local L = {}
 
 function L.build(lab)
-    local world = lab.scene.world
+    local world = lab.scene.root:find({ className = 'World3D' })
 
     local function platform(name, p, size, color)
         local body = world:create('Body3D', {

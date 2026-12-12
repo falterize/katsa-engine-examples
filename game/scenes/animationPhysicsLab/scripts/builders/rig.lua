@@ -11,7 +11,7 @@ function Lab.new(scene)
     world3D.environment.fog.enabled = false
     world3D.environment.sky.enabled = false
     world3D.environment.ambient = { 160, 175, 190 }
-    require('scene.scripts.lighting.directional').create(scene.world).enabled = true
+    require('scene.scripts.lighting.directional').create(scene.root:find({ className = 'World3D' })).enabled = true
     world3D.environment.shadows.enabled = true
     scene:createPhysics3D({ unitsPerMeter = 20 })
     world3D.physics = scene.physics3D
@@ -31,7 +31,7 @@ function Lab.new(scene)
     floor:addCollider({ name = 'Box', shape = 'Box', size = { 420, 6, 240 } })
     self.model = Models.load('assets/models/characters/xbot.glb', scene.resources)
     Models.instantiate(
-        scene.world,
+        scene.root:find({ className = 'World3D' }),
         self.model,
         { name = 'XBot', position = { 35, 0, 50 }, scale = { 0.55, 0.55, 0.55 } }
     )
@@ -68,7 +68,7 @@ function Lab.new(scene)
     end
     self.multi = Models.load('assets/models/examples/cubeTriangle.glb', scene.resources)
     Models.instantiate(
-        scene.world,
+        scene.root:find({ className = 'World3D' }),
         self.multi,
         { name = 'CubeTriangle', position = { -65, 0, 55 } }
     )

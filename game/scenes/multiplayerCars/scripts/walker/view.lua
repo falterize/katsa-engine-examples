@@ -12,7 +12,7 @@ WalkerView.__index = WalkerView
 local TRACKS = { 'Idle', 'Walk', 'Crouch', 'Fall', 'Jump' }
 
 function WalkerView.new(scene, netId, model)
-    local world = scene.world
+    local world = scene.root:find({ className = 'World3D' })
     local self = setmetatable({
         model = model,
         netId = netId,

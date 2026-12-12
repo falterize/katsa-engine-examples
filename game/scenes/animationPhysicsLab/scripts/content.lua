@@ -29,7 +29,7 @@ function Lab.new(scene)
     self.tracks.walk:play()
     self.tracks.idle:play()
     self.tracks.wave:play()
-    local w = scene.world
+    local w = scene.root:find({ className = 'World3D' })
 
     local function body(name, p, size, kind, color)
         local n = w:create('Body3D', {
@@ -149,7 +149,7 @@ function Lab.new(scene)
 end
 
 function Lab:dropBalls()
-    local w = self.scene.world
+    local w = self.scene.root:find({ className = 'World3D' })
     for i = 1, 6 do
         self.dropCount = self.dropCount + 1
         local body = w:create('Body3D', {

@@ -20,13 +20,13 @@ function Scene.new(scene)
     })
     local obj = Models.load('assets/models/examples/pyramid.obj', scene.resources)
     Models.instantiate(
-        scene.world,
+        scene.root:find({ className = 'World3D' }),
         obj,
         { name = 'OBJ', position = { -28, -10, 35 }, size = { 20, 20, 20 } }
     )
     scene.model = Models.load('scene://models/animated.glb', scene.resources)
     Models.instantiate(
-        scene.world,
+        scene.root:find({ className = 'World3D' }),
         scene.model,
         { name = 'GLB', position = { 25, 0, 35 }, size = { 18, 18, 18 } }
     )
@@ -36,7 +36,7 @@ function Scene.new(scene)
     scene.modelTrack = track
     local converted = Models.load('assets/models/examples/converted.glb', scene.resources)
     Models.instantiate(
-        scene.world,
+        scene.root:find({ className = 'World3D' }),
         converted,
         { name = 'FBX', position = { 0, 0, 85 }, size = { 10, 10, 10 } }
     )
@@ -55,7 +55,7 @@ function Scene.new(scene)
         transparency = 0.7,
         blend = true,
     })
-    local b = require('source.engine.ui.spatial.billboard').new(scene.world, {
+    local b = scene.root:find({ className = 'World3D' }):create('BillboardUI', {
         name = 'Attached',
         adornee = scene.model.objects[1],
         position = { 0, 28, 0 },

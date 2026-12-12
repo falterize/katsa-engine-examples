@@ -4,7 +4,7 @@ local Preview = {}
 
 function Preview.create(scene, frame, name)
     local root = scene.root:find('World3D/World2D'):create('World3D', { name = name }, frame)
-    local world = root._world
+    local world = root
     local environment = world.environment
     environment.sky.enabled = false
     environment.shadows.enabled = false

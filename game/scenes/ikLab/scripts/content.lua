@@ -17,7 +17,7 @@ end
 function Lab.new(scene)
     local IK = require('source.engine.plugins').require('ik')
     local self = setmetatable({ scene = scene, time = 0, armType = 1 }, Lab)
-    local world = scene.world
+    local world = scene.root:find({ className = 'World3D' })
     world.environment.debug.gizmos.enabled = false
     world.environment.fog.enabled = false
     world.environment.sky.enabled = false

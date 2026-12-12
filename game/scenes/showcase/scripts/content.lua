@@ -30,7 +30,7 @@ function Showcase.new(scene, captureFps)
     self.captureStep = captureFps and 1 / captureFps
     -- Nothing here is steered by the player: no joystick.
     scene.controls.joystick.blocked = true
-    local world = scene.world
+    local world = scene.root:find({ className = 'World3D' })
     local environment = world.environment
     environment.debug.gizmos.enabled = false
     environment.sky.enabled = false

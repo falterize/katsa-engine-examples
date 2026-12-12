@@ -22,7 +22,7 @@ function FlyingAudio.build(self, scene)
         maxDistance = 260,
         stereoWidth = 14,
     })
-    self.board = UI.newBillboard(scene.world, {
+    self.board = scene.root:find({ className = 'World3D' }):create('BillboardUI', {
         name = 'EmitterInfo',
         attachment = self.emitter,
         position = { 0, 20, 0 },

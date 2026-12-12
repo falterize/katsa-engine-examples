@@ -6,7 +6,7 @@ Lab.__index = Lab
 function Lab.new(scene)
     local self = setmetatable({ scene = scene, moving = false, time = 0 }, Lab)
     local world3D = scene.root:find({ className = 'World3D' })
-    local world, environment = scene.world, world3D.environment
+    local world, environment = scene.root:find({ className = 'World3D' }), world3D.environment
     scene.camera.position, scene.camera.rotation = { 0, 25, -90 }, { 0, 0, 0 }
     environment.debug.gizmos.enabled, environment.fog.enabled = false, false
     require('scene.scripts.lighting.directional').create(world).enabled, environment.shadows.enabled =

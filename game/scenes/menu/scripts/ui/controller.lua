@@ -17,7 +17,7 @@ function Menu:load()
     local scene = self.scene
     self.settings = self.package.settings
     self.resources = scene.resources
-    self.root, self.world, self._ui, self.input = scene.root, scene.world, scene._ui, scene.input
+    self.root, self.world, self._ui, self.input = scene.root, scene.root:find({ className = 'World3D' }), scene._ui, scene.input
     self._ui.content.name = 'Menu'
     scene:onResize(function(width, height)
         self:resize(width, height)

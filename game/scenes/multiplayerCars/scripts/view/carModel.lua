@@ -236,7 +236,7 @@ end
 -- Builds the car under `root`. Returns { wheels = { pivot x4 }, parts = { part ... },
 -- paint = { Mesh3D ... } } where a dentable part is { name, object, geometry, rest, box }.
 function CarModel.create(scene, root, netId, color)
-    local world = scene.world
+    local world = scene.root:find({ className = 'World3D' })
     local asset = Models.load(CarModel.PATH, scene.resources)
     local result = { wheels = {}, parts = {}, paint = {}, wheelGeometry = {} }
     local pivots = {}

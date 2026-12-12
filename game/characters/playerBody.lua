@@ -32,7 +32,7 @@ function Builder.create(scene)
         registry:add('Outlined')
     end
     local model = Models.load('assets/models/characters/player.glb', scene.resources)
-    Models.instantiate(scene.world, model, {
+    Models.instantiate(scene.root:find({ className = 'World3D' }), model, {
         name = 'CharacterVisual',
         position = { 0, -1, 0 },
         rotation = { 0, 180, 0 },

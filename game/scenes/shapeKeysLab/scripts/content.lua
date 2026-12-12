@@ -9,7 +9,7 @@ Lab.__index = Lab
 
 function Lab.new(scene)
     local self = setmetatable({ scene = scene, time = 0, wave = false }, Lab)
-    local world = scene.world
+    local world = scene.root:find({ className = 'World3D' })
     world.environment.debug.gizmos.enabled = false
     world.environment.fog.enabled = false
     world.environment.ambient = { 90, 96, 110 }

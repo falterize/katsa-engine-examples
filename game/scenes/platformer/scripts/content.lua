@@ -7,7 +7,7 @@ Lab.__index = Lab
 
 function Lab.new(scene)
     local self = setmetatable({ scene = scene, collected = 0, velocity = {}, state = '' }, Lab)
-    local world = scene.world
+    local world = scene.root:find({ className = 'World3D' })
     scene:createPhysics3D({ unitsPerMeter = 20, interpolate = true })
     world.physics = scene.physics3D
     world.environment.debug.gizmos.enabled = false

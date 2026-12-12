@@ -14,7 +14,7 @@ function Interface.create(self)
             backgroundColor = { 0.03, 0.04, 0.06 },
         }, ui.content)
         local root = ui:create('World3D', { name = 'PreviewWorld' .. i }, frame)
-        local world = root._world
+        local world = root
         world.environment.sky.enabled = false
         world.environment.debug.gizmos.enabled = false
         world.environment.ambient = i == 1 and { 100, 130, 180 } or { 180, 100, 65 }

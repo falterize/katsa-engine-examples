@@ -35,8 +35,8 @@ function Examples.create(state, left)
         'Multiline input\nEnter adds a line; Ctrl+Enter submits.',
         true
     )
-    local world = scene.world
-    local board = require('source.engine.ui').newBillboard(world, {
+    local world = scene.root:find({ className = 'World3D' })
+    local board = world:create('BillboardUI', {
         name = 'TextBoxBillboard',
         position = { -28, 30, 50 },
         size = { 42, 25 },

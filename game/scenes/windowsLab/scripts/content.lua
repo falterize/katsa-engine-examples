@@ -73,7 +73,7 @@ Lab.SOLID = { 0.03, 0.04, 0.06, 1 }
 
 function Lab.new(scene)
     local self = setmetatable({ scene = scene, time = 0, windows = {} }, Lab)
-    local world = scene.world
+    local world = scene.root:find({ className = 'World3D' })
     world.environment.debug.gizmos.enabled = false
     scene.clearColor = Lab.TRANSPARENT
     katsa.window.setTransparent(true)

@@ -64,7 +64,7 @@ function PhysicsExample.build(self, scene)
         weight.physics,
         { anchor1 = { 0, 0, 0 }, anchor2 = { 0, 55, 0 } }
     )
-    local world = scene.world
+    local world = scene.root:find({ className = 'World3D' })
     local pivot = world:create(
         'Node3D',
         { name = 'PhysicsSupport', position = { -130, 0, 80 }, rotation = { 0, 0, 20 } }

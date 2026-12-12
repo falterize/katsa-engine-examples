@@ -10,7 +10,7 @@ function Demo.new(scene)
     local viewportWidth, viewportHeight = katsa.graphics.getDimensions()
     scene.camera.rotation = { viewportHeight > viewportWidth and 5 or -15, 0, 0 }
     scene.camera.drawDistance = 700
-    local world = scene.world
+    local world = scene.root:find({ className = 'World3D' })
     world.environment.ambient = { 170, 180, 195 }
     world.environment.debug.gizmos.enabled = false
     world.environment.fog.enabled = false

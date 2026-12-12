@@ -16,7 +16,7 @@ end
 
 function Level.create(scene)
     local world3D = scene.root:find({ className = 'World3D' })
-    local world, environment = scene.world, world3D.environment
+    local world, environment = scene.root:find({ className = 'World3D' }), world3D.environment
     environment.debug.gizmos.enabled = false
     environment.ambient = { 138, 150, 172 }
     environment.sky.enabled = true

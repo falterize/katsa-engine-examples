@@ -1,12 +1,11 @@
-local BillboardUI = require('source.engine.ui')
 
 local BillboardDemo = {}
 
 function BillboardDemo.build(scene)
-    local world = scene.world
+    local world = scene.root:find({ className = 'World3D' })
 
     local function panel(name, position, size, mode, onTop, color, title, subtitle)
-        local b = BillboardUI.newBillboard(world, {
+        local b = world:create('BillboardUI', {
             name = name,
             position = position,
             size = size,

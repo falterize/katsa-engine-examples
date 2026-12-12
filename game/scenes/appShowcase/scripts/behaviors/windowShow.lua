@@ -18,8 +18,8 @@ local PIXEL_STAGES = {
     { fraction = 1 / 8 },
     { fraction = 1 / 4 },
     { fraction = 1 / 2 },
-    { width = 256, height = 320, scaleMode = 'integer' },
-    { width = 256, height = 320, scaleMode = 'integer' },
+    { width = 256, height = 320, scaleMode = 'Integer' },
+    { width = 256, height = 320, scaleMode = 'Integer' },
     { fraction = 1 },
 }
 local STAGE_TIME = 0.55 -- seconds per stage (a stage makes a new canvas, so they are not continuous) -- seconds between two identity changes
@@ -175,10 +175,10 @@ function WindowShow.steps(show)
                     -- The layout keeps the size it has in the full window: the same screen is
                     -- drawn in fewer pixels (a coarser picture), not laid out afresh in a tiny area.
                     layoutScale = width / pixels.width,
-                    mode = 'viewport',
-                    aspect = 'keep',
-                    scaleMode = spec.scaleMode or 'fractional',
-                    filter = 'nearest',
+                    mode = 'Viewport',
+                    aspect = 'Keep',
+                    scaleMode = spec.scaleMode or 'Fractional',
+                    filter = 'Nearest',
                 })
             end,
             leave = function()
@@ -262,9 +262,9 @@ function WindowShow.clearContent()
     katsa.window.setContentScale({
         width = 0,
         height = 0,
-        mode = 'disabled',
-        aspect = 'keep',
-        scaleMode = 'fractional',
+        mode = 'Disabled',
+        aspect = 'Keep',
+        scaleMode = 'Fractional',
     })
 end
 

@@ -232,7 +232,7 @@ function Session:updateBotRoute()
     for netId, route in pairs(client.botRoutes) do
         if not client.cars[netId] and netId ~= 0 then
             client.botRoutes[netId], self.fedRoutes[netId] = nil, nil
-            Debug.setRoute(self.scene.world, 'bot' .. netId, nil)
+            Debug.setRoute(self.scene.root:find({ className = 'World3D' }), 'bot' .. netId, nil)
         elseif route ~= self.fedRoutes[netId] then
             self.fedRoutes[netId] = route
             local points = {}
@@ -240,7 +240,7 @@ function Session:updateBotRoute()
                 points[#points + 1] =
                     { route.points[index], route.points[index + 1], route.points[index + 2] }
             end
-            Debug.setRoute(self.scene.world, 'bot' .. netId, {
+            Debug.setRoute(self.scene.root:find({ className = 'World3D' }), 'bot' .. netId, {
                 points = points,
                 goal = { route.x, (route.y or 0) - 1.5, route.z },
                 goalColor = route.mode == 'chase' and { 1, 0.2, 0.2 } or { 0.2, 1, 0.4 },
@@ -335,7 +335,7 @@ function Session:startClient(address, port, name, adminToken)
         port = port,
         adminToken = adminToken,
         name = (name and name ~= '') and name or 'Player',
-        world = self.scene.world,
+        world = self.scene.root:find({ className = 'World3D' }),
         input = function()
             return self:input()
         end,
@@ -364,9 +364,9 @@ function Session:startClient(address, port, name, adminToken)
     client.onWalkerAdded = function(netId, model, owned)
         self:queueView('walker', netId, model)
         if owned then
-            self.walker = Walker.new(self.scene.world, model)
+            self.walker = Walker.new(self.scene.root:find({ className = 'World3D' }), model)
         elseif self.scene.root:find({ className = 'World3D' }).physics then
-            self.walkerProxies[netId] = WalkerProxy.new(self.scene.world, netId, model)
+            self.walkerProxies[netId] = WalkerProxy.new(self.scene.root:find({ className = 'World3D' }), netId, model)
         end
     end
     client.onWalkerRemoved = function(netId)
@@ -476,7 +476,7 @@ function Session:hostHere(name, port, collisions)
     local ok, problem = pcall(function()
         -- The server runs in this process with a physics world of its own; the hosting player
         -- joins it over the loopback like everybody else and is its admin (the first client).
-        self.server = ServerHost.new(self.scene.world.resources, {
+        self.server = ServerHost.new(self.scene.resources, {
             port = port,
             name = (name or 'Player') .. "'s game",
             hostsPlayer = true,

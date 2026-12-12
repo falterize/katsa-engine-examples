@@ -24,7 +24,7 @@ function ServerHost.new(resources, options)
     })
     local root = RootNode.create(world)
     Plugins.activate(world, { 'pathfinding' })
-    Statics.build({ world = world })
+    Statics.build(world)
     local settings = {}
     for key, value in pairs(options) do
         settings[key] = value

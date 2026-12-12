@@ -63,7 +63,7 @@ end
 -- options: name, position (feet), color, speed, plus any NavAgent3D property (navMap,
 -- areaCosts, actionCosts, ...).
 function Walker.new(scene, options, others)
-    local world = scene.world
+    local world = scene.root:find({ className = 'World3D' })
     local height, radius = Walker.HEIGHT, Walker.RADIUS
     local feet = options.position
     local speed = options.speed or 5

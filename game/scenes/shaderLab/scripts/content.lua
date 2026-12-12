@@ -53,7 +53,7 @@ function Lab:sync()
     self.buttons.Pixel3D.text = '3D pixel UV: ' .. (self.pixel3D.enabled and 'ON' or 'OFF')
     self.buttons.Snap3D.text = '3D vertex snap: ' .. (self.snap.enabled and 'ON' or 'OFF')
     -- A sky shader needs the sky pass; a fog shader needs the volumetric fog pass.
-    local environment = self.preview._world.environment
+    local environment = self.preview.environment
     environment.sky.enabled = self.sky.enabled
     environment.fog.enabled, environment.fog.volumetric =
         self.fogShader.enabled, self.fogShader.enabled

@@ -17,7 +17,7 @@ function Builder.create(scene)
     end
     local ok, result = pcall(function()
         local model = Models.load(Builder.PATH, scene.resources)
-        return Models.instantiate(scene.world, model, {
+        return Models.instantiate(scene.root:find({ className = 'World3D' }), model, {
             name = 'Destare',
             position = { 3, 0, -3 },
             rotation = { 0, 180, 0 },

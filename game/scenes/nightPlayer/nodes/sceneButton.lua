@@ -1,17 +1,20 @@
-local SceneButton = { base = 'Mesh3D' }
+local SceneButton = { base = 'Body3D' }
 
 function SceneButton.initialize(self)
-    self.color = self.color or { 0.95, 0.3, 0.2 }
+    self.bodyType = 'Static'
+    self.friction = 0.8
 end
 
-function SceneButton:bindPhysics(physics, player, manager, factory, zone)
+-- A button is a static Body3D with a Collider3D and the visible Mesh3D as children.
+function SceneButton:bindPhysics(player, manager, factory, zone)
+    self:create('Collider3D', { shape = 'Box', size = self.size })
+    self:create('Mesh3D', { name = 'ButtonMesh', size = self.size, color = { 0.95, 0.3, 0.2 } })
     self:connect('contactBegin', function(other)
         if not self.activated and other and other == player then
             self.activated = true
             manager:requestSwitch(factory, zone)
         end
     end)
-    physics:addBody(self, { type = 'Static', friction = 0.8 })
 end
 
 function SceneButton.register(world)

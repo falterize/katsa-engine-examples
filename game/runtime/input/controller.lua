@@ -246,9 +246,9 @@ function Controller:update(input, dt)
                     end
                 end
                 local detectors = not covered
-                        and scene.world
+                        and scene.root:find({ className = 'World3D' })
                         and require('source.engine.world.simulation.picking').detectors(
-                            scene.world,
+                            scene.root:find({ className = 'World3D' }),
                             camera,
                             cx,
                             cy

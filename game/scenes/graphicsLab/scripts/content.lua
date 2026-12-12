@@ -4,7 +4,7 @@ Lab.__index = Lab
 
 function Lab.new(scene)
     local self = setmetatable({ scene = scene }, Lab)
-    local w = scene.world
+    local w = scene.root:find({ className = 'World3D' })
     scene:createPhysics3D({ unitsPerMeter = 20, interpolate = true })
     scene.camera.position = { 0, 80, -165 }
     scene.camera.rotation = { -12, 0, 0 }
@@ -12,8 +12,8 @@ function Lab.new(scene)
     local e = w.environment
     e.debug.gizmos.enabled = false
     e.sky.enabled = true
-    require('scene.scripts.lighting.directional').create(scene.world).enabled = true
-    require('scene.scripts.lighting.directional').create(scene.world).brightness = 1.6
+    require('scene.scripts.lighting.directional').create(scene.root:find({ className = 'World3D' })).enabled = true
+    require('scene.scripts.lighting.directional').create(scene.root:find({ className = 'World3D' })).brightness = 1.6
     e.ambient = { 30, 36, 50 }
     e.exposure = 1.2
     e.fog.enabled = true

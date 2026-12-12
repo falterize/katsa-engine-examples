@@ -11,7 +11,7 @@ function Demo.new(scene)
     scene.camera.position = { 0, 22, -75 }
     scene.camera.rotation = { -5, 0, 0 }
     scene.camera.drawDistance = 500
-    local world = scene.world
+    local world = scene.root:find({ className = 'World3D' })
     world.environment.fog.enabled = false
     world.environment.debug.gizmos.enabled = false
     world.environment.ambient = { 150, 160, 175 }

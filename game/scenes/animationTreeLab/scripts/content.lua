@@ -10,7 +10,7 @@ local CHARACTER = 'assets/models/characters/player.glb'
 
 function Lab.new(scene, context)
     local self = setmetatable({ scene = scene, airTime = 0 }, Lab)
-    local world = scene.world
+    local world = scene.root:find({ className = 'World3D' })
     world.environment.debug.gizmos.enabled = false
     world.environment.fog.enabled = false
     world.environment.ambient = { 150, 165, 185 }

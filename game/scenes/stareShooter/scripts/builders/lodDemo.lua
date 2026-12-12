@@ -100,7 +100,7 @@ function LodDemo:setReach(reach)
 end
 
 function LodDemo.create(scene)
-    local world = scene.world
+    local world = scene.root:find({ className = 'World3D' })
     local crowns = crownGeometries(scene)
     local folder = world:create('Node3D', { name = 'LodDemo' })
     -- The start ground is only 20 m wide; this strip carries the trees further out.

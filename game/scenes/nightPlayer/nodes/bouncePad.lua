@@ -1,5 +1,5 @@
 local BouncePad = {
-    base = 'Mesh3D',
+    base = 'Body3D',
     properties = {
         launchSpeed = { hint = 'Upward launch speed in world units per second.', min = 0 },
     },
@@ -11,16 +11,20 @@ function BouncePad.initialize(self)
     self:onDestroy(function()
         self.pendingLaunch = nil
     end)
-    self.color = self.color or { 0.2, 0.85, 0.4 }
+    self.bodyType = 'Static'
+    self.friction = 0.7
+    self.restitution = 0
 end
 
-function BouncePad:bindPhysics(physics, player)
+-- A pad is a static Body3D with a Collider3D and the visible Mesh3D as children.
+function BouncePad:bindPhysics(player)
+    self:create('Collider3D', { shape = 'Box', size = self.size })
+    self:create('Mesh3D', { name = 'PadMesh', size = self.size, color = { 0.2, 0.85, 0.4 } })
     self:connect('contactBegin', function(other)
         if self.enabled and other and other == player then
             self.pendingLaunch = other
         end
     end)
-    physics:addBody(self, { type = 'Static', friction = 0.7, restitution = 0 })
 end
 
 function BouncePad:update(dt)

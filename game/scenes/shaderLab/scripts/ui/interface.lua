@@ -79,7 +79,7 @@ function Interface.create(self)
     self.original = Preview.create(scene, self.clean, 'OriginalWorld')
     self.preview, self.cube = Preview.create(scene, self.viewport, 'ProcessedWorld')
     self.previewCube = self.cube
-    local world = self.preview._world
+    local world = self.preview
     world.shaderLayers:add('Static', 10)
     world.shaderLayers:add('Pixel', 20)
     world.shaderLayers:setInteracts('Pixel', 'Default3D', false)

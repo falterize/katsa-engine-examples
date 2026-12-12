@@ -14,7 +14,7 @@ function Nodes.build(self, scene)
         color = { 0.3, 1, 0.6 },
     }, self.pivot)
     self.socket = self.satellite:attachment({ name = 'LabelSocket', position = { 0, 20, 0 } })
-    local board = UI.newBillboard(scene.world, {
+    local board = scene.root:find({ className = 'World3D' }):create('BillboardUI', {
         name = 'NestedAttachment',
         attachment = self.socket,
         position = { 0, 0, 0 },

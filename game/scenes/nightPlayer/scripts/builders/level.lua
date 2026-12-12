@@ -95,7 +95,7 @@ function NightPlayer.build(self, scene)
         size = { 50, 6, 50 },
         launchSpeed = 160,
     })
-    self.trampoline:bindPhysics(scene.physics3D, self.player)
+    self.trampoline:bindPhysics(self.player)
     self.trampoline:setProcess(true)
     self.portalButton = world3D:create('SceneButton', {
         name = 'SceneButton',
@@ -103,7 +103,6 @@ function NightPlayer.build(self, scene)
         size = { 35, 6, 35 },
     })
     self.portalButton:bindPhysics(
-        scene.physics3D,
         self.player,
         scene.manager,
         require('game.runtime.application').new,
@@ -113,7 +112,7 @@ function NightPlayer.build(self, scene)
         { self.trampoline, 'TRAMPOLINE' },
         { self.portalButton, 'TOUCH: PHYSICS LAB' },
     }) do
-        local label = UI.newBillboard(scene.world, {
+        local label = scene.root:find({ className = 'World3D' }):create('BillboardUI', {
             name = data[2],
             adornee = data[1],
             position = { 0, 20, 0 },

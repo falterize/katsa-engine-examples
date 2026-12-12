@@ -51,7 +51,7 @@ local function createVisual(world, piece, parent)
 end
 
 function ArenaView.build(scene)
-    local world = scene.world
+    local world = scene.root:find({ className = 'World3D' })
     -- The StareShooter look: panorama sky, soft sun with cascaded shadows and light haze.
     local environment = world.environment
     environment.debug.gizmos.enabled = false
@@ -68,7 +68,7 @@ function ArenaView.build(scene)
     shadows.enabled, shadows.resolution, shadows.distance = true, 1024, 60
     shadows.fadeDistance, shadows.near = 12, 0.05
     shadows.bias, shadows.normalBias = 0.001, 0.015
-    Statics.build(scene, createVisual)
+    Statics.build(world, createVisual)
     world:create('DirectionalLight3D', {
         name = 'Sun',
         direction = { 0.5, -0.75, -0.43301266 },
