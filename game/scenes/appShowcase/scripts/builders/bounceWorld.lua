@@ -54,7 +54,7 @@ function Bounce.create(scene)
         setmetatable({ scene = scene, ui = ui, bounds = {}, items = {}, watch = 0 }, Bounce)
     self.camera = ui:create('Camera2D', { name = 'BounceCamera', position = { 0, 0 }, zoom = 1 })
     self.physics = scene:createPhysics2D({
-        units = 64,
+        unitsPerMeter = 64,
         gravity = { 0, GRAVITY },
         fixedDelta = 1 / 60,
     })

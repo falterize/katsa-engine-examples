@@ -5,7 +5,7 @@ function Content.create(scene)
         :find('World3D/World2D')
         :create('Camera2D', { name = 'Camera2D', position = { 640, -360 }, zoom = 1 })
     local physics = scene:createPhysics2D({
-        units = 64,
+        unitsPerMeter = 64,
         gravity = { 0, -627.84 },
         fixedDelta = 1 / 60,
         debug = true,
