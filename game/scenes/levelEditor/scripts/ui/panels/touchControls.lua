@@ -6,9 +6,9 @@ require('game.runtime.input.virtualJoystick')
 -- (selected control: Smaller / Larger), then the layout is saved with the other preferences.
 -- A finger that lands on a control belongs to it (Input:press asks us first); other fingers act as
 -- the mouse (input/pointer.lua).
-local Kit = require('../support.kit')
-local Layout = require('../support.touchLayout')
-local Pointer = require('../../input.pointer')
+local Kit = require('scene.scripts.ui.support.kit')
+local Layout = require('scene.scripts.ui.support.touchLayout')
+local Pointer = require('scene.scripts.input.pointer')
 
 local Panel = {}
 Panel.__index = Panel

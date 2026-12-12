@@ -1,6 +1,6 @@
 -- Breaking, placing and picking blocks along the view ray, plus the black selection outline.
 local Geometry = require('source.engine.graphics.geometry.primitives')
-local Raycast = require('../world.raycast')
+local Raycast = require('scene.scripts.world.raycast')
 
 local Interaction = {}
 Interaction.__index = Interaction

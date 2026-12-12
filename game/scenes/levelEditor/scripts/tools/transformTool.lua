@@ -2,14 +2,14 @@
 -- (core/gizmoMath), drags them (core/snap math) and records one undo step per drag.
 -- Assumption: the parents of edited nodes only translate (no rotation or scale), which holds
 -- for the Level and for groups made by the editor; the gizmo is placed with the parent's offset.
-local Pointer = require('../input.pointer')
+local Pointer = require('scene.scripts.input.pointer')
 local Affine = require('source.engine.math.affine')
-local Gizmo = require('../view.gizmo')
-local GizmoMath = require('../core.gizmoMath')
+local Gizmo = require('scene.scripts.view.gizmo')
+local GizmoMath = require('scene.scripts.core.gizmoMath')
 local M = require('source.engine.math.math3d')
 local Picking = require('source.engine.world.simulation.picking')
-local Snap = require('../core.snap')
-local TreeModel = require('../core.treeModel')
+local Snap = require('scene.scripts.core.snap')
+local TreeModel = require('scene.scripts.core.treeModel')
 
 local Tool = {}
 Tool.__index = Tool

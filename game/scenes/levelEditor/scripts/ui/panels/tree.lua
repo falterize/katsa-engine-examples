@@ -4,12 +4,12 @@
 -- drag a row onto another row to move it inside (middle of the row) or before/after it (upper or
 -- lower quarter); a line or a frame shows where it will land. Rows are rebuilt only when the tree
 -- or the selection changed.
-local Pointer = require('../../input.pointer')
-local Flow = require('../support.flow')
-local Icons = require('../widgets.icons')
-local Kit = require('../support.kit')
-local Menus = require('../support.menus')
-local TreeModel = require('../../core.treeModel')
+local Pointer = require('scene.scripts.input.pointer')
+local Flow = require('scene.scripts.ui.support.flow')
+local Icons = require('scene.scripts.ui.widgets.icons')
+local Kit = require('scene.scripts.ui.support.kit')
+local Menus = require('scene.scripts.ui.support.menus')
+local TreeModel = require('scene.scripts.core.treeModel')
 
 local Tree = {}
 Tree.__index = Tree

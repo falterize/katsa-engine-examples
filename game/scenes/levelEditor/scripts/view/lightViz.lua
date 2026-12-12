@@ -6,7 +6,7 @@
 -- lives outside the level, so it is never saved, copied or undone. The shapes are built in world
 -- space from the engine's own spot direction formula (graphics/debug/gizmos.lua) and rebuilt only
 -- when range, radius, rotation or colour change.
-local Assign = require('../core.assign')
+local Assign = require('scene.scripts.core.assign')
 local Builder = require('./meshBuilder')
 local Geometry = require('source.engine.graphics.geometry.primitives')
 
@@ -18,7 +18,7 @@ LightViz.__index = LightViz
 local TYPES = { PointLight3D = true, SpotLight3D = true, DirectionalLight3D = true }
 local HALF = 0.01 -- half width of the thin reach lines (world units)
 local MARK = 0.008 -- half width of the direction line (drawn at the icon's scale)
-local Icons = require('../ui.widgets.icons')
+local Icons = require('scene.scripts.ui.widgets.icons')
 
 function LightViz.isLight(node)
     return node ~= nil and TYPES[node.className] == true

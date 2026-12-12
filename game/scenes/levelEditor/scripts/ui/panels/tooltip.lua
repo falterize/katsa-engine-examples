@@ -2,8 +2,8 @@
 -- the pointer rests on a registered widget for a moment a small window with the text appears next
 -- to it and follows nothing: it hides when the pointer leaves, a press happens or a pop-up opens.
 -- Destroyed widgets are dropped from the registry on the way.
-local Pointer = require('../../input.pointer')
-local Kit = require('../support.kit')
+local Pointer = require('scene.scripts.input.pointer')
+local Kit = require('scene.scripts.ui.support.kit')
 
 local Tooltip = {}
 Tooltip.__index = Tooltip

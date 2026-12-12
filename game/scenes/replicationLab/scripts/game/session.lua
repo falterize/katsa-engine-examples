@@ -1,5 +1,5 @@
 local Net = require('source.engine.net')
-local AvatarEntity = require('../shared.avatarEntity')
+local AvatarEntity = require('scene.scripts.shared.avatarEntity')
 
 -- The client side of the lab: the connection, the replicated nodes and the three things a player
 -- can do over the network (move, chat, be teleported). Everything else the screen shows is

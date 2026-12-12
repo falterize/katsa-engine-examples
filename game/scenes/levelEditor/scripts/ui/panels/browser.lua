@@ -3,13 +3,13 @@
 -- and "Project assets" (shared by all levels, read-only: use in place or copy into the level).
 -- Locations: recent files, the autosave and saved locations. Objects are created from the Create
 -- menu (Shift+A, the + button).
-local Pointer = require('../../input.pointer')
-local AssetStore = require('../../io.assetStore')
-local Importer = require('../../core.importer')
-local Menus = require('../support.menus')
-local Kit = require('../support.kit')
-local LevelFiles = require('../../io.levelFiles')
-local LocationIO = require('../../io.locationIO')
+local Pointer = require('scene.scripts.input.pointer')
+local AssetStore = require('scene.scripts.io.assetStore')
+local Importer = require('scene.scripts.core.importer')
+local Menus = require('scene.scripts.ui.support.menus')
+local Kit = require('scene.scripts.ui.support.kit')
+local LevelFiles = require('scene.scripts.io.levelFiles')
+local LocationIO = require('scene.scripts.io.locationIO')
 local Models = require('source.engine.import.models')
 
 local Browser = {}

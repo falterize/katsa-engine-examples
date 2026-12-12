@@ -2,9 +2,9 @@
 -- blends and jump counter (the same weighting as the source scene's animation controller).
 local Models = require('source.engine.import.models')
 local Math = require('./math')
-local WalkerEntity = require('../shared.walkerEntity')
-local Rider = require('../view.rider')
-local HeadStatus = require('../view.headStatus')
+local WalkerEntity = require('scene.scripts.shared.walkerEntity')
+local Rider = require('scene.scripts.view.rider')
+local HeadStatus = require('scene.scripts.view.headStatus')
 
 local WalkerView = {}
 WalkerView.__index = WalkerView

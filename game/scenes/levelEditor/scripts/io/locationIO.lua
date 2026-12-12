@@ -5,7 +5,7 @@ local Clone = require('source.engine.nodes.core.clone')
 local AssetStore = require('./assetStore')
 local Format = require('./locationFormat')
 local LuaText = require('./luaText')
-local NodeData = require('../core.nodeData')
+local NodeData = require('scene.scripts.core.nodeData')
 local PackagePaths = require('./packagePaths')
 local Recent = require('./recent')
 

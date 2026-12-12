@@ -1,7 +1,7 @@
 -- Builds the visible arena: a ground mesh that follows Arena.ground, walls, pillars and lights.
 local Geometry = require('source.engine.graphics.geometry.primitives')
-local Arena = require('../shared.arena')
-local Statics = require('../shared.arenaStatics')
+local Arena = require('scene.scripts.shared.arena')
+local Statics = require('scene.scripts.shared.arenaStatics')
 
 local ArenaView = {}
 

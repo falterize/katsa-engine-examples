@@ -3,12 +3,12 @@
 -- `on` tag while active. Items wrap onto more rows when the window is narrow (Flow), so no
 -- button ever leaves the screen. Every button has a hover description (panels/tooltip) and a hint
 -- in the status bar.
-local Pointer = require('../../input.pointer')
-local Flow = require('../support.flow')
-local Icons = require('../widgets.icons')
-local Kit = require('../support.kit')
-local Importer = require('../../core.importer')
-local Menus = require('../support.menus')
+local Pointer = require('scene.scripts.input.pointer')
+local Flow = require('scene.scripts.ui.support.flow')
+local Icons = require('scene.scripts.ui.widgets.icons')
+local Kit = require('scene.scripts.ui.support.kit')
+local Importer = require('scene.scripts.core.importer')
+local Menus = require('scene.scripts.ui.support.menus')
 
 local Toolbar = {}
 Toolbar.__index = Toolbar

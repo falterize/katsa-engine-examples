@@ -1,7 +1,7 @@
 -- A passenger's body on a car: the walker view's root becomes a child of the car's root, so it rides
 -- along with the car's pose, and a Ramp moves it from where it stood to its seat (boarding) or the
 -- other way (leaving). Seat positions come from game/seats.lua.
-local Seats = require('../game.seats')
+local Seats = require('scene.scripts.game.seats')
 local Sequence = require('source.engine.animation.clips.sequence')
 
 local Rider = {}

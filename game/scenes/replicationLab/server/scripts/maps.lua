@@ -1,4 +1,4 @@
-local Arena = require('../../scripts.shared.arena')
+local Arena = require('scene.scripts.shared.arena')
 
 -- The maps a round can be played on. Each is a prefab scene (assets/prefabs/maps/<name>) that
 -- builds boxes marked with the `Solid` attribute (each client gives them physics,

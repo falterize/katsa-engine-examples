@@ -1,8 +1,8 @@
 -- The menu bar: File, Edit, Create, View, Settings. A click opens the list (panels/popup) under
 -- the title; while one is open, hovering another title switches to it.
-local Pointer = require('../../input.pointer')
-local Kit = require('../support.kit')
-local Menus = require('../support.menus')
+local Pointer = require('scene.scripts.input.pointer')
+local Kit = require('scene.scripts.ui.support.kit')
+local Menus = require('scene.scripts.ui.support.menus')
 
 local Menubar = {}
 Menubar.__index = Menubar

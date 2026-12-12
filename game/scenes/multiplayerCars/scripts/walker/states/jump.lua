@@ -1,4 +1,4 @@
-local Locomotion = require('../locomotion')
+local Locomotion = require('scene.scripts.walker.locomotion')
 
 local Jump = {}
 

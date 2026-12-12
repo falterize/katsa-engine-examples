@@ -2,10 +2,10 @@
 -- right-click menu. Items: { label, run, shortcut, checked, enabled } | { separator = true } |
 -- { heading = text }. Long lists scroll; `search = true` adds a filter field (Enter runs the
 -- first match). A click anywhere outside, or Esc, closes it.
-local Pointer = require('../../input.pointer')
+local Pointer = require('scene.scripts.input.pointer')
 local Focus = require('source.engine.ui.widgets.textFocus')
-local Icons = require('../widgets.icons')
-local Kit = require('../support.kit')
+local Icons = require('scene.scripts.ui.widgets.icons')
+local Kit = require('scene.scripts.ui.support.kit')
 
 local Popup = {}
 Popup.__index = Popup

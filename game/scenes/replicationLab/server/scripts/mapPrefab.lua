@@ -7,7 +7,8 @@ function MapPrefab.define(spec)
 
     function Prefab.build(scene)
         for index, box in ipairs(spec.boxes) do
-            scene.world
+            scene.root
+                :find({ className = 'World3D' })
                 :create('Mesh3D', {
                     name = 'Part' .. index,
                     position = { box[1], box[2], box[3] },

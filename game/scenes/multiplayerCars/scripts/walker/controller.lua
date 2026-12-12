@@ -3,8 +3,8 @@
 -- car. The replicated model (pose, state and animation blends) is refreshed every step.
 local StateMachine = require('source.engine.core.util.stateMachine')
 local Math = require('./math')
-local WalkerEntity = require('../shared.walkerEntity')
-local Arena = require('../shared.arena')
+local WalkerEntity = require('scene.scripts.shared.walkerEntity')
+local Arena = require('scene.scripts.shared.arena')
 local StepValue = require('source.engine.animation.values.stepValue')
 
 local Walker = {}

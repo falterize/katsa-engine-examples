@@ -2,12 +2,12 @@
 -- its items fresh each time it opens, so check marks, the recent list and enabled states are
 -- current. An item is { label, run, shortcut, checked, enabled } or { separator = true } or
 -- { heading = text }.
-local AssetStore = require('../../io.assetStore')
-local Catalog = require('../../builders.catalog')
+local AssetStore = require('scene.scripts.io.assetStore')
+local Catalog = require('scene.scripts.builders.catalog')
 local Models = require('source.engine.import.models')
 local Shortcut = require('./shortcut')
-local Importer = require('../../core.importer')
-local LevelFiles = require('../../io.levelFiles')
+local Importer = require('scene.scripts.core.importer')
+local LevelFiles = require('scene.scripts.io.levelFiles')
 
 local Menus = {}
 

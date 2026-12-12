@@ -2,7 +2,7 @@
 -- defaults, a merge that keeps only known keys of the right type, and the text form.
 -- Pure Lua; the file itself is written by the scene.
 local LuaText = require('./luaText')
-local TouchLayout = require('../ui.support.touchLayout')
+local TouchLayout = require('scene.scripts.ui.support.touchLayout')
 
 local Settings = {}
 

@@ -1,7 +1,7 @@
 -- On-screen notifications (like the Unity editor's): a short card in the top-right corner of the
 -- window for every message and error, fading after a few seconds. The same lines also go to the
 -- Console tab of the bottom dock, so nothing is lost once a card is gone.
-local Kit = require('../support.kit')
+local Kit = require('scene.scripts.ui.support.kit')
 
 local Toasts = {}
 Toasts.__index = Toasts

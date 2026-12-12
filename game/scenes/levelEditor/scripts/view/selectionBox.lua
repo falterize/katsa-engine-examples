@@ -1,6 +1,6 @@
 -- The selection outline: twelve thin bars around a unit cube, placed over the primary selected
 -- node every frame. One mesh, no per-frame allocation except the transform tables.
-local Assign = require('../core.assign')
+local Assign = require('scene.scripts.core.assign')
 local Affine = require('source.engine.math.affine')
 local Geometry = require('source.engine.graphics.geometry.primitives')
 

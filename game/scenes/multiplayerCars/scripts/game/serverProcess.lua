@@ -6,7 +6,7 @@
 --   server:release() -- when the game closes: ends the process if it is still running
 --
 -- The server stops itself when its host (the client presenting `server.token`) leaves.
-local Dedicated = require('../../server.scripts.dedicated')
+local Dedicated = require('scene.server.scripts.dedicated')
 
 local ServerProcess = {}
 ServerProcess.__index = ServerProcess

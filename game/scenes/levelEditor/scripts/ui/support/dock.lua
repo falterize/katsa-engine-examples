@@ -1,6 +1,6 @@
 -- Places the editor frames from the pure Layout rectangles and runs the three splitters. The
 -- frames are only touched when the window, a splitter or the toolbar height changed.
-local Pointer = require('../../input.pointer')
+local Pointer = require('scene.scripts.input.pointer')
 local Layout = require('./layout')
 
 local Dock = {}

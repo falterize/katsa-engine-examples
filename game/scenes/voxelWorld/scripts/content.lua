@@ -1,6 +1,6 @@
 -- Voxel world scene: a chunked block world (terrain and meshes built by Actor workers) with a
 -- creative-mode player: walk, jump, fly, break and place blocks, nine-slot hotbar.
-local Blocks = require('../assets.worker.blocks')
+local Blocks = require('scene.assets.worker.blocks')
 local Hotbar = require('./player.hotbar')
 local Input = require('./player.input')
 local Interaction = require('./player.interaction')

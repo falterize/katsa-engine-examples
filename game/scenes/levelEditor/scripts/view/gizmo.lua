@@ -2,7 +2,7 @@
 -- arrows with end cubes and a centre cube (Scale). The meshes are built once in unit size; each
 -- frame the root only moves, turns and scales so the gizmo keeps a constant size on screen.
 -- Hit testing is geometric (core/gizmoMath), not mesh picking.
-local Assign = require('../core.assign')
+local Assign = require('scene.scripts.core.assign')
 local Builder = require('./meshBuilder')
 local Geometry = require('source.engine.graphics.geometry.primitives')
 

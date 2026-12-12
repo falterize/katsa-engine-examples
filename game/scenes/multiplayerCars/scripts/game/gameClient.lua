@@ -1,9 +1,9 @@
 -- Client side of the car game: connection, replicated cars, seats, dents and the nitro ad flow.
 local Net = require('source.engine.net')
 local Plugins = require('source.engine.plugins')
-local CarEntity = require('../shared.carEntity')
-local PhysicsCar = require('../shared.physicsCar')
-local WalkerEntity = require('../shared.walkerEntity')
+local CarEntity = require('scene.scripts.shared.carEntity')
+local PhysicsCar = require('scene.scripts.shared.physicsCar')
+local WalkerEntity = require('scene.scripts.shared.walkerEntity')
 
 local GameClient = {}
 GameClient.__index = GameClient

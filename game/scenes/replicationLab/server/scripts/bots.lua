@@ -1,4 +1,4 @@
-local Arena = require('../../scripts.shared.arena')
+local Arena = require('scene.scripts.shared.arena')
 
 -- Server-owned avatars that wander and chase coins, so the lab has company when played alone.
 -- A bot is an Avatar entity without an owning player: the server moves it.

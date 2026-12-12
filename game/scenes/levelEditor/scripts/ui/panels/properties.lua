@@ -5,9 +5,9 @@
 -- step). The panel rebuilds when the selection changes or after an edit, never every frame.
 local Properties = require('source.engine.editor.inspectors.properties')
 local Schema = require('source.engine.editor.inspectors.schema')
-local Groups = require('../support.propertyGroups')
-local Kit = require('../support.kit')
-local UiText = require('../../core.uiText')
+local Groups = require('scene.scripts.ui.support.propertyGroups')
+local Kit = require('scene.scripts.ui.support.kit')
+local UiText = require('scene.scripts.core.uiText')
 
 local Panel = {}
 Panel.__index = Panel

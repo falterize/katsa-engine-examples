@@ -1,5 +1,5 @@
 local ipairs = require('source.engine.math.array').ipairs
-local Samples = require('../catalog.samples')
+local Samples = require('scene.scripts.catalog.samples')
 
 local Scene = {}
 Scene.__index = Scene

@@ -7,12 +7,12 @@
 -- server-side verification, and refills are rate limited either way.
 local Net = require('source.engine.net')
 local Plugins = require('source.engine.plugins')
-local CarEntity = require('../../scripts.shared.carEntity')
-local Arena = require('../../scripts.shared.arena')
+local CarEntity = require('scene.scripts.shared.carEntity')
+local Arena = require('scene.scripts.shared.arena')
 local Bot = require('./bot')
 local VoiceRelay = require('./voiceRelay')
-local PhysicsCar = require('../../scripts.shared.physicsCar')
-local WalkerEntity = require('../../scripts.shared.walkerEntity')
+local PhysicsCar = require('scene.scripts.shared.physicsCar')
+local WalkerEntity = require('scene.scripts.shared.walkerEntity')
 
 local GameServer = {}
 GameServer.__index = GameServer

@@ -1,4 +1,4 @@
-local Arena = require('../../scripts.shared.arena')
+local Arena = require('scene.scripts.shared.arena')
 
 -- The round system. One replicated `Round` node carries the state as attributes (State, Timer,
 -- Message); the coins of a round are replicated nodes the server creates and destroys. Clients

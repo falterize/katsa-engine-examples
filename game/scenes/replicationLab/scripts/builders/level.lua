@@ -1,4 +1,4 @@
-local Arena = require('../../scripts.shared.arena')
+local Arena = require('scene.scripts.shared.arena')
 
 -- The client's own world: light, sky, the ground and the two areas. These are local scenery; every
 -- game object (Round, Players, Coins, Platform) comes from the server.

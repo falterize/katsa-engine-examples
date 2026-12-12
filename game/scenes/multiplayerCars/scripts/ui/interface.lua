@@ -1,6 +1,6 @@
 -- Interface of the scene: the start menu (host, LAN list, join) and the in-game HUD.
 -- Start screen: host a game, pick a server from the LAN list or type an address.
-local PhysicsCar = require('../shared.physicsCar')
+local PhysicsCar = require('scene.scripts.shared.physicsCar')
 
 local Menu = {}
 Menu.__index = Menu
