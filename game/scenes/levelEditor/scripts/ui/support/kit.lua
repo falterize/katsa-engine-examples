@@ -55,7 +55,7 @@ end
 
 function Kit.label(ui, parent, text, props, ...)
     props = props or {}
-    props.text, props.align = text, props.align or 'left'
+    props.text, props.align = text, props.align or 'Left'
     props.fontSize, props.interactable = props.fontSize or 13, false
     return Kit.make(ui, 'Label', props, parent, ...)
 end

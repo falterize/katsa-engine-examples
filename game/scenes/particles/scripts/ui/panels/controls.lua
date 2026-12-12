@@ -34,7 +34,7 @@ function Controls.build(lab)
         position = { 0, 8, 0, 6 },
         size = { 1, -16, 0, 58 },
         fontSize = 12,
-        align = 'left',
+        align = 'Left',
         text = 'Particle counters',
     }, lab.panel)
     lab.controlsBody = ui:scroll({
@@ -92,7 +92,7 @@ function Controls.build(lab)
             size = { 1, -10, 0, 20 },
             text = text,
             fontSize = 12,
-            align = 'left',
+            align = 'Left',
         }, body)
         y = y + 22
         local s = ui:slider({

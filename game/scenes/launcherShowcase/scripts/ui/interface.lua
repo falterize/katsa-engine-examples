@@ -29,7 +29,7 @@ local function toolButton(ui, parent, x, label, icon, onPress)
         position = { 0, x, 0, 4 },
         size = { 0, 100, 1, -8 },
         text = label,
-        verticalAlign = 'bottom',
+        verticalAlign = 'Bottom',
     }, parent, 'tool')
     if onPress then
         button:connect('press', onPress)
@@ -111,7 +111,7 @@ function Interface.create(state)
             position = { 0, 10, 0, 0 },
             size = { 1, -20, 1, 0 },
             text = group.name,
-            align = 'left',
+            align = 'Left',
         }, header, 'groupTitle')
         y = y + 34
         for _, instance in ipairs(group.instances) do
@@ -132,13 +132,13 @@ function Interface.create(state)
                 position = { 0, 48, 0, 2 },
                 size = { 0.55, -48, 0, 22 },
                 text = instance.name,
-                align = 'left',
+                align = 'Left',
             }, row, 'title')
             make(ui, 'Label', {
                 position = { 0, 48, 0, 22 },
                 size = { 0.55, -48, 0, 18 },
                 text = instance.version,
-                align = 'left',
+                align = 'Left',
             }, row, 'muted')
             make(ui, 'Label', {
                 position = { 0.55, 0, 0, 12 },
@@ -146,7 +146,7 @@ function Interface.create(state)
                 text = instance.hours > 0
                         and (instance.played .. '  -  ' .. instance.hours .. ' h')
                     or instance.played,
-                align = 'right',
+                align = 'Right',
             }, row, 'muted')
             entry.row = row
             rows[index] = entry
@@ -210,13 +210,13 @@ function Interface.create(state)
         position = { 0, 12, 0, 0 },
         size = { 0.5, 0, 1, 0 },
         text = 'Total playtime: 249 h 14 min',
-        align = 'left',
+        align = 'Left',
     }, status, 'muted')
     make(ui, 'Label', {
         position = { 0.5, 0, 0, 0 },
         size = { 0.5, -12, 1, 0 },
         text = 'No account selected',
-        align = 'right',
+        align = 'Right',
     }, status, 'muted')
 
     local function select(number)

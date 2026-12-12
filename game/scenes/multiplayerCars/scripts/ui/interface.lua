@@ -68,7 +68,7 @@ function Menu.create(scene, callbacks)
         fontSize = 26,
         textScaled = true,
         maxTextSize = 26,
-        align = 'left',
+        align = 'Left',
     }, self.panel)
     ui:text({
         position = { 0, 20, 0, 50 },
@@ -78,7 +78,7 @@ function Menu.create(scene, callbacks)
         textScaled = true,
         maxTextSize = 15,
         textColor = { 0.5, 0.75, 0.9 },
-        align = 'left',
+        align = 'Left',
     }, self.panel)
     self.name = ui:create('TextBox', {
         position = { 0, 20, 0, 84 },
@@ -115,7 +115,7 @@ function Menu.create(scene, callbacks)
         fontSize = 15,
         textScaled = true,
         maxTextSize = 15,
-        align = 'left',
+        align = 'Left',
     }, self.panel)
     self.list = ui:scroll({
         position = { 0, 20, 0, 160 },
@@ -130,7 +130,7 @@ function Menu.create(scene, callbacks)
         fontSize = 14,
         textScaled = true,
         maxTextSize = 14,
-        align = 'left',
+        align = 'Left',
     }, self.list)
     self.address = ui:create('TextBox', {
         position = { 0, 20, 0, 396 },
@@ -167,7 +167,7 @@ function Menu.create(scene, callbacks)
         textScaled = true,
         maxTextSize = 14,
         textColor = { 1, 0.8, 0.45 },
-        align = 'left',
+        align = 'Left',
     }, self.panel)
     return self
 end
@@ -254,7 +254,7 @@ function Hud.create(scene, callbacks)
         fontSize = 17,
         textScaled = true,
         maxTextSize = 17,
-        align = 'left',
+        align = 'Left',
     }, self.root)
     self.barBack = ui:container({
         position = { 0, 16, 1, -52 },
@@ -287,7 +287,7 @@ function Hud.create(scene, callbacks)
         fontSize = 14,
         textScaled = true,
         maxTextSize = 14,
-        align = 'left',
+        align = 'Left',
     }, self.root)
     self.speed = ui:text({
         position = { 1, -16, 1, -64 },
@@ -297,7 +297,7 @@ function Hud.create(scene, callbacks)
         fontSize = 28,
         textScaled = true,
         maxTextSize = 28,
-        align = 'right',
+        align = 'Right',
     }, self.root)
     self.sitButton = button(ui, {
         position = { 1, -16, 0, 112 },

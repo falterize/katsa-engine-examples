@@ -106,7 +106,7 @@ function Scene:refill()
                     size = { 1, 0, 0, 42 },
                     text = label,
                     fontSize = 16,
-                    align = 'left',
+                    align = 'Left',
                 }, self.list)
                 node:connect('press', function()
                     self.manager:switch(require('game.runtime.application').new, entry.zone, entry.name)

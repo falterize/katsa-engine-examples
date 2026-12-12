@@ -137,7 +137,7 @@ function Interface.create(self)
         fontSize = 18,
         textScaled = true,
         maxTextSize = 18,
-        align = 'left',
+        align = 'Left',
     }, body)
     do
         local node = ui:slider({
@@ -158,7 +158,7 @@ function Interface.create(self)
         fontSize = 18,
         textScaled = true,
         maxTextSize = 18,
-        align = 'left',
+        align = 'Left',
     }, body)
     do
         local node = ui:slider({
@@ -177,8 +177,8 @@ function Interface.create(self)
         size = { 1, -8, 0, 96 },
         text = 'Select a preset to listen. No sound starts automatically.',
         fontSize = 17,
-        align = 'left',
-        verticalAlign = 'top',
+        align = 'Left',
+        verticalAlign = 'Top',
     }, body)
     self.status.enabled = false
 end

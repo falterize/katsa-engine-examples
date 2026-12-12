@@ -91,7 +91,7 @@ function Lab.new(scene)
         fontSize = 17,
         textScaled = true,
         maxTextSize = 17,
-        align = 'left',
+        align = 'Left',
     }, card)
     self.status = ui:text({
         position = { 0, 14, 1, -50 },
@@ -101,7 +101,7 @@ function Lab.new(scene)
         textScaled = true,
         maxTextSize = 15,
         textColor = { 0.6, 0.9, 0.7 },
-        align = 'left',
+        align = 'Left',
     }, card)
     local x, y = katsa.window.getPosition()
     local width, height = katsa.window.getMode()

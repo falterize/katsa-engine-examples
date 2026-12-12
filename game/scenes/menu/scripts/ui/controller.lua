@@ -41,7 +41,7 @@ function Menu:load()
         text = 'KATSA / 3D + 2D',
         textScaled = true,
         maxTextSize = 30,
-        align = 'left',
+        align = 'Left',
     }, panel)
     self._ui:text({
         position = { 0, 20, 0, 52 },
@@ -50,7 +50,7 @@ function Menu:load()
         textScaled = true,
         maxTextSize = 16,
         textColor = { 0.5, 0.75, 0.9 },
-        align = 'left',
+        align = 'Left',
     }, panel)
     local entries = {}
     for _, entry in ipairs(Catalog.entries) do
@@ -73,7 +73,7 @@ function Menu:load()
         padding = 10,
         backgroundColor = { 0.02, 0.04, 0.07 },
         textColor = { 0.85, 0.93, 1 },
-        align = 'left',
+        align = 'Left',
     }, panel)
     self.searchBox = searchBox
     local tagButton = self._ui:labelButton({
@@ -124,7 +124,7 @@ function Menu:load()
                     text = entry.title,
                     textScaled = true,
                     maxTextSize = 20,
-                    align = 'left',
+                    align = 'Left',
                 }, button)
                 self._ui:text({
                     position = { 0, 14, 0, 36 },
@@ -132,7 +132,7 @@ function Menu:load()
                     text = table.concat(entry.tags, ',  '),
                     fontSize = 14,
                     textColor = { 0.45, 0.72, 0.9 },
-                    align = 'left',
+                    align = 'Left',
                 }, button)
                 if i == 1 then
                     self.firstSceneButton = button
@@ -193,7 +193,7 @@ function Menu:load()
             size = { 1, -8, 0, 32 },
             text = item.tag,
             fontSize = 16,
-            align = 'left',
+            align = 'Left',
             padding = 10,
         }, chooser)
         chip:connect('press', function()

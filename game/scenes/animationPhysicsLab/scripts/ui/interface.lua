@@ -92,7 +92,7 @@ function Interface.create(self)
             .. 'constraints to choose attachments. The cyan marker is a separate node that a '
             .. 'RemoteTransform3D keeps above the hand.',
         fontSize = 13,
-        verticalAlign = 'top',
+        verticalAlign = 'Top',
     }, panel)
 end
 

@@ -59,7 +59,7 @@ function Graph.build(world, tree)
     local ground = node(
         world,
         machine,
-        { name = 'Ground', type = 'Transition', param = 'stance', fade = 0.25, curve = 'smooth' }
+        { name = 'Ground', type = 'Transition', param = 'stance', fade = 0.25, curve = 'Smooth' }
     )
     node(
         world,

@@ -42,8 +42,8 @@ function Social.create(scene, callbacks)
         fontSize = 15,
         textScaled = true,
         maxTextSize = 15,
-        align = 'left',
-        verticalAlign = 'bottom',
+        align = 'Left',
+        verticalAlign = 'Bottom',
         interactable = false,
     }, self.chat)
     self.input = ui:create('TextBox', {
@@ -89,7 +89,7 @@ function Social.create(scene, callbacks)
         fontSize = 22,
         textScaled = true,
         maxTextSize = 22,
-        align = 'left',
+        align = 'Left',
     }, self.players)
     self.mic = ui:labelButton({
         position = { 0, 12, 1, -34 },
@@ -264,7 +264,7 @@ function Social:setSpeaking(meters)
                 fontSize = 14,
                 textScaled = true,
                 maxTextSize = 14,
-                align = 'left',
+                align = 'Left',
             }, row.frame)
             ui:create('UICorner', { radius = { 0, 6 } }, row.frame)
             self.meterRows[index] = row
@@ -353,7 +353,7 @@ function Social:setPlayers(players, hostId, myId)
             fontSize = 17,
             textScaled = true,
             maxTextSize = 17,
-            align = 'left',
+            align = 'Left',
             textColor = player.id == hostId and { 1, 0.8, 0.3 } or { 1, 1, 1 },
         }, self.list)
         ui:text({
@@ -363,7 +363,7 @@ function Social:setPlayers(players, hostId, myId)
             fontSize = 15,
             textScaled = true,
             maxTextSize = 15,
-            align = 'right',
+            align = 'Right',
             textColor = pingColor(player.ping),
         }, self.list)
         if myId == hostId and player.id ~= myId then

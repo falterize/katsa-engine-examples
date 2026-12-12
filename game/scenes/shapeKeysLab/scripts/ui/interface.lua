@@ -19,7 +19,7 @@ function Interface.create(self)
             size = { 1, -28, 0, 22 },
             text = name,
             fontSize = 16,
-            align = 'left',
+            align = 'Left',
         }, card)
         self.sliders[name] = ui:slider({
             position = { 0, 14, 0, y + 26 },

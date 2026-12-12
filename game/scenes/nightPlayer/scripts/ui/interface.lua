@@ -69,7 +69,7 @@ function Interface.create(self)
         text = 'Aim at the orange cube.\nInteract / F toggles the flashlight.\nTap the cube also '
             .. 'works.',
         fontSize = 12,
-        align = 'left',
+        align = 'Left',
     }, self.toolbar)
     self.toolbar.canvasSize[4] = 326
     self.jumpButton = ui:labelButton({

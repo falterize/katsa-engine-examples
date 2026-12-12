@@ -59,7 +59,7 @@ function Toolbar.create(state, ui, parent)
         local caption = Kit.label(ui, button, text, {
             position = { 0, 0, 0, ROW - 6 - 20 },
             size = { 1, 0, 0, 16 },
-            align = 'center',
+            align = 'Center',
             fontSize = 12,
             textScaled = true,
             maxTextSize = 12,
@@ -92,7 +92,7 @@ function Toolbar.create(state, ui, parent)
                 ui,
                 parent,
                 row.label,
-                { size = { 0, labelWidth, 0, 18 }, align = 'right', fontSize = 12 },
+                { size = { 0, labelWidth, 0, 18 }, align = 'Right', fontSize = 12 },
                 'muted'
             )
             local box, refresh = Kit.numberField(

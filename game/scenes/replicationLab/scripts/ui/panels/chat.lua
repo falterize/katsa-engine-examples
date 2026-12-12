@@ -17,8 +17,8 @@ function Chat.create(ui, callbacks)
         fontSize = 16,
         textScaled = true,
         maxTextSize = 16,
-        align = 'left',
-        verticalAlign = 'bottom',
+        align = 'Left',
+        verticalAlign = 'Bottom',
         interactable = false,
     }, ui.content)
     self.input = ui:create('TextBox', {

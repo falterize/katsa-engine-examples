@@ -28,7 +28,7 @@ function Toasts:push(text, level)
         textScaled = true,
         minTextSize = 9,
         maxTextSize = 13,
-        verticalAlign = 'center',
+        verticalAlign = 'Center',
     }, level == 'info' and 'text' or level)
     self.state.styler:apply(card)
     table.insert(self.cards, 1, { node = card, left = LIFE[level] or LIFE.info })

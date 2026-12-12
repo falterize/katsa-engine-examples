@@ -90,7 +90,7 @@ function Popup:fill(filter)
                 position = { 0, 0, 0, y },
                 size = { 1, 0, 0, ITEM },
                 text = (entry.icon and '       ' or '') .. mark .. entry.label,
-                align = 'left',
+                align = 'Left',
                 fontSize = 13,
                 textScaled = true,
                 maxTextSize = 13,
@@ -108,7 +108,7 @@ function Popup:fill(filter)
                 self.rows[#self.rows + 1] = Kit.label(ui, self.scroll, entry.shortcut, {
                     position = { 1, -100, 0, y },
                     size = { 0, 92, 0, ITEM },
-                    align = 'right',
+                    align = 'Right',
                     fontSize = 12,
                     textScaled = true,
                     maxTextSize = 12,

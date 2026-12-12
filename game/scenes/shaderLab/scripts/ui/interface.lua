@@ -180,7 +180,7 @@ function Interface.create(self)
         return node
     end
     ui:text(
-        { size = { 1, 0, 0, 26 }, text = '2D screen effects', fontSize = 15, align = 'left' },
+        { size = { 1, 0, 0, 26 }, text = '2D screen effects', fontSize = 15, align = 'Left' },
         self.controls
     )
     y = 32
@@ -196,7 +196,7 @@ function Interface.create(self)
             size = { 1, 0, 0, 22 },
             text = text,
             fontSize = 12,
-            align = 'left',
+            align = 'Left',
         }, self.controls)
         y = y + 24
         local node = ui:slider({

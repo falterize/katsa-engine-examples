@@ -38,7 +38,7 @@ function Interface.create(self)
         text = 'Press a button',
         fontSize = 15,
         textColor = { 0.6, 0.9, 0.7 },
-        align = 'left',
+        align = 'Left',
     }, card)
     require('source.engine.ui.widgets.collapsible').adopt(self.scene, 'Actor', card)
 end

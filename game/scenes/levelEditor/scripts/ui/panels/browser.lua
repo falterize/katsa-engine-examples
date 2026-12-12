@@ -179,7 +179,7 @@ function Browser:row(y, label, onPress, selected, thumb, onMenu, onRelease)
         position = { 0, x, 0, y },
         size = { 1, -(x + 2), 0, 22 },
         text = label,
-        align = 'left',
+        align = 'Left',
         fontSize = 13,
         textScaled = true,
         maxTextSize = 13,

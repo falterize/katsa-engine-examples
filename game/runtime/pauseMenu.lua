@@ -92,7 +92,7 @@ function PauseMenu:build()
         size = { 1, -32, 0, 40 },
         text = 'Paused',
         fontSize = 26,
-        align = 'left',
+        align = 'Left',
     }, panel)
     do
         local node = ui:labelButton({

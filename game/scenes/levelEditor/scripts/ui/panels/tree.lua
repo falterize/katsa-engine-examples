@@ -181,7 +181,7 @@ function Tree:rebuild()
             position = { 0, x + EXPANDER, 0, y },
             size = { 1, -(x + EXPANDER + 52 + CLASS_WIDTH), 0, ROW },
             text = label,
-            align = 'left',
+            align = 'Left',
             fontSize = 13,
             textScaled = true,
             maxTextSize = 13,
@@ -195,7 +195,7 @@ function Tree:rebuild()
                 Kit.label(ui, self.scroll, (node.className or ''):gsub('3D$', ''):gsub('2D$', ''), {
                     position = { 1, -(52 + CLASS_WIDTH), 0, y },
                     size = { 0, CLASS_WIDTH - 4, 0, ROW },
-                    align = 'right',
+                    align = 'Right',
                     fontSize = 11,
                     textScaled = true,
                     maxTextSize = 11,

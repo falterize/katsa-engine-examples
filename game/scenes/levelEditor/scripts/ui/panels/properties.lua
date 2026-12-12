@@ -293,7 +293,7 @@ function Panel:rebuild()
             position = { 0, 2, 0, y },
             size = { 1, -4, 0, ROW },
             text = ('%s  %s  (%d)'):format(open and 'v' or '>', group.name, #group.rows),
-            align = 'left',
+            align = 'Left',
             fontSize = 13,
             textScaled = true,
             maxTextSize = 13,
