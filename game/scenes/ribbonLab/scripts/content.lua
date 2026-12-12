@@ -12,7 +12,7 @@ local function post(world, name, position, color)
     return Mesh.create(world, {
         name = name,
         size = { 0.6, 0.6, 0.6 },
-        kind = 'sphere',
+        shape = 'Sphere',
         color = color,
         position = position,
     })
@@ -42,7 +42,7 @@ function Lab.new(scene)
     -- Single mode: the Trail3D is a child of the ball, so it needs no attachment at all.
     self.ball = Mesh.create(world, {
         name = 'Ball',
-        kind = 'sphere',
+        shape = 'Sphere',
         size = { 1, 1, 1 },
         color = { 1, 0.3, 0.2 },
         position = { -6, 2, 0 },

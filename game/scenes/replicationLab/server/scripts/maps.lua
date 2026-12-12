@@ -9,7 +9,7 @@ Maps.__index = Maps
 
 local FOLDER = 'scene://prefabs/maps/'
 local NAMES = { 'ringCourt', 'steppingStones', 'crossroads' }
-local PROPERTIES = { 'kind', 'position', 'size', 'color' }
+local PROPERTIES = { 'shape', 'position', 'size', 'color' }
 
 -- parent: the world's World3D node, where a round's map is placed.
 function Maps.new(world, parent)

@@ -116,7 +116,7 @@ function Lab.new(scene)
         w:create('Collider3D', { shape = 'Sphere', radius = 4 }, weight)
         Mesh.create(w, {
             name = 'HandRopeVisual',
-            kind = 'sphere',
+            shape = 'Sphere',
             size = { 8, 8, 8 },
             color = { 0.95, 0.55, 0.1 },
         }, weight)
@@ -125,7 +125,7 @@ function Lab.new(scene)
         -- world position onto it every frame, without making the marker a child of the model.
         self.handMarker = Mesh.create(w, {
             name = 'HandMarker',
-            kind = 'sphere',
+            shape = 'Sphere',
             size = { 5, 5, 5 },
             color = { 0.2, 0.85, 1 },
         })
@@ -161,7 +161,7 @@ function Lab:dropBalls()
         w:create('Collider3D', { shape = 'Sphere', radius = 6 }, body)
         Mesh.create(w, {
             name = 'RollingVisual' .. self.dropCount,
-            kind = 'sphere',
+            shape = 'Sphere',
             size = { 12, 12, 12 },
             color = { 0.8, 0.55, 0.15 },
         }, body)

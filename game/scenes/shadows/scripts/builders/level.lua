@@ -47,7 +47,7 @@ function Shadows.build(self, scene)
         'BallCaster',
         { 70, 28, 80 },
         { 40, 40, 40 },
-        { kind = 'sphere' },
+        { shape = 'Sphere' },
         { type = 'Static', collider = { shape = 'Sphere', radius = 20 } }
     )
     self.shadowSpot = scene.world:create('SpotLight3D', {

@@ -131,19 +131,19 @@ end
 -- A few starter objects so a fresh editor is not an empty void.
 function Content:seed()
     local world = self.world
-    local function mesh(name, kind, position, size, color)
+    local function mesh(name, shape, position, size, color)
         return world:create('Mesh3D', {
             name = name,
-            kind = kind,
+            shape = shape,
             position = position,
             size = size,
             color = color,
             maxDistance = 0,
         }, self.level)
     end
-    mesh('Floor', 'cube', { 0, -0.25, 0 }, { 20, 0.5, 20 }, { 0.55, 0.58, 0.62 })
-    mesh('Box', 'cube', { -3, 1, 2 }, { 2, 2, 2 }, { 0.85, 0.35, 0.3 })
-    mesh('Ball', 'sphere', { 2.5, 1, -1 }, { 2, 2, 2 }, { 0.3, 0.6, 0.9 })
+    mesh('Floor', 'Box', { 0, -0.25, 0 }, { 20, 0.5, 20 }, { 0.55, 0.58, 0.62 })
+    mesh('Box', 'Box', { -3, 1, 2 }, { 2, 2, 2 }, { 0.85, 0.35, 0.3 })
+    mesh('Ball', 'Sphere', { 2.5, 1, -1 }, { 2, 2, 2 }, { 0.3, 0.6, 0.9 })
     -- Coloured point lights so lighting and shadows are visible from the first frame.
     for _, light in ipairs({
         { 'Red Light', { -6, 3, -3 }, { 255, 70, 60 } },
@@ -353,19 +353,19 @@ function Content:newExample()
     self:resetFiles()
     local ops, world = self.ops, self.world
     local Clone = require('source.engine.nodes.core.clone')
-    local function mesh(name, kind, position, size, color)
+    local function mesh(name, shape, position, size, color)
         ops:create('Mesh3D', {
             name = Clone.uniqueName(world, name),
-            kind = kind,
+            shape = shape,
             position = position,
             size = size,
             color = color,
         })
     end
-    mesh('Ground', 'plane', { 0, 0, 0 }, { 30, 0.1, 30 }, { 0.55, 0.62, 0.5 })
-    mesh('Cube', 'cube', { -3, 1, -2 }, { 2, 2, 2 }, { 0.85, 0.45, 0.35 })
-    mesh('Sphere', 'sphere', { 0, 1, -3 }, { 2, 2, 2 }, { 0.35, 0.6, 0.85 })
-    mesh('Pillar', 'cube', { 3.5, 2, -2 }, { 1, 4, 1 }, { 0.8, 0.8, 0.75 })
+    mesh('Ground', 'Plane', { 0, 0, 0 }, { 30, 0.1, 30 }, { 0.55, 0.62, 0.5 })
+    mesh('Cube', 'Box', { -3, 1, -2 }, { 2, 2, 2 }, { 0.85, 0.45, 0.35 })
+    mesh('Sphere', 'Sphere', { 0, 1, -3 }, { 2, 2, 2 }, { 0.35, 0.6, 0.85 })
+    mesh('Pillar', 'Box', { 3.5, 2, -2 }, { 1, 4, 1 }, { 0.8, 0.8, 0.75 })
     ops:create('DirectionalLight3D', {
         name = Clone.uniqueName(world, 'Sun'),
         position = { 0, 8, 0 },

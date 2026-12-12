@@ -131,7 +131,7 @@ local function statics()
                 name = 'Wall' .. index,
                 position = { obstacle.x, base + height / 2, obstacle.z },
                 size = { obstacle.halfX * 2, height, obstacle.halfZ * 2 },
-                visual = { kind = 'cube', color = { 0.55, 0.5, 0.45 } },
+                visual = { shape = 'Box', color = { 0.55, 0.5, 0.45 } },
             }
         else
             local diameter = obstacle.radius * 2
@@ -142,7 +142,7 @@ local function statics()
                 collider = function()
                     return { name = 'Sphere', shape = 'Sphere', radius = obstacle.radius }
                 end,
-                visual = { kind = 'sphere', color = { 0.6, 0.35, 0.3 } },
+                visual = { shape = 'Sphere', color = { 0.6, 0.35, 0.3 } },
             }
         end
     end
@@ -153,7 +153,7 @@ local function statics()
             size = box[3],
             rotation = box[4],
             navFloor = box[6],
-            visual = { kind = 'cube', color = box[5] },
+            visual = { shape = 'Box', color = box[5] },
         }
     end
     return pieces

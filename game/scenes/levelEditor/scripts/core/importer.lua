@@ -47,7 +47,7 @@ function Importer.place(state, stored, kind, action, slot)
     elseif kind == 'image' and (action == nil or action == 'sprite') then
         local mesh = state.ops:create('Mesh3D', {
             name = Clone.uniqueName(state.world, 'Sprite'),
-            kind = 'quad',
+            shape = 'Quad',
             position = { x, position[2] + 1, position[3] },
             size = { 2, 2, 1 },
         })

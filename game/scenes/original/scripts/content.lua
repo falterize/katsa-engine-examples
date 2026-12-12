@@ -11,7 +11,7 @@ function Scene.new(scene)
         local a = entry.args
         Mesh.create(scene.world, {
             name = tostring(a[1]),
-            kind = entry.kind,
+            shape = entry.shape,
             position = { unpack(a[2]) },
             size = { unpack(a[3]) },
             surfaceAppearance = { colorMap = a[4] },

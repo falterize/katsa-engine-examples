@@ -14,7 +14,7 @@ function Scene.new(scene)
     settings.debug.gizmos.enabled = false
     Mesh.create(scene.world, {
         name = 'Floor',
-        kind = 'plane',
+        shape = 'Plane',
         position = { 0, -12, 100 },
         size = { 800, 0, 800 },
         surfaceAppearance = { colorMap = 'dirt' },

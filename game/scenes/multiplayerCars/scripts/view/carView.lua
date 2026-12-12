@@ -42,7 +42,7 @@ end
 local function light(world, parent, name, x, y, z, color)
     return world:create('Mesh3D', {
         name = name,
-        kind = 'cube',
+        shape = 'Box',
         position = { x, y, z },
         size = { 0.3, 0.14, 0.06 },
         color = color,

@@ -44,7 +44,7 @@ function L.build(lab)
         }, group)
         local gem = Mesh.create(world, {
             name = 'Crystal' .. i,
-            kind = 'sphere',
+            shape = 'Sphere',
             position = { p[1], p[2] + 24, p[3] },
             size = { 7, 7, 7 },
             color = { 0.2, 0.8, 1 },

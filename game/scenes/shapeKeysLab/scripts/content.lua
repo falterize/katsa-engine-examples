@@ -22,7 +22,7 @@ function Lab.new(scene)
     })
     Mesh.create(world, {
         name = 'Floor',
-        kind = 'plane',
+        shape = 'Plane',
         position = { 0, -3, 0 },
         size = { 30, 0, 30 },
         color = { 0.2, 0.22, 0.28 },

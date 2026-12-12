@@ -19,7 +19,7 @@ end
 
 assign('Transform', { 'position', 'rotation', 'scale', 'size', 'inheritScale', 'anchor', 'pivot' })
 assign('Appearance', {
-    'kind',
+    'shape',
     'geometry',
     'color',
     'transparency',

@@ -65,7 +65,7 @@ function Lab.new(scene)
 
     self.ball = Mesh.create(world, {
         name = 'IKBall',
-        kind = 'sphere',
+        shape = 'Sphere',
         size = { 0.4 * reach, 0.4 * reach, 0.4 * reach },
         color = { 1, 0.25, 0.2 },
         position = self.center,
@@ -86,7 +86,7 @@ function Lab.new(scene)
     self.leftHint = hint('LeftElbowHint', left, -1)
     self.lookTarget = Mesh.create(world, {
         name = 'LookTarget',
-        kind = 'sphere',
+        shape = 'Sphere',
         size = { 0.05 * reach, 0.05 * reach, 0.05 * reach },
         color = { 1, 1, 1 },
         position = self.center,

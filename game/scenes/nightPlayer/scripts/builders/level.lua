@@ -44,7 +44,7 @@ function NightPlayer.build(self, scene)
         'Player',
         { 0, 18, -60 },
         { 16, 16, 16 },
-        { kind = 'capsule', layerGroup = 'Player', color = { 0.25, 0.65, 1 } },
+        { shape = 'Capsule', layerGroup = 'Player', color = { 0.25, 0.65, 1 } },
         {
             collider = { height = 16, shape = 'Capsule', radius = 8 },
             density = 3,

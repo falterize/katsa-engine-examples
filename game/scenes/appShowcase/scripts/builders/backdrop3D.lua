@@ -9,10 +9,10 @@ Backdrop.__index = Backdrop
 local SOLIDS = 7
 local RADIUS = 7
 
-local function solid(scene, name, kind, position, size, color)
+local function solid(scene, name, shape, position, size, color)
     return Mesh.create(scene.world, {
         name = name,
-        kind = kind,
+        shape = shape,
         position = position,
         size = size,
         color = color,
@@ -36,14 +36,14 @@ function Backdrop.create(scene)
             solid(
                 scene,
                 'Tile' .. x .. '_' .. z,
-                'cube',
+                'Box',
                 { x * 4, -1, z * 4 },
                 { 4, 0.4, 4 },
                 { shade, shade + 0.04, shade + 0.1 }
             )
         end
     end
-    solid(scene, 'Pillar', 'cube', { 0, 2, 0 }, { 1.6, 6, 1.6 }, { 0.85, 0.85, 0.9 })
+    solid(scene, 'Pillar', 'Box', { 0, 2, 0 }, { 1.6, 6, 1.6 }, { 0.85, 0.85, 0.9 })
     for index = 1, SOLIDS do
         local hue = index / SOLIDS
         local color = {
@@ -54,7 +54,7 @@ function Backdrop.create(scene)
         self.solids[index] = solid(
             scene,
             'Solid' .. index,
-            index % 2 == 0 and 'sphere' or 'cube',
+            index % 2 == 0 and 'Sphere' or 'Box',
             { 0, 1, 0 },
             { 2, 2, 2 },
             color

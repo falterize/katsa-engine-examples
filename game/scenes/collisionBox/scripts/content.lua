@@ -52,9 +52,9 @@ function Demo:spawn()
         return
     end
     self.serial = self.serial + 1
-    local kind = ({ 'cube', 'sphere', 'capsule' })[(self.serial - 1) % 3 + 1]
-    local collider = kind == 'sphere' and { shape = 'Sphere', radius = 6 }
-        or kind == 'capsule' and { height = 12, shape = 'Capsule', radius = 6 }
+    local shape = ({ 'Box', 'Sphere', 'Capsule' })[(self.serial - 1) % 3 + 1]
+    local collider = shape == 'Sphere' and { shape = 'Sphere', radius = 6 }
+        or shape == 'Capsule' and { height = 12, shape = 'Capsule', radius = 6 }
         or { shape = 'Box' }
     local mesh = add.create(
         self.scene,
@@ -65,7 +65,7 @@ function Demo:spawn()
             50 + math.cos(self.serial * 1.7) * 38,
         },
         { 12, 12, 12 },
-        { kind = kind, color = { 0.3 + (self.serial % 3) * 0.2, 0.65, 0.9 } },
+        { shape = shape, color = { 0.3 + (self.serial % 3) * 0.2, 0.65, 0.9 } },
         { collider = collider, friction = 0.55, restitution = 0.15 }
     )
     self.items[#self.items + 1] = mesh

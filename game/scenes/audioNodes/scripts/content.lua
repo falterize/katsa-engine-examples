@@ -18,7 +18,7 @@ function Demo.new(scene)
     world.environment.ambient = { 150, 160, 175 }
     Mesh.create(world, {
         name = 'AudioStage',
-        kind = 'plane',
+        shape = 'Plane',
         position = { 0, 0, 20 },
         size = { 160, 0, 140 },
         surfaceAppearance = { colorMap = 'stone' },

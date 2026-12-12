@@ -14,7 +14,7 @@ local function lifted(position, height)
     return { position[1], position[2] + height / 2, position[3] }
 end
 
-local function primitive(label, kind, size)
+local function primitive(label, shape, size)
     return {
         group = 'Primitives',
         label = label,
@@ -27,11 +27,11 @@ local function primitive(label, kind, size)
                 color = { GREY[1], GREY[2], GREY[3] },
             }
             local attributes
-            if kind == 'cylinder' or kind == 'cone' then
-                properties.geometry = Shapes.geometry(world, kind)
-                attributes = { EditorShape = kind }
+            if shape == 'cylinder' or shape == 'cone' then
+                properties.geometry = Shapes.geometry(world, shape)
+                attributes = { EditorShape = shape }
             else
-                properties.kind = kind
+                properties.shape = shape
             end
             return content.ops:create('Mesh3D', properties, nil, attributes)
         end,
@@ -80,7 +80,7 @@ local function volume(label, trigger)
                 'Mesh3D',
                 {
                     name = name .. 'View',
-                    kind = 'cube',
+                    shape = 'Box',
                     size = { 3, 3, 3 },
                     color = color,
                     transparency = transparency,
@@ -130,7 +130,7 @@ local function surfaceNode(group, label, class, extra, child, needsHost, text)
             if not (host and (host:isA('Mesh3D') or (not needsHost and host:isA('Node3D')))) then
                 host = ops:create('Mesh3D', {
                     name = Clone.uniqueName(world, label .. ' host'),
-                    kind = 'cube',
+                    shape = 'Box',
                     position = lifted(position, 2),
                     size = { 2, 2, 2 },
                     color = { GREY[1], GREY[2], GREY[3] },
@@ -156,10 +156,10 @@ end
 
 function Catalog.items()
     return {
-        primitive('Cube', 'cube', { 2, 2, 2 }),
-        primitive('Sphere', 'sphere', { 2, 2, 2 }),
-        primitive('Plane', 'plane', { 4, 0.01, 4 }),
-        primitive('Capsule', 'capsule', { 1, 1, 1 }),
+        primitive('Cube', 'Box', { 2, 2, 2 }),
+        primitive('Sphere', 'Sphere', { 2, 2, 2 }),
+        primitive('Plane', 'Plane', { 4, 0.01, 4 }),
+        primitive('Capsule', 'Capsule', { 1, 1, 1 }),
         primitive('Cylinder', 'cylinder', { 1.5, 2, 1.5 }),
         primitive('Cone', 'cone', { 1.5, 2, 1.5 }),
         plain('Lights', 'Point light', 'PointLight3D'),
@@ -173,7 +173,7 @@ function Catalog.items()
             make = function(content, position)
                 return content.ops:create('Mesh3D', {
                     name = Clone.uniqueName(content.world, 'SpawnPoint'),
-                    kind = 'capsule',
+                    shape = 'Capsule',
                     position = lifted(position, 1.8),
                     size = { 0.9, 0.9, 0.9 },
                     color = { 0.2, 0.85, 0.35 },

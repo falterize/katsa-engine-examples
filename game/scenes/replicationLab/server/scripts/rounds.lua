@@ -44,12 +44,12 @@ function Rounds:spawnCoins(points)
     for index, position in ipairs(points) do
         local coin = self.world:create('Mesh3D', {
             name = 'Coin' .. index,
-            kind = 'sphere',
+            shape = 'Sphere',
             position = position,
             size = { 0.7, 0.7, 0.7 },
             color = { 1, 0.8, 0.16 },
             replicated = true,
-            replicatedProperties = { 'kind', 'position', 'size', 'color' },
+            replicatedProperties = { 'shape', 'position', 'size', 'color' },
         }, self.coinFolder)
         self.coins[#self.coins + 1] = coin
     end

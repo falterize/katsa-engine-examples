@@ -15,7 +15,7 @@ function Lab.new(scene)
     scene.showStats = true
     Mesh.create(world, {
         name = 'Floor',
-        kind = 'plane',
+        shape = 'Plane',
         position = { 0, -8, 130 },
         size = { 500, 0, 500 },
         surfaceAppearance = { colorMap = 'dirt' },

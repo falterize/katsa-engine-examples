@@ -54,14 +54,14 @@ function Showcase.new(scene, captureFps)
 
     Mesh.create(world, {
         name = 'Floor',
-        kind = 'plane',
+        shape = 'Plane',
         position = { 0, 0, 0 },
         size = { 900, 0, 900 },
         surfaceAppearance = { color = { 0.16, 0.1, 0.2 }, metalness = 0.6, roughness = 0.3 },
     })
     self.core = Mesh.create(world, {
         name = 'Core',
-        kind = 'sphere',
+        shape = 'Sphere',
         position = { 0, 26, 0 },
         size = { 30, 30, 30 },
         surfaceAppearance = {
@@ -76,7 +76,7 @@ function Showcase.new(scene, captureFps)
         local color = PALETTE[(i - 1) % 3 + 1]
         self.orbs[i] = Mesh.create(world, {
             name = 'Orb' .. i,
-            kind = i % 2 == 0 and 'sphere' or 'capsule',
+            shape = i % 2 == 0 and 'Sphere' or 'Capsule',
             size = { 7, 7, 7 },
             surfaceAppearance = {
                 color = { 0.9, 0.9, 0.95 },

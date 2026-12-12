@@ -48,7 +48,7 @@ function CollisionModels.build(self, scene)
                 'TestBall' .. i .. '.' .. n,
                 { (i - 3) * 70 + (n - 2) * 12, 100 + n * 25, 65 },
                 { 12, 12, 12 },
-                { kind = 'sphere', color = { 1, 0.7, 0.2 } },
+                { shape = 'Sphere', color = { 1, 0.7, 0.2 } },
                 { collider = { shape = 'Sphere', radius = 6 }, restitution = 0.35 }
             )
         end

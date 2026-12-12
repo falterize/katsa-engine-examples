@@ -1,5 +1,5 @@
 -- Cylinder and cone triangle lists (unit size: radius 0.5, height 1, centred on the origin) for
--- the shapes the engine has no `kind` for. `vertices` is pure Lua; `geometry` wraps it in an
+-- the shapes the engine has no `shape` for. `vertices` is pure Lua; `geometry` wraps it in an
 -- engine mesh once per shape. Counter-clockwise from outside, like the engine's own primitives.
 local Shapes = {}
 

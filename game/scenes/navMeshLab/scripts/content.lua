@@ -135,7 +135,7 @@ function Lab.new(scene)
 
     self.goal = Mesh.create(world, {
         name = 'Goal',
-        kind = 'sphere',
+        shape = 'Sphere',
         size = { 1, 1, 1 },
         color = { 1, 0.85, 0.2 },
         position = { TOUR[1][1], 0.5, TOUR[1][2] },

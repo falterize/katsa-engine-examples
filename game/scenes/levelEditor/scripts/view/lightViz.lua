@@ -139,7 +139,7 @@ function LightViz:create(light)
     -- The pick sphere: small, solid, tinted; a click on it selects the light.
     entry.pick = world:create('Mesh3D', {
         name = 'EditorLightPick' .. entry.id,
-        kind = 'sphere',
+        shape = 'Sphere',
         size = { 0.28, 0.28, 0.28 },
         transparency = 0.995, -- picking skips fully transparent meshes, so it is almost, not fully, clear
         lightInfluence = 0,

@@ -34,7 +34,7 @@ local function createVisual(world, piece, parent)
     local visual = piece.visual
     local properties = {
         name = piece.name .. 'Visual',
-        kind = visual.kind,
+        shape = visual.shape,
         geometry = visual.geometry == 'terrain' and groundGeometry() or nil,
         color = visual.color,
         size = piece.size,

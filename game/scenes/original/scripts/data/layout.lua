@@ -1,16 +1,16 @@
 return {
     objects = {
-        { kind = 'cube', args = { 1, { 0, 0, 25 }, { 10 * 2, 10 * 2, 10 * 2 }, 'stone' } },
+        { shape = 'Box', args = { 1, { 0, 0, 25 }, { 10 * 2, 10 * 2, 10 * 2 }, 'stone' } },
         {
-            kind = 'cube',
+            shape = 'Box',
             args = { 'Susie', { 40, 0, 25 }, { 15 * 2, 15 * 2, 15 * 2 }, 'deltarune' },
         },
         {
-            kind = 'cube',
+            shape = 'Box',
             args = { 'Sphinx', { 20, 40, 80 }, { 30 * 2, 30 * 2, 30 * 2 }, 'second' },
         },
         {
-            kind = 'plane',
+            shape = 'Plane',
             args = {
                 'Ground',
                 { 0, -30, -100 },
@@ -19,15 +19,15 @@ return {
             },
         },
         {
-            kind = 'cube',
+            shape = 'Box',
             args = { 'SpinningCube', { 0, 0, -80 }, { 10 * 2, 10 * 2, 10 * 2 }, 'skebob' },
         },
         {
-            kind = 'cube',
+            shape = 'Box',
             args = { 'LeftCube', { -40, 0, -140 }, { 10 * 2, 10 * 2, 10 * 2 }, 'bricks' },
         },
         {
-            kind = 'cube',
+            shape = 'Box',
             args = { 'RightCube', { 40, 0, -140 }, { 10 * 2, 10 * 2, 10 * 2 }, 'bricks' },
         },
     },

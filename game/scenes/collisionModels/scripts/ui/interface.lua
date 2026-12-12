@@ -44,8 +44,8 @@ function Interface.create(self)
     if self.independentCollider then
         row = 4
         button('Collider3D: sphere / box', 0, function()
-            self.independentCollider.shape = self.independentCollider.shape == 'sphere' and 'box'
-                or 'sphere'
+            self.independentCollider.shape = self.independentCollider.shape == 'Sphere' and 'Box'
+                or 'Sphere'
         end)
         button('Interpolation ON/OFF', 0, function(n)
             scene.physics3D:setInterpolation(not scene.physics3D.interpolate)

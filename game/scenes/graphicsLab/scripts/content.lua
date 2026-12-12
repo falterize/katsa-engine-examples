@@ -64,7 +64,7 @@ function Lab.new(scene)
     for i = 1, 12 do
         Mesh.create(w, {
             name = 'MaterialSphere' .. i,
-            kind = 'sphere',
+            shape = 'Sphere',
             position = { ((i - 1) % 4 - 1.5) * 55, 18, math.floor((i - 1) / 4) * 60 + 30 },
             size = { 30, 30, 30 },
             surfaceAppearance = {

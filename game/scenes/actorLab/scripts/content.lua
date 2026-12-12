@@ -44,7 +44,7 @@ function Lab.new(scene)
     })
     self.cube = Mesh.create(world, {
         name = 'Heartbeat',
-        kind = 'cube',
+        shape = 'Box',
         size = { 3, 3, 3 },
         color = { 0.9, 0.5, 0.2 },
         position = { 0, 0, 0 },

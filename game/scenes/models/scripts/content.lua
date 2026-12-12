@@ -13,7 +13,7 @@ function Scene.new(scene)
     scene.world.environment.ambient = { 130, 130, 145 }
     Mesh.create(scene.world, {
         name = 'Floor',
-        kind = 'plane',
+        shape = 'Plane',
         position = { 0, -10, 40 },
         size = { 200, 0, 200 },
         surfaceAppearance = { colorMap = 'dirt' },

@@ -27,7 +27,7 @@ function PhysicsExample.build(self, scene)
         'Ball',
         { -65, 95, 25 },
         { 28, 28, 28 },
-        { kind = 'sphere', color = { 1, 0.5, 0.15 } },
+        { shape = 'Sphere', color = { 1, 0.5, 0.15 } },
         {
             collider = { shape = 'Sphere', radius = 14 },
             density = 1,
@@ -40,7 +40,7 @@ function PhysicsExample.build(self, scene)
         'Capsule',
         { 70, 90, 30 },
         { 20, 20, 20 },
-        { kind = 'capsule', color = { 0.3, 0.8, 1 } },
+        { shape = 'Capsule', color = { 0.3, 0.8, 1 } },
         { collider = { height = 20, shape = 'Capsule', radius = 10 }, density = 2, friction = 0.6 }
     )
     local anchor = object.create(
@@ -83,7 +83,7 @@ function PhysicsExample.build(self, scene)
     )
     Mesh.create(world, {
         name = 'IndependentVisual',
-        kind = 'sphere',
+        shape = 'Sphere',
         size = { 16, 16, 16 },
         color = { 0.9, 0.45, 0.15 },
     }, self.independentBody)
