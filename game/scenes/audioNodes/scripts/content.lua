@@ -31,7 +31,7 @@ function Demo.new(scene)
     self.group = world:create('SoundGroup', { name = 'LabMix', volume = 0.8 })
     self.groupReverb = world:create(
         'SoundReverb',
-        { name = 'RoomReverb', enabled = false, decaytime = 3, volume = 0.65 },
+        { name = 'RoomReverb', enabled = false, decayTime = 3, volume = 0.65 },
         self.group
     )
     self.sound = world:create('Sound', {
