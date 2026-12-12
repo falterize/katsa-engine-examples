@@ -61,8 +61,8 @@ end
 function Interface.create(state)
     local scene, ui = state.scene, state.scene.root:find('World3D/World2D')
     -- A layer that interacts with Default3D, so the filter also processes the 3D render.
-    if not scene.world.shaderLayers.priorities.Screen then
-        scene.world.shaderLayers:add('Screen')
+    if not scene.root:find({ className = 'World3D' }).shaderLayers.priorities.Screen then
+        scene.root:find({ className = 'World3D' }).shaderLayers:add('Screen')
     end
     state.retro = ui:create('Shader2D', {
         name = 'RetroScreen',
@@ -76,8 +76,8 @@ function Interface.create(state)
     }, ui.content)
     -- Off by default; F7 or the Workspace switches it on. Its own layer keeps it independent of the
     -- retro filter, so both can run together.
-    if not scene.world.shaderLayers.priorities.Datamosh then
-        scene.world.shaderLayers:add('Datamosh')
+    if not scene.root:find({ className = 'World3D' }).shaderLayers.priorities.Datamosh then
+        scene.root:find({ className = 'World3D' }).shaderLayers:add('Datamosh')
     end
     state.datamosh = ui:create('Shader2D', {
         name = 'Datamosh',
@@ -91,8 +91,8 @@ function Interface.create(state)
         uniforms = {},
     }, ui.content)
     -- The character's outline: the shader sees only the layer group Outlined (viewLayers).
-    if not scene.world.shaderLayers.priorities.Outline then
-        scene.world.shaderLayers:add('Outline')
+    if not scene.root:find({ className = 'World3D' }).shaderLayers.priorities.Outline then
+        scene.root:find({ className = 'World3D' }).shaderLayers:add('Outline')
     end
     state.outline = ui:create('Shader2D', {
         name = 'CharacterOutline',

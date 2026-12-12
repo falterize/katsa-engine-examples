@@ -122,7 +122,8 @@ function Lab.new(scene)
 end
 
 function Lab:update(dt)
-    self.scene.world:updateNodes(dt)
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
     local map = self.scene.input.map
     if map:justPressed('labPause') then
         self.paused = not self.paused

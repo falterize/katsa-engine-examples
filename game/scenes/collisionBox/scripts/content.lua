@@ -14,9 +14,10 @@ function Demo.new(scene)
     scene.camera.position = { 0, 100, -200 }
     scene.camera.rotation = { -18, 0, 0 }
     scene.camera.drawDistance = 1000
-    scene.world.environment.fog.enabled = false
-    scene.world.environment.debug.gizmos.enabled = false
-    scene.world.environment.ambient = { 170, 185, 200 }
+    local world3D = scene.root:find({ className = 'World3D' })
+    world3D.environment.fog.enabled = false
+    world3D.environment.debug.gizmos.enabled = false
+    world3D.environment.ambient = { 170, 185, 200 }
     local walls = {
         { 'BoxFloor', { 0, -4, 50 }, { 120, 8, 120 } },
         { 'BoxLeft', { -64, 32, 50 }, { 8, 72, 136 } },
@@ -34,7 +35,7 @@ function Demo.new(scene)
             { type = 'Static', friction = 0.7 }
         )
     end
-    self.board = scene.world:create('BillboardUI', {
+    self.board = world3D:create('BillboardUI', {
         name = 'CollisionControls',
         position = { -130, 55, -40 },
         size = { 0, 100, 0, 88 },
@@ -86,7 +87,8 @@ function Demo:update(dt)
         self.elapsed = self.elapsed % 0.2
         self:spawn()
     end
-    self.scene.world:updateNodes(dt)
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
     self.scene.physics3D:update(dt)
     self.count.text = string.format(
         'Bodies: %d | dropped: %d/%d',

@@ -3,7 +3,10 @@ local HeroTree = require('game.characters.heroTree')
 
 local CHARACTER = 'assets/models/characters/player.glb'
 
-return require('source.engine.scenes.package.packed.scene').define(function(scene)
+local Prefab = {}
+
+-- Runs once, when the scene is packed; what it creates is the prefab.
+function Prefab.build(scene)
     local world = scene.world
     local _, root = Models.instantiate(world, Models.load(CHARACTER, scene.resources), {
         name = 'Character',
@@ -30,4 +33,6 @@ return require('source.engine.scenes.package.packed.scene').define(function(scen
         textColor = { 1, 1, 1 },
         backgroundTransparency = 1,
     }, board)
-end)
+end
+
+return Prefab

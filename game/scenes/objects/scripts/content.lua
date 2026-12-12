@@ -1,6 +1,5 @@
 local unpack = require('source.engine.math.array').unpack
 local ipairs = require('source.engine.math.array').ipairs
-local Mesh = require('source.engine.world.builders.mesh')
 
 local Scene = {}
 Scene.__index = Scene
@@ -9,10 +8,11 @@ function Scene.new(scene)
     scene.camera.position = { 0, 45, -120 }
     scene.camera.rotation = { -12, 0, 0 }
     scene.camera.drawDistance = 900
-    local settings = scene.world.environment
+    local world3D = scene.root:find({ className = 'World3D' })
+    local settings = world3D.environment
     settings.lightSettings.maxActiveLights = 32
     settings.debug.gizmos.enabled = false
-    Mesh.create(scene.world, {
+    world3D:create('Mesh3D', {
         name = 'Floor',
         shape = 'Plane',
         position = { 0, -12, 100 },
@@ -23,7 +23,7 @@ function Scene.new(scene)
     local side = stress.side or 20
     for x = 1, side do
         for z = 1, side do
-            Mesh.create(scene.world, {
+            world3D:create('Mesh3D', {
                 name = 'Cube' .. x .. '.' .. z,
                 position = { (x - (side + 1) / 2) * 24, 0, z * 24 - 60 },
                 size = { 14, 18, 14 },
@@ -33,9 +33,8 @@ function Scene.new(scene)
     end
     local count = stress.lights or 64
     for i = 1, count do
-        scene.world:addLight({
+        world3D:create(i % 4 == 0 and 'SpotLight3D' or 'PointLight3D', {
             name = 'Stress' .. i,
-            type = i % 4 == 0 and 'SpotLight3D' or 'PointLight3D',
             position = { ((i - 1) % 8 - 3.5) * 42, 30, math.floor((i - 1) / 8) * 42 },
             rotation = { 70, 0, 0 },
             range = 150,
@@ -48,7 +47,8 @@ function Scene.new(scene)
 end
 
 function Scene:update(dt)
-    self.scene.world:updateNodes(dt)
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
 end
 
 return Scene

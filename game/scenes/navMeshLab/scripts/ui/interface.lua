@@ -30,7 +30,7 @@ function Interface.create(state)
     }, panel)
     view:connect('press', function()
         debug = not debug
-        scene.world.environment.debug.pathfinding.enabled = debug
+        scene.root:find({ className = 'World3D' }).environment.debug.pathfinding.enabled = debug
         view.text = 'Navigation view: ' .. (debug and 'on' or 'off')
     end)
     ui:create('Label', {

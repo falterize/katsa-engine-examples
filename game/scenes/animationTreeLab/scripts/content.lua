@@ -1,4 +1,3 @@
-local Mesh = require('source.engine.world.builders.mesh')
 local Models = require('source.engine.import.models')
 
 -- One AnimationTree on the shooter character. Its graph is a set of AnimationGraphNode nodes
@@ -16,7 +15,7 @@ function Lab.new(scene, context)
     world.environment.fog.enabled = false
     world.environment.ambient = { 150, 165, 185 }
     world.environment.shadows.enabled = true
-    Mesh.create(world, {
+    world:create('Mesh3D', {
         name = 'Floor',
         position = { 0, -0.25, 0 },
         size = { 40, 0.5, 40 },
@@ -95,7 +94,8 @@ function Lab:update(dt)
             self.tree:set('grounded', true)
         end
     end
-    self.scene.world:updateNodes(dt)
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
     if self.refreshStatus then
         self.refreshStatus()
     end

@@ -1,5 +1,4 @@
 local ipairs = require('source.engine.math.array').ipairs
-local Mesh = require('source.engine.world.builders.mesh')
 
 local L = {}
 
@@ -14,7 +13,7 @@ function L.build(lab)
             friction = 0.6,
         })
         body:addCollider({ name = 'Box', shape = 'Box', size = size })
-        Mesh.create(world, {
+        world:create('Mesh3D', {
             name = name .. 'Visual',
             size = size,
             color = color or { 0.2, 0.35, 0.45 },
@@ -42,7 +41,7 @@ function L.build(lab)
             shaderPath = 'scene://shaders/tint3D.glsl',
             uniforms = { tintEffect = { 0.7, 1, 1.4 } },
         }, group)
-        local gem = Mesh.create(world, {
+        local gem = world:create('Mesh3D', {
             name = 'Crystal' .. i,
             shape = 'Sphere',
             position = { p[1], p[2] + 24, p[3] },
@@ -57,7 +56,7 @@ function L.build(lab)
     platform('PracticeStep1', { -100, 12, -70 }, { 45, 12, 45 })
     platform('PracticeStep2', { -100, 30, -10 }, { 45, 12, 45 })
     platform('SlideGateRoof', { 0, 28, 25 }, { 45, 6, 28 }, { 0.8, 0.3, 0.1 })
-    local mix = Mesh.create(world, {
+    local mix = world:create('Mesh3D', {
         name = 'MaterialMixColumn',
         position = { -45, 22, -10 },
         size = { 16, 44, 16 },

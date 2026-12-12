@@ -8,7 +8,8 @@ Content.COLUMNS, Content.ROWS, Content.CELL = 30, 15, 32
 function Content.new(scene)
     scene.root:find('World3D/World2D').layoutMode = 'Viewport'
     scene.showStats = false
-    scene.world.environment.debug.gizmos.enabled = false
+    local world3D = scene.root:find({ className = 'World3D' })
+    world3D.environment.debug.gizmos.enabled = false
     return setmetatable({ scene = scene, brush = 'ground', overlay = {}, snapshot = nil }, Content)
 end
 
@@ -57,7 +58,8 @@ function Content:refreshOverlay()
 end
 
 function Content:update(dt)
-    self.scene.world:updateNodes(dt)
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
 end
 
 return Content

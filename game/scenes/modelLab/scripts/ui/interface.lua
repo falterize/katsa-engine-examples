@@ -1,5 +1,4 @@
 local ipairs = require('source.engine.math.array').ipairs
-local Mesh = require('source.engine.world.builders.mesh')
 local Models = require('source.engine.import.models')
 local Theme = require('source.engine.ui.style.theme')
 
@@ -52,13 +51,13 @@ function Interface.create(self)
     end
     button('Drop collision test cube', function()
         self.dropCount = (self.dropCount or 0) + 1
-        local body = scene.world:create('Body3D', {
+        local body = scene.root:find({ className = 'World3D' }):create('Body3D', {
             name = 'TestDrop' .. self.dropCount,
             position = { -65, 110, 55 },
             restitution = 0.6,
         })
         body:addCollider({ name = 'Box', shape = 'Box', size = { 6, 6, 6 } })
-        Mesh.create(scene.world, {
+        scene.root:find({ className = 'World3D' }):create('Mesh3D', {
             name = 'TestDropVisual' .. self.dropCount,
             size = { 6, 6, 6 },
             color = { 1, 0.15, 0.15 },

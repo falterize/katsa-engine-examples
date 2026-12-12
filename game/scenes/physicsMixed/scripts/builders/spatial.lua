@@ -1,4 +1,3 @@
-local Mesh = require('source.engine.world.builders.mesh')
 
 local Spatial = {}
 
@@ -12,7 +11,7 @@ function Spatial.create(state)
     scene.camera.position = { 0, 5, -14 }
     scene.camera.rotation = { -12, 0, 0 }
     local function box(name, position, size, kind)
-        local mesh = Mesh.create(scene.world, {
+        local mesh = scene.root:find({ className = 'World3D' }):create('Mesh3D', {
             name = name,
             position = position,
             size = size,
@@ -30,14 +29,14 @@ function Spatial.create(state)
         box('Crate3D_' .. i, { i % 3 * 2 - 2, i * 1.8, 5 }, { 1.3, 1.3, 1.3 })
     end
     local owner =
-        scene.world:create('Body3D', { name = 'EditedHullBody3D', position = { 4, 6, 5 } })
-    local mesh = Mesh.create(scene.world, {
+        scene.root:find({ className = 'World3D' }):create('Body3D', { name = 'EditedHullBody3D', position = { 4, 6, 5 } })
+    local mesh = scene.root:find({ className = 'World3D' }):create('Mesh3D', {
         name = 'HullSource3D',
         size = { 2, 2, 2 },
         color = { 0.2, 0.8, 0.5 },
         surfaceAppearance = { colorMap = 'white' },
     }, owner)
-    local collider = scene.world:create('Collider3D', { collisionLevel = 'Single Convex' }, owner)
+    local collider = scene.root:find({ className = 'World3D' }):create('Collider3D', { collisionLevel = 'Single Convex' }, owner)
     local points, indices = collider:getPointsFromMesh(mesh)
     for _, point in ipairs(points) do
         if point[2] > 0 then

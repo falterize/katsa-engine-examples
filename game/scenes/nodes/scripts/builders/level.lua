@@ -1,13 +1,13 @@
-local Mesh = require('source.engine.world.builders.mesh')
 local UI = require('source.engine.ui')
 local object = require('./object')
 
 local Nodes = {}
 
 function Nodes.build(self, scene)
-    self.pivot = scene.world:create('OrbitNode', { name = 'OrbitRoot', position = { 0, 45, 90 } })
+    local world3D = scene.root:find({ className = 'World3D' })
+    self.pivot = world3D:create('OrbitNode', { name = 'OrbitRoot', position = { 0, 45, 90 } })
     self.pivot:setProcess(true)
-    self.satellite = Mesh.create(scene.world, {
+    self.satellite = world3D:create('Mesh3D', {
         name = 'Satellite',
         position = { 55, 0, 0 },
         size = { 20, 20, 20 },
@@ -47,7 +47,7 @@ function Nodes.build(self, scene)
         { layerGroup = 'Player', color = { 0.2, 0.5, 1 } }
     )
     scene.camera.layerGroup = 'Default'
-    self.alternate = scene.world:create('Camera3D', {
+    self.alternate = world3D:create('Camera3D', {
         name = 'SideCamera',
         position = { -180, 80, 90 },
         rotation = { -12, 90, 0 },

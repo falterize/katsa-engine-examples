@@ -1,4 +1,3 @@
-local Mesh = require('source.engine.world.builders.mesh')
 local Geometry = require('source.engine.graphics.geometry.primitives')
 
 local Level = {}
@@ -15,7 +14,8 @@ function Level.tiledPlane(scene, repeats)
 end
 
 function Level.create(scene)
-    local world, environment = scene.world, scene.world.environment
+    local world3D = scene.root:find({ className = 'World3D' })
+    local world, environment = scene.world, world3D.environment
     environment.debug.gizmos.enabled = false
     environment.ambient = { 130, 134, 144 }
     environment.toneMapping = false
@@ -30,7 +30,7 @@ function Level.create(scene)
     shadows.enabled, shadows.resolution, shadows.distance = true, 1024, 24
     shadows.fadeDistance, shadows.near = 4, 0.05
     shadows.bias, shadows.normalBias = 0.001, 0.015
-    Mesh.create(world, {
+    world:create('Mesh3D', {
         name = 'Ground',
         geometry = Level.tiledPlane(scene, 10),
         size = { 20, 0, 20 },

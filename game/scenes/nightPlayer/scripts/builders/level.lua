@@ -1,5 +1,4 @@
 local ipairs = require('source.engine.math.array').ipairs
-local Mesh = require('source.engine.world.builders.mesh')
 local Character = require('source.engine.physics.3d.character')
 local UI = require('source.engine.ui')
 local object = require('./object')
@@ -7,9 +6,10 @@ local object = require('./object')
 local NightPlayer = {}
 
 function NightPlayer.build(self, scene)
-    scene.world.environment.ambient = { 3, 5, 9 }
-    scene.world.environment.sky.brightness = 0.025
-    scene.world.lights[1].enabled = false
+    local world3D = scene.root:find({ className = 'World3D' })
+    world3D.environment.ambient = { 3, 5, 9 }
+    world3D.environment.sky.brightness = 0.025
+    world3D.lights[1].enabled = false
     for i = 1, 6 do
         object.create(
             scene,
@@ -36,8 +36,8 @@ function NightPlayer.build(self, scene)
         { surfaceAppearance = { colorMap = 'bricks' } },
         { density = 2, friction = 0.6 }
     )
-    scene.world.environment.shadows.enabled = true
-    scene.world.environment.shadows.resolution = 512
+    world3D.environment.shadows.enabled = true
+    world3D.environment.shadows.resolution = 512
     self.dayHour = 0
     self.player = object.create(
         scene,
@@ -60,7 +60,7 @@ function NightPlayer.build(self, scene)
     self.first = scene.camera
     self.first.parent = scene.root:find('World3D')
     self.first.position = { 0, 0, 0 }
-    self.third = scene.world:create('Camera3D', {
+    self.third = world3D:create('Camera3D', {
         name = 'ThirdPerson',
         position = { 0, 60, -140 },
         rotation = { 0, 0, 0 },
@@ -77,7 +77,7 @@ function NightPlayer.build(self, scene)
     scene.physics3D.beforeStep = function()
         scene.character:step()
     end
-    self.flashlight = scene.world:create('SpotLight3D', {
+    self.flashlight = world3D:create('SpotLight3D', {
         name = 'HeadFlashlight',
         position = { 0, 0, 0 },
         range = 330,
@@ -89,7 +89,7 @@ function NightPlayer.build(self, scene)
         shadowLayers = 1, -- Exclude the capsule containing the head emitter.
     })
     self.flashlight.parent = self.head
-    self.trampoline = scene.world:create('BouncePad', {
+    self.trampoline = world3D:create('BouncePad', {
         name = 'Trampoline',
         position = { -55, 3, 60 },
         size = { 50, 6, 50 },
@@ -97,7 +97,7 @@ function NightPlayer.build(self, scene)
     })
     self.trampoline:bindPhysics(scene.physics3D, self.player)
     self.trampoline:setProcess(true)
-    self.portalButton = scene.world:create('SceneButton', {
+    self.portalButton = world3D:create('SceneButton', {
         name = 'SceneButton',
         position = { 55, 3, 70 },
         size = { 35, 6, 35 },
@@ -132,14 +132,14 @@ function NightPlayer.build(self, scene)
             backgroundTransparency = 0.1,
         }, label.ui.content)
     end
-    self.interactCube = Mesh.create(scene.world, {
+    self.interactCube = world3D:create('Mesh3D', {
         name = 'InteractLamp',
         position = { 0, 45, 35 },
         size = { 16, 16, 16 },
         color = { 1, 0.45, 0.1 },
         lightInfluence = 0,
     })
-    local detector = scene.world:create(
+    local detector = world3D:create(
         'Button3D',
         { name = 'ToggleFlashlight', radius = 140 },
         self.interactCube

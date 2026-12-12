@@ -64,7 +64,7 @@ end
 function Content:update(dt)
     local scene, walker, voxels = self.scene, self.walker, self.voxels
     -- Node updates deliver the Actor's answers, so they run even before the player spawns.
-    scene.world:updateNodes(dt)
+    scene.root:find({ className = 'World3D' }):updateNodes(dt)
     voxels:update(walker.x, walker.z)
     if not self.spawned and not self:spawn() then
         self:updateStatus()

@@ -1,7 +1,6 @@
 local ipairs = require('source.engine.math.array').ipairs
 local pairs = require('source.engine.math.array').pairs
 local Base = require('./builders.rig')
-local Mesh = require('source.engine.world.builders.mesh')
 
 local Lab = {}
 Lab.__index = Lab
@@ -9,7 +8,8 @@ Lab.__index = Lab
 function Lab.new(scene)
     local self = Base.new(scene)
     setmetatable(self, Lab)
-    scene.world.byName.ModelLabFloor:destroy()
+    local world3D = scene.root:find({ className = 'World3D' })
+    world3D.byName.ModelLabFloor:destroy()
     scene.root:find('World3D'):find('FloorPhysics', true):destroy()
     self.track:stop(0)
     self.animator.debugEnabled = false
@@ -40,7 +40,7 @@ function Lab.new(scene)
             restitution = 0.25,
         })
         w:create('Collider3D', { shape = 'Box', size = size }, n)
-        Mesh.create(w, {
+        w:create('Mesh3D', {
             name = name .. 'Visual',
             size = size,
             color = color or { 0.3, 0.65, 0.9 },
@@ -114,7 +114,7 @@ function Lab.new(scene)
         local weight =
             w:create('Body3D', { name = 'HandRopeWeight', position = { p[1], p[2] - 20, p[3] } })
         w:create('Collider3D', { shape = 'Sphere', radius = 4 }, weight)
-        Mesh.create(w, {
+        w:create('Mesh3D', {
             name = 'HandRopeVisual',
             shape = 'Sphere',
             size = { 8, 8, 8 },
@@ -123,7 +123,7 @@ function Lab.new(scene)
         local endpoint = w:create('Attachment3D', { name = 'HandRopeEndpoint' }, weight)
         -- The marker lives at the world root. A RemoteTransform3D under the hand tool pushes its
         -- world position onto it every frame, without making the marker a child of the model.
-        self.handMarker = Mesh.create(w, {
+        self.handMarker = w:create('Mesh3D', {
             name = 'HandMarker',
             shape = 'Sphere',
             size = { 5, 5, 5 },
@@ -159,7 +159,7 @@ function Lab:dropBalls()
             restitution = 0.35,
         })
         w:create('Collider3D', { shape = 'Sphere', radius = 6 }, body)
-        Mesh.create(w, {
+        w:create('Mesh3D', {
             name = 'RollingVisual' .. self.dropCount,
             shape = 'Sphere',
             size = { 12, 12, 12 },

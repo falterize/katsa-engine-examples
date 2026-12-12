@@ -47,7 +47,7 @@ function Interface.create(state)
     local scene = state.scene
     local ui = scene.root:find('World3D/World2D')
     -- The style sheet is a node (theme and styles folder in the Inspector); code uses its styler.
-    local stylerNode = scene.world:create('UIStyler', {
+    local stylerNode = scene.root:find({ className = 'World3D' }):create('UIStyler', {
         name = 'UIStyler',
         theme = 'dark',
         stylesFolder = 'scene://styles',

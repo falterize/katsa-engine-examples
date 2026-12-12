@@ -6,7 +6,8 @@ local HeroTree = require('game.characters.heroTree')
 local PlayerBody = {}
 
 function PlayerBody.create(scene)
-    local root = scene.world.prefabs:instantiate('scene://prefabs/player', { name = 'LocalPlayer' })
+    local world3D = scene.root:find({ className = 'World3D' })
+    local root = world3D.prefabs:instantiate('scene://prefabs/player', { name = 'LocalPlayer' })
     local body = root:find('Player')
     local collider = body:find('Capsule')
     body:update(0)

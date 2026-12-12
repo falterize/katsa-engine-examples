@@ -10,7 +10,7 @@ function Simulation:update3D(dt)
     if scene.physics3D then
         scene.physics3D:update(dt)
     end
-    scene.world:updateNodes(dt)
+    scene.root:find({ className = 'World3D' }):updateNodes(dt)
 end
 
 function Simulation:update2D(dt)

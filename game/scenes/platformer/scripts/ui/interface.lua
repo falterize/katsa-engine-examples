@@ -98,7 +98,7 @@ function Interface.create(lab)
             radius = Theme.corner,
         }, panel)
         node:connect('press', function()
-            local s = scene.world.environment.shadows
+            local s = scene.root:find({ className = 'World3D' }).environment.shadows
             s.mode = s.mode == 'Standard' and 'Realistic' or 'Standard'
         end)
     end

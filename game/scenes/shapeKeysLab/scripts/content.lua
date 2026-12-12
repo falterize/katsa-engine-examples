@@ -1,5 +1,4 @@
 local Models = require('source.engine.import.models')
-local Mesh = require('source.engine.world.builders.mesh')
 
 -- Shape keys (Blender) arrive as glTF morph targets. assets/models/blob.glb is produced by
 -- tools/import/makeShapeKeyDemo.py (the same script writes a .blend when run inside Blender).
@@ -20,7 +19,7 @@ function Lab.new(scene)
         color = { 255, 238, 210 },
         brightness = 1.1,
     })
-    Mesh.create(world, {
+    world:create('Mesh3D', {
         name = 'Floor',
         shape = 'Plane',
         position = { 0, -3, 0 },
@@ -65,7 +64,8 @@ function Lab:update(dt)
             end
         end
     end
-    self.scene.world:updateNodes(dt)
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
 end
 
 return Lab

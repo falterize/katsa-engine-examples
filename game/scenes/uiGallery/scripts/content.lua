@@ -7,7 +7,8 @@ function Demo.new(scene)
     scene.root:find('World3D/World2D').layoutMode = 'Viewport'
     scene.showStats = false
     scene.camera.position = { 0, 30, -80 }
-    scene.world.environment.debug.gizmos.enabled = false
+    local world3D = scene.root:find({ className = 'World3D' })
+    world3D.environment.debug.gizmos.enabled = false
     return setmetatable({ scene = scene, presses = 0 }, Demo)
 end
 
@@ -27,7 +28,8 @@ function Demo:update(dt)
         self.left.canvasSize[4] = narrow and 1500 or 1040
     end
     self.right.visible = true
-    self.scene.world:updateNodes(dt)
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
 end
 
 return Demo

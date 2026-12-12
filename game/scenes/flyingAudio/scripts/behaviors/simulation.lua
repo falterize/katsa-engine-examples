@@ -43,7 +43,7 @@ function Methods:update(dt)
         self.flying.physics:setVelocity(self.velocity)
     end
     scene.physics3D:update(dt)
-    scene.world:updateNodes(dt)
+    scene.root:find({ className = 'World3D' }):updateNodes(dt)
 end
 
 return Methods

@@ -8,7 +8,8 @@ end
 function Simulation:update3D(dt)
     local lab = self.lab
     lab.scene.physics3D:update(dt)
-    lab.scene.world:updateNodes(dt)
+    local world3D = lab.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
     if lab.info then
         lab.info.text = string.format(
             'Wave: %s / Order %d / Speed %.2f / Weight %.2f\n10 attachment constraints; rolling '

@@ -17,7 +17,7 @@ function Simulation:update3D(dt)
     if state.update then
         state:update(dt)
     else
-        state.scene.world:updateNodes(dt)
+        state.scene.root:find({ className = 'World3D' }):updateNodes(dt)
     end
 end
 

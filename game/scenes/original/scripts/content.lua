@@ -1,6 +1,5 @@
 local unpack = require('source.engine.math.array').unpack
 local ipairs = require('source.engine.math.array').ipairs
-local Mesh = require('source.engine.world.builders.mesh')
 
 local Scene = {}
 Scene.__index = Scene
@@ -9,7 +8,7 @@ function Scene.new(scene)
     local data = require('scene.scripts.data.layout')
     for _, entry in ipairs(data.objects) do
         local a = entry.args
-        Mesh.create(scene.world, {
+        scene.root:find({ className = 'World3D' }):create('Mesh3D', {
             name = tostring(a[1]),
             shape = entry.shape,
             position = { unpack(a[2]) },
@@ -17,12 +16,11 @@ function Scene.new(scene)
             surfaceAppearance = { colorMap = a[4] },
         })
     end
-    scene.world.byName.Sphinx.size[2] = 150
+    scene.root:find({ className = 'World3D' }).byName.Sphinx.size[2] = 150
     for _, a in ipairs(data.lights) do
-        scene.world:addLight({
+        scene.root:find({ className = 'World3D' }):create(a[3], {
             name = a[1],
             position = { unpack(a[2]) },
-            type = a[3],
             rotation = { unpack(a[4]) },
             color = { unpack(a[5]) },
             brightness = a[6],
@@ -39,7 +37,8 @@ function Scene.new(scene)
 end
 
 function Scene:update(dt)
-    self.scene.world:updateNodes(dt)
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
 end
 
 return Scene

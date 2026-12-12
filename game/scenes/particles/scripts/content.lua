@@ -1,7 +1,6 @@
 local unpack = require('source.engine.math.array').unpack
 local ipairs = require('source.engine.math.array').ipairs
 local pairs = require('source.engine.math.array').pairs
-local Mesh = require('source.engine.world.builders.mesh')
 local copy = require('source.engine.animation.clips.bindings').copy
 
 -- All effect presets and lab behavior belong to the example, not the engine.
@@ -107,27 +106,28 @@ local names = { 'Smoke', 'Dust', 'Sparks', 'Fire', 'Attraction' }
 
 function Lab.new(scene)
     local self = setmetatable({ scene = scene, emitters = {} }, Lab)
-    scene.world.environment.ambient = { 170, 170, 180 }
-    scene.world.environment.debug.gizmos.enabled = false
-    scene.world.environment.fog.enabled = false
-    scene.world.environment.shadows.enabled = false
+    local world3D = scene.root:find({ className = 'World3D' })
+    world3D.environment.ambient = { 170, 170, 180 }
+    world3D.environment.debug.gizmos.enabled = false
+    world3D.environment.fog.enabled = false
+    world3D.environment.shadows.enabled = false
     scene:createPhysics3D({ unitsPerMeter = 20 })
-    scene.world.physics = scene.physics3D
-    Mesh.create(scene.world, {
+    world3D.physics = scene.physics3D
+    world3D:create('Mesh3D', {
         name = 'ParticleFloor',
         position = { 0, -5, 70 },
         size = { 500, 10, 400 },
         surfaceAppearance = { colorMap = 'stone' },
     })
-    local floor = scene.world:create(
+    local floor = world3D:create(
         'Body3D',
         { name = 'FloorBody', bodyType = 'Static', position = { 0, -5, 70 } }
     )
-    scene.world:create('Collider3D', { shape = 'Box', size = { 500, 10, 400 } }, floor)
+    world3D:create('Collider3D', { shape = 'Box', size = { 500, 10, 400 } }, floor)
     scene.camera.position, scene.camera.rotation = { 0, 95, -145 }, { -12, 0, 0 }
     scene.camera.drawDistance = 1200
     for i, name in ipairs(names) do
-        local support = scene.world:create(
+        local support = world3D:create(
             'Attachment3D',
             { name = name .. 'Anchor', position = { (i - 3) * 60, 8, 80 } }
         )
@@ -138,8 +138,8 @@ function Lab.new(scene)
         for key, value in pairs(presets[name]) do
             props[key] = copy(value)
         end
-        self.emitters[i] = scene.world:create('ParticleEmitter3D', props, support)
-        local board = scene.world:create('BillboardUI', {
+        self.emitters[i] = world3D:create('ParticleEmitter3D', props, support)
+        local board = world3D:create('BillboardUI', {
             name = name .. 'Label',
             size = { 0, 90, 0, 24 },
             canvasSize = { 0, 90, 0, 24 },
@@ -153,7 +153,7 @@ function Lab.new(scene)
             backgroundColor = { 0.02, 0.05, 0.1 },
             backgroundTransparency = 0.25,
         }, board.ui.content)
-        Mesh.create(scene.world, {
+        world3D:create('Mesh3D', {
             name = name .. 'Stand',
             position = { (i - 3) * 60, 2, 80 },
             size = { 20, 4, 20 },
@@ -182,7 +182,8 @@ end
 
 function Lab:update(dt)
     self.scene.physics3D:update(dt)
-    self.scene.world:updateNodes(dt)
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
     if self.status then
         self.scene.package:require('scripts.ui.panels.controls').update(self)
     end

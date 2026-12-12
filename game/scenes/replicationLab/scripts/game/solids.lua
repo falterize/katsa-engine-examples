@@ -40,7 +40,7 @@ function Solids:add(mesh)
     local p, size = worldPosition(mesh), mesh.size
     self.proxies[mesh] = {
         moving = moving,
-        body = self.scene.world:create('Body3D', {
+        body = self.scene.root:find({ className = 'World3D' }):create('Body3D', {
             name = 'SolidProxy' .. self.count,
             bodyType = moving and 'Kinematic' or 'Static',
             position = p,

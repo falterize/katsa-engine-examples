@@ -14,7 +14,7 @@ end
 function Motion:toggleCube()
     self.cubeEnabled = not self.cubeEnabled
     if self.cubeEnabled then
-        self.cube = self.scene.world.byName['Cube10.2']
+        self.cube = self.scene.root:find({ className = 'World3D' }).byName['Cube10.2']
         self.cubeY = self.cube.position.y
         self.cubeYaw = self.cube.rotation.y
         self.cubeStart = self.time
@@ -27,7 +27,7 @@ function Motion:toggleLights()
     if self.lightsEnabled then
         self.lights = {}
         self.lightStart = self.time
-        for i, light in ipairs(self.scene.world.lights) do
+        for i, light in ipairs(self.scene.root:find({ className = 'World3D' }).lights) do
             self.lights[i] = {
                 node = light,
                 x = light.position.x,

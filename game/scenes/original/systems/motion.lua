@@ -20,7 +20,7 @@ end
 function Motion:update3D(dt)
     local scene = self.scene
     if scene.demoAnimations then
-        local o = scene.world.byName
+        local o = scene.root:find({ className = 'World3D' }).byName
         local angle = scene.time.elapsed * 200
         local cube = o.SpinningCube
         cube.position[2] = math.sin(math.rad(angle)) * 15
@@ -38,7 +38,7 @@ function Motion:update3D(dt)
         scene.nextRainbow = scene.time.elapsed + 1 / motion.hz
         local phase = scene.time.elapsed * 2 * math.pi / math.max(0.1, motion.period)
         local angle = math.rad(math.sin(phase) * motion.arc)
-        local l = scene.world.lights[2]
+        local l = scene.root:find({ className = 'World3D' }).lights[2]
         l.position[1] = motion.center[1] + math.sin(angle) * motion.amplitude
         l.position[2] = motion.center[2]
         l.position[3] = motion.center[3] + (math.cos(angle) - 1) * motion.amplitude

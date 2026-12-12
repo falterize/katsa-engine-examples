@@ -19,7 +19,7 @@ end
 function CharacterSync:presentation()
     local scene = self.scene
     if scene.character then
-        scene.world:setInteractionSource(scene.character.body.node)
+        scene.root:find({ className = 'World3D' }):setInteractionSource(scene.character.body.node)
     end
 end
 

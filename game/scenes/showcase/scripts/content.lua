@@ -1,4 +1,3 @@
-local Mesh = require('source.engine.world.builders.mesh')
 
 -- The scene is one seamless loop: every moving part makes whole turns in LOOP seconds, and the
 -- palette is the logo's (crimson, magenta, violet on black).
@@ -52,14 +51,14 @@ function Showcase.new(scene, captureFps)
     environment.fog.volumetricDistance = 260
     environment.lightSettings.maxActiveLights = 8
 
-    Mesh.create(world, {
+    world:create('Mesh3D', {
         name = 'Floor',
         shape = 'Plane',
         position = { 0, 0, 0 },
         size = { 900, 0, 900 },
         surfaceAppearance = { color = { 0.16, 0.1, 0.2 }, metalness = 0.6, roughness = 0.3 },
     })
-    self.core = Mesh.create(world, {
+    self.core = world:create('Mesh3D', {
         name = 'Core',
         shape = 'Sphere',
         position = { 0, 26, 0 },
@@ -74,7 +73,7 @@ function Showcase.new(scene, captureFps)
     })
     for i = 1, ORBS do
         local color = PALETTE[(i - 1) % 3 + 1]
-        self.orbs[i] = Mesh.create(world, {
+        self.orbs[i] = world:create('Mesh3D', {
             name = 'Orb' .. i,
             shape = i % 2 == 0 and 'Sphere' or 'Capsule',
             size = { 7, 7, 7 },
@@ -95,9 +94,8 @@ function Showcase.new(scene, captureFps)
     })
     for i = 1, 3 do
         local color = PALETTE[i]
-        self.lights[i] = world:addLight({
+        self.lights[i] = world:create('PointLight3D', {
             name = 'Light' .. i,
-            type = 'PointLight3D',
             position = { 0, 30, 0 },
             range = 220,
             radius = 20,
@@ -169,7 +167,8 @@ end
 function Showcase:update(dt)
     self.time = self.time + dt
     self:pose()
-    self.scene.world:updateNodes(dt)
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
 end
 
 return Showcase

@@ -125,8 +125,9 @@ function Lab.new(scene)
             self.abilities:slide()
         end
     end)
-    if not scene.world.shaderLayers.priorities.Screen then
-        scene.world.shaderLayers:add('Screen')
+    local world3D = scene.root:find({ className = 'World3D' })
+    if not world3D.shaderLayers.priorities.Screen then
+        world3D.shaderLayers:add('Screen')
     end
     self.blur = scene.root:find('World3D/World2D'):create('Shader2D', {
         name = 'SpeedBlur',
@@ -208,7 +209,7 @@ function Lab:update(dt)
     if p[2] < -100 then
         self:respawn()
     end
-    scene.world:updateNodes(dt)
+    scene.root:find({ className = 'World3D' }):updateNodes(dt)
     if self.status then
         self.status.text = string.format(
             'Crystals %d/%d | %s | Speed %.0f',

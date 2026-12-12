@@ -14,9 +14,10 @@ function Lab.new(scene)
         scanlines = 0.15,
         distortion = 0.004,
     }, Lab)
-    scene.world.environment.debug.gizmos.enabled = false
-    scene.world.environment.sky.enabled = false
-    local layers = scene.world.shaderLayers
+    local world3D = scene.root:find({ className = 'World3D' })
+    world3D.environment.debug.gizmos.enabled = false
+    world3D.environment.sky.enabled = false
+    local layers = world3D.shaderLayers
     layers:add('Static', 10)
     layers:add('Pixel', 20)
     -- Pixel replaces the default 2D effects; neither CRT nor Pixel processes this scene's 3D render.
@@ -67,7 +68,8 @@ function Lab:sync()
 end
 
 function Lab:update(dt)
-    self.scene.world:updateNodes(dt)
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
     local ui = self.scene.root:find('World3D/World2D')
     local narrow = ui.width < 680
     self.controls.size = narrow and { 0.42, -8, 1, -16 } or { 0, 238, 1, -16 }

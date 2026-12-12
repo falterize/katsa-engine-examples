@@ -1,6 +1,5 @@
 -- Breaking, placing and picking blocks along the view ray, plus the black selection outline.
 local Geometry = require('source.engine.graphics.geometry.primitives')
-local Mesh = require('source.engine.world.builders.mesh')
 local Raycast = require('../world.raycast')
 
 local Interaction = {}
@@ -64,7 +63,8 @@ function Interaction.new(scene, world, walker, hotbar, camera, settings)
         eye = settings.eyeHeight,
         target = nil,
     }, Interaction)
-    self.outline = Mesh.create(scene.world, {
+    local world3D = scene.root:find({ className = 'World3D' })
+    self.outline = world3D:create('Mesh3D', {
         name = 'Selection',
         geometry = outlineGeometry(),
         color = { 0, 0, 0 },

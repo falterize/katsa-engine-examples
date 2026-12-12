@@ -1,4 +1,3 @@
-local Mesh = require('source.engine.world.builders.mesh')
 local Arena = require('./arena')
 
 -- The jump yard east of the arena: a long curb, a pond (NavArea3D), a small platform reached by a
@@ -45,7 +44,7 @@ function Yard.build(world)
     )
     -- The pond (south of the platform) is only a picture for the eyes; the NavArea3D below is what
     -- agents price.
-    Mesh.create(world, {
+    world:create('Mesh3D', {
         name = 'PondVisual',
         size = { 6, 0.06, 6 },
         color = { 0.15, 0.4, 0.85 },

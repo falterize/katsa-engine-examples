@@ -5,7 +5,8 @@ Demo.__index = Demo
 function Demo.new(scene)
     scene.root:find('World3D/World2D').layoutMode = 'Viewport'
     scene.showStats = false
-    scene.world.environment.debug.gizmos.enabled = false
+    local world3D = scene.root:find({ className = 'World3D' })
+    world3D.environment.debug.gizmos.enabled = false
     return setmetatable({
         scene = scene,
         selected = 3,
@@ -56,7 +57,8 @@ function Demo.new(scene)
 end
 
 function Demo:update(dt)
-    self.scene.world:updateNodes(dt)
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
 end
 
 return Demo

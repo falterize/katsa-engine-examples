@@ -1,4 +1,3 @@
-local Mesh = require('source.engine.world.builders.mesh')
 local Models = require('source.engine.import.models')
 
 -- The XBot faces the camera and both hands follow a ball that floats in front of its chest. The
@@ -23,7 +22,7 @@ function Lab.new(scene)
     world.environment.fog.enabled = false
     world.environment.sky.enabled = false
     world.environment.ambient = { 160, 175, 190 }
-    Mesh.create(world, {
+    world:create('Mesh3D', {
         name = 'IKFloor',
         position = { 0, -3, 0 },
         size = { 300, 6, 200 },
@@ -63,7 +62,7 @@ function Lab.new(scene)
     scene.camera.position = { 0, self.center[2] + 0.1 * reach, self.center[3] - 1.9 * reach }
     scene.camera.rotation = { -3, 0, 0 }
 
-    self.ball = Mesh.create(world, {
+    self.ball = world:create('Mesh3D', {
         name = 'IKBall',
         shape = 'Sphere',
         size = { 0.4 * reach, 0.4 * reach, 0.4 * reach },
@@ -71,7 +70,7 @@ function Lab.new(scene)
         position = self.center,
     })
     local function hint(name, shoulder, side)
-        return Mesh.create(world, {
+        return world:create('Mesh3D', {
             name = name,
             size = { 0.1 * reach, 0.1 * reach, 0.1 * reach },
             color = { 0.9, 0.85, 0.2 },
@@ -84,7 +83,7 @@ function Lab.new(scene)
     end
     self.rightHint = hint('RightElbowHint', right, 1)
     self.leftHint = hint('LeftElbowHint', left, -1)
-    self.lookTarget = Mesh.create(world, {
+    self.lookTarget = world:create('Mesh3D', {
         name = 'LookTarget',
         shape = 'Sphere',
         size = { 0.05 * reach, 0.05 * reach, 0.05 * reach },
@@ -162,7 +161,8 @@ function Lab:update(dt)
         c[3] + math.sin(t * 0.45) * 0.12 * r,
     }
     self.lookTarget.position = { self.ball.position[1], c[2] + 0.55 * r, self.ball.position[3] }
-    self.scene.world:updateNodes(dt)
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
 end
 
 return Lab

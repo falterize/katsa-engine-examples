@@ -37,13 +37,14 @@ function FreeCamera:presentation()
         node:connect('release', releaseButton)
         node:connect('cancel', releaseButton)
         node._cameraControlEligible = node.visible
-        node.visible = node.visible and scene.world.activeCamera ~= nil
+        node.visible = node.visible and scene.root:find({ className = 'World3D' }).currentCamera ~= nil
         self.buttons[#self.buttons + 1] = node
     end
 end
 
 function FreeCamera:beforeUI()
-    local active = self.scene.world.activeCamera ~= nil
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    local active = world3D.currentCamera ~= nil
     for _, node in ipairs(self.buttons) do
         node.visible = active and node._cameraControlEligible
     end

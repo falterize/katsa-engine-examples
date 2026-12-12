@@ -1,5 +1,4 @@
 local ipairs = require('source.engine.math.array').ipairs
-local Mesh = require('source.engine.world.builders.mesh')
 
 local Demo = {}
 Demo.__index = Demo
@@ -17,13 +16,13 @@ function Demo.new(scene)
     world.environment.fog.enabled = false
     world.environment.shadows.enabled = true
     require('scene.scripts.lighting.directional').create(world).enabled = true
-    Mesh.create(world, {
+    world:create('Mesh3D', {
         name = 'Floor',
         position = { 0, -4, 70 },
         size = { 350, 8, 240 },
         surfaceAppearance = { colorMap = 'stone' },
     })
-    local cube = Mesh.create(world, {
+    local cube = world:create('Mesh3D', {
         name = 'SixFaceCube',
         position = { -55, 30, 40 },
         size = { 45, 55, 45 },
@@ -39,7 +38,7 @@ function Demo.new(scene)
         }, cube)
         self.panels[#self.panels + 1] = panel
     end
-    local sign = Mesh.create(world, {
+    local sign = world:create('Mesh3D', {
         name = 'Sign',
         position = { 45, 32, 50 },
         rotation = { 0, -15, 0 },
@@ -56,7 +55,7 @@ function Demo.new(scene)
         onTop = false,
     }, socket)
     self.panels[#self.panels + 1] = self.socketPanel
-    local tile = Mesh.create(world, {
+    local tile = world:create('Mesh3D', {
         name = 'LitterTile',
         position = { 0, 0.5, 10 },
         size = { 42, 1, 30 },
@@ -69,7 +68,7 @@ function Demo.new(scene)
         face = 'Top',
         lightInfluence = 1,
     }, tile)
-    local tiled = Mesh.create(world, {
+    local tiled = world:create('Mesh3D', {
         name = 'TiledSign',
         position = { 140, 25, 105 },
         size = { 60, 45, 3 },
@@ -84,7 +83,7 @@ function Demo.new(scene)
         color = { 0.5, 0.9, 1 },
         transparency = 0.15,
     }, tiled)
-    local grid = Mesh.create(world, {
+    local grid = world:create('Mesh3D', {
         name = 'GridSign',
         position = { 210, 25, 105 },
         size = { 60, 45, 3 },
@@ -107,7 +106,7 @@ function Demo.new(scene)
         onTop = true,
         zIndex = 2,
     }, socket)
-    self.movingSupport = Mesh.create(world, {
+    self.movingSupport = world:create('Mesh3D', {
         name = 'MovingSupport',
         position = { 35, 85, 120 },
         size = { 12, 12, 12 },
@@ -134,7 +133,7 @@ function Demo.new(scene)
     })
     -- Video: a TV (SurfaceUI) and a floating panel (BillboardUI) play the same clip; the interface
     -- script fills them with VideoFrame nodes.
-    local tv = Mesh.create(world, {
+    local tv = world:create('Mesh3D', {
         name = 'VideoTv',
         position = { -105, 25, 100 },
         rotation = { 0, 15, 0 },
@@ -159,7 +158,7 @@ function Demo.new(scene)
         onTop = false,
     })
     world:setInteractionSource(scene.camera) -- Explicit spectator interaction origin.
-    local clickTarget = Mesh.create(world, {
+    local clickTarget = world:create('Mesh3D', {
         name = 'ClickTarget',
         position = { 0, 18, 0 },
         size = { 24, 36, 24 },
@@ -182,7 +181,8 @@ function Demo:update(dt)
     self.movingSupport.position[1] = 35 + math.sin(self.elapsed) * 24
     self.movingSupport.rotation[2] = self.elapsed * 30
     self.movingSupport.rotation[3] = math.sin(self.elapsed * 0.6) * 25
-    self.scene.world:updateNodes(dt)
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
     self.status.text = 'Panel presses: '
         .. self.clicks
         .. ' | Orange cube: 3D tap / support offsets / tilted UI / Texture + Tiles'

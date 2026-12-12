@@ -1,5 +1,4 @@
 local ipairs = require('source.engine.math.array').ipairs
-local Mesh = require('source.engine.world.builders.mesh')
 
 local Preview = {}
 
@@ -15,20 +14,20 @@ function Preview.create(scene, frame, name)
     require('scene.scripts.lighting.directional').create(world).enabled = true
     root.currentCamera =
         root:create('Camera3D', { position = { 0, 28, -82 }, rotation = { -7, 0, 0 } })
-    local cube = Mesh.create(root, {
+    local cube = root:create('Mesh3D', {
         name = 'PatternCube',
         position = { 0, 12, 35 },
         size = { 38, 34, 38 },
         surfaceAppearance = { colorMap = 'bricks' },
     })
-    Mesh.create(root, {
+    root:create('Mesh3D', {
         name = 'PreviewFloor',
         position = { 0, -8, 35 },
         size = { 160, 4, 180 },
         color = { 0.5, 0.65, 0.8 },
         surfaceAppearance = { colorMap = 'stone' },
     })
-    Mesh.create(root, {
+    root:create('Mesh3D', {
         name = 'Stripe',
         position = { -32, 15, 45 },
         size = { 8, 40, 8 },

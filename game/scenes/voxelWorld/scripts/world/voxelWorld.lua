@@ -3,7 +3,6 @@
 -- results in, uploads finished meshes within a per-frame budget and answers block queries.
 local ffi = require('ffi')
 local Geometry = require('source.engine.graphics.geometry.primitives')
-local Mesh = require('source.engine.world.builders.mesh')
 
 local VoxelWorld = {}
 VoxelWorld.__index = VoxelWorld
@@ -242,7 +241,7 @@ local function upload(self, entry)
             }
         end
         -- Node names are unique and the old meshes stay until the new ones exist (no flicker).
-        nodes[part.sy] = Mesh.create(self.scene.world, {
+        nodes[part.sy] = self.scene.root:find({ className = 'World3D' }):create('Mesh3D', {
             name = ('Chunk %d,%d,%d v%d'):format(chunk.cx, chunk.cz, part.sy, chunk.version),
             geometry = Geometry.mesh(vertices),
             position = {

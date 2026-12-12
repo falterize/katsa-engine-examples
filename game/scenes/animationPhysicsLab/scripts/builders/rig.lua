@@ -1,5 +1,4 @@
 local ipairs = require('source.engine.math.array').ipairs
-local Mesh = require('source.engine.world.builders.mesh')
 local Models = require('source.engine.import.models')
 
 local Lab = {}
@@ -7,23 +6,24 @@ Lab.__index = Lab
 
 function Lab.new(scene)
     local self = setmetatable({ scene = scene }, Lab)
-    scene.world.environment.debug.gizmos.enabled = false
-    scene.world.environment.fog.enabled = false
-    scene.world.environment.sky.enabled = false
-    scene.world.environment.ambient = { 160, 175, 190 }
+    local world3D = scene.root:find({ className = 'World3D' })
+    world3D.environment.debug.gizmos.enabled = false
+    world3D.environment.fog.enabled = false
+    world3D.environment.sky.enabled = false
+    world3D.environment.ambient = { 160, 175, 190 }
     require('scene.scripts.lighting.directional').create(scene.world).enabled = true
-    scene.world.environment.shadows.enabled = true
+    world3D.environment.shadows.enabled = true
     scene:createPhysics3D({ unitsPerMeter = 20 })
-    scene.world.physics = scene.physics3D
+    world3D.physics = scene.physics3D
     scene.camera.position = { 0, 65, -105 }
     scene.camera.rotation = { -10, 0, 0 }
-    Mesh.create(scene.world, {
+    world3D:create('Mesh3D', {
         name = 'ModelLabFloor',
         position = { 0, -3, 70 },
         size = { 420, 6, 240 },
         surfaceAppearance = { colorMap = 'stone' },
     })
-    local floor = scene.world:create('Body3D', {
+    local floor = world3D:create('Body3D', {
         name = 'FloorPhysics',
         bodyType = 'Static',
         position = { 0, -3, 70 },
@@ -46,17 +46,17 @@ function Lab.new(scene)
     end)
     local hand = self.model.byNodeName['mixamorig:RightHand']
     if hand then
-        self.attachment = scene.world:create(
+        self.attachment = world3D:create(
             'Attachment3D',
             { name = 'HandTool', position = { 0, 3, 0 } },
             hand.instance
         )
-        Mesh.create(scene.world, {
+        world3D:create('Mesh3D', {
             name = 'HandToolVisual',
             size = { 4, 12, 4 },
             color = { 1, 0.45, 0.08 },
         }, self.attachment)
-        self.sparks = scene.world:create('ParticleEmitter3D', {
+        self.sparks = world3D:create('ParticleEmitter3D', {
             name = 'HandSparks',
             rate = 12,
             speed = { 6, 15 },
@@ -72,7 +72,7 @@ function Lab.new(scene)
         self.multi,
         { name = 'CubeTriangle', position = { -65, 0, 55 } }
     )
-    self.appearance = scene.world:create('SurfaceAppearance3D', {
+    self.appearance = world3D:create('SurfaceAppearance3D', {
         name = 'CubeSurface',
         normalMap = 'assets/textures/materials/normal.png',
         roughnessMap = 'assets/textures/materials/roughness.png',
@@ -85,13 +85,13 @@ function Lab.new(scene)
     self.colliders = {}
     for _, object in ipairs(self.multi.objects) do
         local level = object.name:find('Triangle') and 'Trimesh' or 'Single Convex'
-        local body = scene.world:create('Body3D', {
+        local body = world3D:create('Body3D', {
             name = object.name .. 'Physics',
             bodyType = 'Static',
             friction = 0.25,
             restitution = 0.8,
         }, object)
-        scene.world:create(
+        world3D:create(
             'Collider3D',
             { shape = 'Geometry', geometrySource = object, collisionLevel = level },
             body

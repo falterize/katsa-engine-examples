@@ -16,7 +16,8 @@ function Simulation:update3D(dt)
     if state.scene.physics3D then
         state.scene.physics3D:update(dt)
     end
-    state.scene.world:updateNodes(dt)
+    local world3D = state.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
 end
 
 -- Same for the World2D, with the delta scaled by the World2D's TimeScale. With 2D physics

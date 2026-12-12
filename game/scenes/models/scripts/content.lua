@@ -1,6 +1,5 @@
 local unpack = require('source.engine.math.array').unpack
 local ipairs = require('source.engine.math.array').ipairs
-local Mesh = require('source.engine.world.builders.mesh')
 local Models = require('source.engine.import.models')
 
 local Scene = {}
@@ -8,10 +7,11 @@ Scene.__index = Scene
 
 function Scene.new(scene)
     scene.camera.position = { 0, 18, -75 }
-    scene.world.environment.fog.enabled = false
-    scene.world.environment.debug.gizmos.enabled = false
-    scene.world.environment.ambient = { 130, 130, 145 }
-    Mesh.create(scene.world, {
+    local world3D = scene.root:find({ className = 'World3D' })
+    world3D.environment.fog.enabled = false
+    world3D.environment.debug.gizmos.enabled = false
+    world3D.environment.ambient = { 130, 130, 145 }
+    world3D:create('Mesh3D', {
         name = 'Floor',
         shape = 'Plane',
         position = { 0, -10, 40 },
@@ -40,15 +40,14 @@ function Scene.new(scene)
         converted,
         { name = 'FBX', position = { 0, 0, 85 }, size = { 10, 10, 10 } }
     )
-    scene.world:addLight({
+    world3D:create('PointLight3D', {
         name = 'ModelLight',
-        type = 'PointLight3D',
         position = { 0, 45, 5 },
         range = 180,
         radius = 10,
         color = { 255, 220, 175 },
     })
-    Mesh.create(scene.world, {
+    world3D:create('Mesh3D', {
         name = 'Glass',
         position = { 0, 2, 5 },
         size = { 18, 24, 1 },
@@ -88,7 +87,8 @@ function Scene.new(scene)
 end
 
 function Scene:update(dt)
-    self.scene.world:updateNodes(dt)
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
 end
 
 return Scene

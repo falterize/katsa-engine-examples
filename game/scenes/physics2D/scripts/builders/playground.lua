@@ -67,7 +67,7 @@ function Playground.create(state)
     })
     local sensor = body('Trigger2D', 590, 592, 120, 90, 'Static')
     sensor.isTrigger = true
-    local triggerVisual = sensor:findByType('Frame', true)
+    local triggerVisual = sensor:find({ className = 'Frame' }, true)
     triggerVisual.backgroundColor = { 1, 180 / 255, 70 / 255 }
     triggerVisual.backgroundTransparency = 0.65
     state.triggerCount = 0
@@ -79,7 +79,7 @@ function Playground.create(state)
     end)
     state.ball = body('ImpulseBall2D', 700, 540, 35, 35, nil, 'Circle')
     local custom = body('CustomPolygon2D', 430, 390, 60, 60)
-    custom:findByType('Collider2D'):destroy()
+    custom:find({ className = 'Collider2D' }):destroy()
     local polygon = ui:create('Collider2D', {
         shape = 'Polygon',
         size = { 60, 60 },
@@ -100,7 +100,7 @@ function Playground.create(state)
         imageColor = { 70 / 255, 180 / 255, 230 / 255 },
     }, polygon)
     local image = body('ImageCollider2D', 620, 430, 96, 96)
-    image:findByType('Collider2D'):destroy()
+    image:find({ className = 'Collider2D' }):destroy()
     local mask = ui:create('Collider2D', {
         shape = 'Image',
         image = 'scene://textures/colliderMask.png',

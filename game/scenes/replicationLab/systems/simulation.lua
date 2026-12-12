@@ -21,7 +21,8 @@ function Simulation:update3D(dt)
         state.scene.physics3D.beforeStep = self.beforeStep
     end
     state.scene.physics3D:update(dt)
-    state.scene.world:updateNodes(dt)
+    local world3D = state.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
     state:updateNetwork(dt)
     state.orbit:update()
 end

@@ -17,7 +17,7 @@ function CollisionModels.build(self, scene)
             { 32, 32, 32 },
             { geometry = model.parts[1].geometry, color = { i / 5, 0.6, 1 - i / 6 } }
         )
-        local body = scene.world:create('Body3D', {
+        local body = scene.root:find({ className = 'World3D' }):create('Body3D', {
             name = 'PyramidBody.' .. label,
             bodyType = level == 'Trimesh' and 'Static' or 'Dynamic',
             position = { (i - 3) * 70, 0, 65 },
@@ -26,7 +26,7 @@ function CollisionModels.build(self, scene)
         })
         mesh.position = { 0, 0, 0 }
         mesh.parent = body
-        local collider = scene.world:create('Collider3D', {
+        local collider = scene.root:find({ className = 'World3D' }):create('Collider3D', {
             name = 'PyramidCollider.' .. label,
             shape = 'Geometry',
             geometrySource = level == 'Single Convex' and 'shared://models/examples/pyramid.obj'
@@ -89,7 +89,7 @@ function CollisionModels.build(self, scene)
         local parent = mesh.parent
         local localPose = Math.multiply(Affine.inverse(parent:getWorldMatrix()), poses[mesh])
         local position, rotation, scale = Affine.decompose(localPose)
-        local body = scene.world:create('Body3D', {
+        local body = scene.root:find({ className = 'World3D' }):create('Body3D', {
             name = mesh.name .. 'Body',
             position = position,
             rotation = rotation,

@@ -7,7 +7,8 @@ function Demo.new(scene)
 end
 
 function Demo:update(dt)
-    self.scene.world:updateNodes(dt)
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
 end
 
 return Demo

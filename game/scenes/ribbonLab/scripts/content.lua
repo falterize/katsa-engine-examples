@@ -1,4 +1,3 @@
-local Mesh = require('source.engine.world.builders.mesh')
 
 -- Four ribbons on one stage:
 --   * a red ball on a circle with a Single mode Trail3D (one node, always facing the camera),
@@ -9,7 +8,7 @@ local Lab = {}
 Lab.__index = Lab
 
 local function post(world, name, position, color)
-    return Mesh.create(world, {
+    return world:create('Mesh3D', {
         name = name,
         size = { 0.6, 0.6, 0.6 },
         shape = 'Sphere',
@@ -25,7 +24,7 @@ function Lab.new(scene)
     world.environment.fog.enabled = false
     world.environment.sky.enabled = false
     world.environment.ambient = { 70, 78, 96 }
-    Mesh.create(world, {
+    world:create('Mesh3D', {
         name = 'Floor',
         position = { 0, -3, 0 },
         size = { 80, 6, 60 },
@@ -40,7 +39,7 @@ function Lab.new(scene)
     world.environment.shadows.enabled = true
 
     -- Single mode: the Trail3D is a child of the ball, so it needs no attachment at all.
-    self.ball = Mesh.create(world, {
+    self.ball = world:create('Mesh3D', {
         name = 'Ball',
         shape = 'Sphere',
         size = { 1, 1, 1 },
@@ -60,7 +59,7 @@ function Lab.new(scene)
 
     -- Dual mode: two plain nodes at the tip and the guard of a swinging blade.
     self.blade = world:create('Node3D', { name = 'Blade', position = { 6, 2, 0 } })
-    Mesh.create(world, {
+    world:create('Mesh3D', {
         name = 'BladeMesh',
         size = { 0.15, 3.2, 0.15 },
         color = { 0.8, 0.85, 0.95 },
@@ -135,7 +134,8 @@ function Lab:update(dt)
         { -6 + math.cos(t * 2.2) * 3.5, 2 + math.sin(t * 4.4) * 0.8, math.sin(t * 2.2) * 3.5 }
     self.blade.position = { 6, 2.5, 0 }
     self.blade.rotation = { 0, 0, math.sin(t * 3) * 80 }
-    self.scene.world:updateNodes(dt)
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
 end
 
 return Lab

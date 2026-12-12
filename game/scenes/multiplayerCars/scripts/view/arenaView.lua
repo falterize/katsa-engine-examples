@@ -47,7 +47,7 @@ local function createVisual(world, piece, parent)
         properties.name = piece.name
         properties.position, properties.rotation = piece.position, piece.rotation
     end
-    return require('source.engine.world.builders.mesh').create(world, properties, parent)
+    return world:create('Mesh3D', properties, parent)
 end
 
 function ArenaView.build(scene)

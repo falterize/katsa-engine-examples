@@ -221,7 +221,8 @@ function Controls.update(lab)
         item.node.value = item.get()
         item.label.text = string.format('%s: %.2f', item.text, item.get())
     end
-    local s = lab.scene.world.particles.stats
+    local world3D = lab.scene.root:find({ className = 'World3D' })
+    local s = world3D.particles.stats
     lab.status.text = string.format(
         '%s | %d live / %d total\nDropped %d | rays %d/%d\nCPU %.2f ms | %d draws',
         e.name,
@@ -229,7 +230,7 @@ function Controls.update(lab)
         s.live,
         s.dropped,
         s.collisionQueries,
-        lab.scene.world.particles.settings.collisionBudget,
+        world3D.particles.settings.collisionBudget,
         s.updateMilliseconds or 0,
         s.drawCalls or 0
     )

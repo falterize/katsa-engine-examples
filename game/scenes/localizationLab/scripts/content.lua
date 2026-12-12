@@ -6,7 +6,8 @@ Content.__index = Content
 function Content.new(scene)
     scene.root:find('World3D/World2D').layoutMode = 'Viewport'
     scene.showStats = false
-    scene.world.environment.debug.gizmos.enabled = false
+    local world3D = scene.root:find({ className = 'World3D' })
+    world3D.environment.debug.gizmos.enabled = false
     local service = Localization.get()
     service:loadDirectory(scene.resources, 'scene://locales')
     service:setLocale(service:detect())
@@ -14,7 +15,8 @@ function Content.new(scene)
 end
 
 function Content:update(dt)
-    self.scene.world:updateNodes(dt)
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
 end
 
 return Content

@@ -1,4 +1,3 @@
-local Mesh = require('source.engine.world.builders.mesh')
 local object = require('./object')
 
 local PhysicsExample = {}
@@ -81,7 +80,7 @@ function PhysicsExample.build(self, scene)
         { name = 'EditableCollider', shape = 'Sphere', radius = 8, size = { 16, 16, 16 } },
         self.independentBody
     )
-    Mesh.create(world, {
+    world:create('Mesh3D', {
         name = 'IndependentVisual',
         shape = 'Sphere',
         size = { 16, 16, 16 },
@@ -95,7 +94,7 @@ function PhysicsExample.build(self, scene)
     })
     trigger:addCollider({ name = 'Trigger', shape = 'Box', size = { 44, 14, 44 }, isTrigger = true })
     self.triggerBody = trigger
-    local indicator = Mesh.create(world, {
+    local indicator = world:create('Mesh3D', {
         name = 'TriggerVisual',
         size = { 44, 14, 44 },
         color = { 0.2, 0.65, 0.9 },

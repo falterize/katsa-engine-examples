@@ -23,7 +23,8 @@ local function clamp(v, lo, hi)
 end
 
 function EngineSound.available(scene)
-    return scene.world.audio ~= nil
+    local world3D = scene.root:find({ className = 'World3D' })
+    return world3D.audio ~= nil
         and katsa.filesystem.getInfo(scene.resources:canonical(EngineSound.PATH), 'file') ~= nil
 end
 

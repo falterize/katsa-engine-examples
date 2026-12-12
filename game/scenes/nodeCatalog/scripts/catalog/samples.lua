@@ -231,7 +231,7 @@ function Catalog.prepare(scene, name)
     if not node then
         if name:find('Constraint3D$') then
             local source = scene.state.constraints[1]
-            node = scene.world:create(name, {
+            node = scene.root:find({ className = 'World3D' }):create(name, {
                 name = 'Catalog' .. name,
                 attachment0 = source.attachment0,
                 attachment1 = source.attachment1,
@@ -245,7 +245,7 @@ function Catalog.prepare(scene, name)
             or name == 'Folder'
             or name == 'StorageFolder'
         then
-            node = scene.world:create(name, { name = 'Catalog' .. name })
+            node = scene.root:find({ className = 'World3D' }):create(name, { name = 'Catalog' .. name })
         elseif name == 'Root' then
             node = scene.root
         elseif name == 'Node2D' then
@@ -259,11 +259,11 @@ function Catalog.prepare(scene, name)
                 size = { 0, 160, 0, 160 },
             }, scene.root:find('World3D/World2D').content)
         elseif name == 'AudioListener' then
-            node = scene.world:create(name, { name = 'Catalog' .. name })
+            node = scene.root:find({ className = 'World3D' }):create(name, { name = 'Catalog' .. name })
         elseif name:find('Constraint2D$') then
             node = constraint2D(scene, name)
         elseif name == 'SoundEffect' then
-            node = scene.world:create(
+            node = scene.root:find({ className = 'World3D' }):create(
                 name,
                 { name = 'BaseSoundEffect', enabled = false, effectType = 'reverb' },
                 scene.state.sound

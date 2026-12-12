@@ -1,4 +1,3 @@
-local Mesh = require('source.engine.world.builders.mesh')
 
 -- The walled arena: floor, four walls and three low curbs that agents can only jump over (a curb
 -- is higher than the walkable step but lower than the jump height).
@@ -22,7 +21,7 @@ function Arena.box(world, name, center, size, color, rotation)
         size = size,
         rotation = rotation,
     })
-    Mesh.create(world, { name = name .. 'Visual', size = size, color = color }, body)
+    world:create('Mesh3D', { name = name .. 'Visual', size = size, color = color }, body)
     return body
 end
 
@@ -33,7 +32,7 @@ function Arena.build(world)
         position = { 0, -0.5, 0 },
         size = { Arena.SIZE, 1, Arena.SIZE },
     })
-    Mesh.create(world, {
+    world:create('Mesh3D', {
         name = 'FloorVisual',
         size = { Arena.SIZE, 1, Arena.SIZE },
         surfaceAppearance = { colorMap = 'stone' },

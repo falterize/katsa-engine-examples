@@ -7,7 +7,8 @@ local Builder = {}
 
 function Builder.create(scene)
     local settings = scene.settings.player
-    local body = scene.world:create('Body3D', {
+    local world3D = scene.root:find({ className = 'World3D' })
+    local body = world3D:create('Body3D', {
         name = 'Player',
         position = { 0, 1, 0 },
         size = { 1, 2, 1 },
@@ -19,14 +20,14 @@ function Builder.create(scene)
         linearDamping = 0,
         angularDamping = 0,
     })
-    local collider = scene.world:create('Collider3D', {
+    local collider = world3D:create('Collider3D', {
         name = 'Capsule',
         shape = 'Capsule',
         radius = settings.radius,
         height = settings.standingHeight - 2 * settings.radius,
     }, body)
     body:update(0)
-    local registry = scene.world.layerGroups
+    local registry = world3D.layerGroups
     if not registry.bits.Outlined then
         registry:add('Outlined')
     end

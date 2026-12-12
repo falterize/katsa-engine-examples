@@ -1,7 +1,6 @@
 local unpack = require('source.engine.math.array').unpack
 local ipairs = require('source.engine.math.array').ipairs
 local pairs = require('source.engine.math.array').pairs
-local Mesh = require('source.engine.world.builders.mesh')
 
 local Demo = {}
 Demo.__index = Demo
@@ -16,14 +15,14 @@ function Demo.new(scene)
     world.environment.fog.enabled = false
     world.environment.debug.gizmos.enabled = false
     world.environment.ambient = { 150, 160, 175 }
-    Mesh.create(world, {
+    world:create('Mesh3D', {
         name = 'AudioStage',
         shape = 'Plane',
         position = { 0, 0, 20 },
         size = { 160, 0, 140 },
         surfaceAppearance = { colorMap = 'stone' },
     })
-    self.emitter = Mesh.create(world, {
+    self.emitter = world:create('Mesh3D', {
         name = 'Speaker',
         position = { 0, 16, 25 },
         size = { 12, 24, 12 },
@@ -146,7 +145,8 @@ function Demo:update(dt)
         self.status.position[4] = 320 + offset
         self.body.canvasSize[4] = 420 + offset
     end
-    self.scene.world:updateNodes(dt)
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
     if self.status then
         local messages = {}
         if self.groupReverb.enabled then

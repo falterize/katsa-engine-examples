@@ -10,7 +10,8 @@ local WALK_SPEED = 5
 
 -- object: the replicated Avatar entity (x, y, z, heading, speed, air, name).
 function AvatarView.new(scene, object)
-    local root = scene.world.prefabs:instantiate(PREFAB, { name = object.name })
+    local world3D = scene.root:find({ className = 'World3D' })
+    local root = world3D.prefabs:instantiate(PREFAB, { name = object.name })
     local tree = root:find('Character/Tree')
     HeroTree.init(tree)
     local self = setmetatable({ object = object, root = root, tree = tree }, AvatarView)

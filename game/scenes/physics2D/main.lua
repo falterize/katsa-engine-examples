@@ -6,7 +6,7 @@ local systemSettings = {
 }
 
 function Scene.create(scene, context)
-    scene.world:configure({
+    scene.root:find({ className = 'World3D' }):configure({
         sky = { enabled = false },
         fog = { enabled = false },
         ambient = { 180, 180, 180 },

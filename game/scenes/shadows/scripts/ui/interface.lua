@@ -37,7 +37,7 @@ function Interface.create(self)
         self.shadowPoint.castShadow = not self.shadowSpot.castShadow
     end)
     button('Shadows ON/OFF', 650, function()
-        scene.world.environment.shadows.enabled = not scene.world.environment.shadows.enabled
+        scene.root:find({ className = 'World3D' }).environment.shadows.enabled = not scene.root:find({ className = 'World3D' }).environment.shadows.enabled
     end)
     button('Caster motion', 850, function(n)
         self.shadowMotion = not self.shadowMotion

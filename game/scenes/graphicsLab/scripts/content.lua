@@ -1,4 +1,3 @@
-local Mesh = require('source.engine.world.builders.mesh')
 
 local Lab = {}
 Lab.__index = Lab
@@ -51,7 +50,7 @@ function Lab.new(scene)
         position = { 0, -5, 90 },
     })
     floor:addCollider({ name = 'Box', shape = 'Box', size = { 420, 10, 380 } })
-    Mesh.create(w, {
+    w:create('Mesh3D', {
         name = 'GalleryFloorVisual',
         size = { 420, 10, 380 },
         surfaceAppearance = {
@@ -62,7 +61,7 @@ function Lab.new(scene)
         },
     }, floor)
     for i = 1, 12 do
-        Mesh.create(w, {
+        w:create('Mesh3D', {
             name = 'MaterialSphere' .. i,
             shape = 'Sphere',
             position = { ((i - 1) % 4 - 1.5) * 55, 18, math.floor((i - 1) / 4) * 60 + 30 },
@@ -97,8 +96,7 @@ function Lab.new(scene)
         position = { 0, 70, 90 },
     })
     shelter:addCollider({ name = 'Box', shape = 'Box', size = { 95, 8, 95 } })
-    Mesh.create(
-        w,
+    w:create('Mesh3D',
         { name = 'ShelterVisual', size = { 95, 8, 95 }, color = { 0.25, 0.3, 0.4 } },
         shelter
     )
@@ -154,7 +152,8 @@ end
 
 function Lab:update(dt)
     self.scene.physics3D:update(dt)
-    self.scene.world:updateNodes(dt)
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
 end
 
 return Lab

@@ -1,4 +1,3 @@
-local Mesh = require('source.engine.world.builders.mesh')
 local Arena = require('./builders.arena')
 local Yard = require('./builders.yard')
 local JumpLinks = require('./behaviors.jumpLinks')
@@ -133,14 +132,14 @@ function Lab.new(scene)
     world.environment.debug.pathfinding.enabled = true
     world.environment.debug.pathfinding.drawDistance = 90
 
-    self.goal = Mesh.create(world, {
+    self.goal = world:create('Mesh3D', {
         name = 'Goal',
         shape = 'Sphere',
         size = { 1, 1, 1 },
         color = { 1, 0.85, 0.2 },
         position = { TOUR[1][1], 0.5, TOUR[1][2] },
     })
-    self.pillar = Mesh.create(world, {
+    self.pillar = world:create('Mesh3D', {
         name = 'Pillar',
         size = { 3, 3, 3 },
         color = { 0.8, 0.25, 0.2 },
@@ -217,7 +216,8 @@ function Lab:update(dt)
     for _, made in ipairs(self.walkers) do
         made:update(dt)
     end
-    self.scene.world:updateNodes(dt)
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
 end
 
 return Lab

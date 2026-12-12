@@ -61,7 +61,7 @@ function Interface.create(state)
             text = 'Player visual layer ON/OFF',
         }, panel)
         node:connect('press', function()
-            local groups = scene.world.layerGroups
+            local groups = scene.root:find({ className = 'World3D' }).layerGroups
             groups:set(
                 ui.currentCamera.layerGroup,
                 'Player',

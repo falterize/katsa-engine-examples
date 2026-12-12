@@ -1,4 +1,3 @@
-local Mesh = require('source.engine.world.builders.mesh')
 local Arena = require('../../scripts.shared.arena')
 
 -- The client's own world: light, sky, the ground and the two areas. These are local scenery; every
@@ -6,7 +5,7 @@ local Arena = require('../../scripts.shared.arena')
 local Level = {}
 
 local function area(world, name, center, radius, color)
-    Mesh.create(world, {
+    world:create('Mesh3D', {
         name = name,
         position = { center[1], 0.02, center[3] },
         size = { radius * 2, 0.04, radius * 2 },
@@ -16,7 +15,8 @@ local function area(world, name, center, radius, color)
 end
 
 function Level.create(scene)
-    local world, environment = scene.world, scene.world.environment
+    local world3D = scene.root:find({ className = 'World3D' })
+    local world, environment = scene.world, world3D.environment
     environment.debug.gizmos.enabled = false
     environment.ambient = { 138, 150, 172 }
     environment.sky.enabled = true
@@ -32,7 +32,7 @@ function Level.create(scene)
     environment.render.screenSpaceAA = 'FXAA'
     environment.fog.enabled, environment.fog.volumetric = true, true
     environment.fog.density, environment.fog.volumetricDistance = 0.004, 120
-    Mesh.create(world, {
+    world:create('Mesh3D', {
         name = 'Ground',
         position = { 0, -0.25, 0 },
         size = { 300, 0.5, 300 },

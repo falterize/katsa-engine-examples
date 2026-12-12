@@ -1,4 +1,3 @@
-local Mesh = require('source.engine.world.builders.mesh')
 
 -- The Actor node in practice. A cube spins on the main thread; two buttons run the same heavy job
 -- (count the primes below LIMIT, split into CHUNKS ranges):
@@ -42,7 +41,7 @@ function Lab.new(scene)
         color = { 255, 238, 210 },
         brightness = 1.1,
     })
-    self.cube = Mesh.create(world, {
+    self.cube = world:create('Mesh3D', {
         name = 'Heartbeat',
         shape = 'Box',
         size = { 3, 3, 3 },
@@ -129,7 +128,8 @@ function Lab:update(dt)
     if self.job then
         self.longest = math.max(self.longest, dt)
     end
-    self.scene.world:updateNodes(dt)
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
     if self.status then
         local text = self.result or 'Press a button'
         if self.job then

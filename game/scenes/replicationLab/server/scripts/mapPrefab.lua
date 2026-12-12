@@ -1,11 +1,11 @@
 -- The `main.lua` of a map prefab scene: boxes marked with the `Solid` attribute (each client gives
 -- them physics, see scripts/game/solids.lua) around the origin of the prefab.
-local Packed = require('source.engine.scenes.package.packed.scene')
-
 local MapPrefab = {}
 
 function MapPrefab.define(spec)
-    return Packed.define(function(scene)
+    local Prefab = {}
+
+    function Prefab.build(scene)
         for index, box in ipairs(spec.boxes) do
             scene.world
                 :create('Mesh3D', {
@@ -17,7 +17,9 @@ function MapPrefab.define(spec)
                 :setAttribute('Solid', true)
         end
         return spec
-    end)
+    end
+
+    return Prefab
 end
 
 return MapPrefab

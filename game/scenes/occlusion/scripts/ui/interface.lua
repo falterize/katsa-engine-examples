@@ -31,7 +31,7 @@ function Interface.create(self)
         radius = Theme.corner,
     }, panel)
     self.toggle:connect('press', function()
-        local render = scene.world.environment.render
+        local render = scene.root:find({ className = 'World3D' }).environment.render
         render.occlusionCulling = not render.occlusionCulling
         self.toggle.text = render.occlusionCulling and 'Occlusion ON' or 'Occlusion OFF'
     end)

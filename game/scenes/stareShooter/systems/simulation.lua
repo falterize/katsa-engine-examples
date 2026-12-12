@@ -19,7 +19,8 @@ function Simulation:update3D(dt)
     state.scene.physics3D:update(dt)
     state.ragdoll:follow()
     state.animation:update(dt)
-    state.scene.world:updateNodes(dt)
+    local world3D = state.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
     state.orbit:update()
 end
 

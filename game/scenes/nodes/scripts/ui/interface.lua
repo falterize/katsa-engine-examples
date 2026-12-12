@@ -30,7 +30,7 @@ function Interface.create(self)
     end
     button('Active camera', 250, function()
         scene.camera =
-            scene.world:setCamera(scene.camera == self.primary and self.alternate or self.primary)
+            scene.root:find({ className = 'World3D' }):setCurrentCamera(scene.camera == self.primary and self.alternate or self.primary)
     end)
     button('Camera3D layer group', 450, function()
         scene.camera.layerGroup = scene.camera.layerGroup == 'Default' and 'SceneCamera'

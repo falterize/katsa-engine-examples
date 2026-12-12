@@ -14,7 +14,7 @@ function Methods:update(dt)
         }
     end
     scene.physics3D:update(dt)
-    scene.world:updateNodes(dt)
+    scene.root:find({ className = 'World3D' }):updateNodes(dt)
     if self.head then
         local camera = scene.camera
         local look = camera:getLookRotation()

@@ -12,13 +12,14 @@ function Demo.new(scene)
         zone = zone,
     }, Demo)
     scene:createPhysics3D({ unitsPerMeter = 20 })
-    scene.world.physics = scene.physics3D
+    local world3D = scene.root:find({ className = 'World3D' })
+    world3D.physics = scene.physics3D
     scene.camera.position = { 0, 65, -160 }
     scene.camera.rotation = { -12, 0, 0 }
     scene.camera.drawDistance = 1000
-    scene.world.environment.fog.enabled = false
-    scene.world.environment.debug.gizmos.enabled = false
-    scene.world.environment.ambient = { 105, 110, 125 }
+    world3D.environment.fog.enabled = false
+    world3D.environment.debug.gizmos.enabled = false
+    world3D.environment.ambient = { 105, 110, 125 }
     object.create(
         scene,
         'Ground',
@@ -27,7 +28,7 @@ function Demo.new(scene)
         { surfaceAppearance = { colorMap = 'dirt' } },
         { type = 'Static', friction = 0.8 }
     )
-    scene.world:addLight({
+    world3D:create('PointLight3D', {
         name = 'Warm',
         position = { 0, 100, 60 },
         range = 400,

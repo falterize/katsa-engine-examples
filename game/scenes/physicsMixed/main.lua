@@ -8,7 +8,7 @@ local systemSettings = {
 function Scene.create(scene, context)
     local world3D = scene.root:find('World3D')
     world3D.currentCamera = world3D:create('Camera3D', {})
-    scene.world:configure({
+    scene.root:find({ className = 'World3D' }):configure({
         sky = { enabled = false },
         fog = { enabled = false },
         ambient = { 180, 180, 180 },

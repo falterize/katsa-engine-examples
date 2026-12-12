@@ -1,19 +1,19 @@
 local ipairs = require('source.engine.math.array').ipairs
-local Mesh = require('source.engine.world.builders.mesh')
 
 local Lab = {}
 Lab.__index = Lab
 
 function Lab.new(scene)
     local self = setmetatable({ scene = scene, moving = false, time = 0 }, Lab)
-    local world, environment = scene.world, scene.world.environment
+    local world3D = scene.root:find({ className = 'World3D' })
+    local world, environment = scene.world, world3D.environment
     scene.camera.position, scene.camera.rotation = { 0, 25, -90 }, { 0, 0, 0 }
     environment.debug.gizmos.enabled, environment.fog.enabled = false, false
     require('scene.scripts.lighting.directional').create(world).enabled, environment.shadows.enabled =
         true, true
     environment.render.occlusionCulling = true
     scene.showStats = true
-    Mesh.create(world, {
+    world:create('Mesh3D', {
         name = 'Floor',
         shape = 'Plane',
         position = { 0, -8, 130 },
@@ -22,7 +22,7 @@ function Lab.new(scene)
     })
     for x = 1, 16 do
         for z = 1, 16 do
-            Mesh.create(world, {
+            world:create('Mesh3D', {
                 name = 'HiddenCube' .. x .. '.' .. z,
                 position = { (x - 8.5) * 12, 5, 40 + z * 12 },
                 size = { 9, 22, 9 },
@@ -30,7 +30,7 @@ function Lab.new(scene)
             })
         end
     end
-    self.wall = Mesh.create(world, {
+    self.wall = world:create('Mesh3D', {
         name = 'OccluderWall',
         position = { 0, 28, 10 },
         size = { 240, 100, 6 },
@@ -57,7 +57,7 @@ function Lab.new(scene)
     end
     local geometry = require('source.engine.graphics.geometry.primitives').mesh(vertices)
     scene.resources:own(geometry.mesh)
-    self.partialPanel = Mesh.create(world, {
+    self.partialPanel = world:create('Mesh3D', {
         name = 'PartialOcclusionPanel',
         geometry = geometry,
         position = { 0, 0, 80 },
@@ -75,7 +75,8 @@ function Lab:update(dt)
     if self.moving then
         self.wall.position[1] = math.sin(self.time) * 200
     end
-    self.scene.world:updateNodes(dt)
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
 end
 
 return Lab

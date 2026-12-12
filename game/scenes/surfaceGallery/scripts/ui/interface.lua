@@ -104,7 +104,8 @@ function Interface.create(self)
         { size = { 1, 0, 1, 0 }, backgroundColor = { 0, 0, 0 } },
         self.videoScreen
     )
-    local tvSound = self.scene.world:create('Sound', { name = 'TvSound', volume = 0.6 })
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    local tvSound = world3D:create('Sound', { name = 'TvSound', volume = 0.6 })
     self.tvVideo = addVideo(screen, { name = 'TvVideo', size = { 1, 0, 1, 0 }, sound = tvSound })
     local floating = self.videoBillboard.ui:container(
         { size = { 1, 0, 1, 0 }, backgroundColor = { 0.04, 0.11, 0.16 }, clip = true },

@@ -208,7 +208,8 @@ function Session.new(scene)
         Ads.load()
     end
     -- A camera of our own so no free-fly controller fights the chase logic.
-    self.camera = scene.world:create('Camera3D', {
+    local world3D = scene.root:find({ className = 'World3D' })
+    self.camera = world3D:create('Camera3D', {
         name = 'ChaseCamera',
         position = { 0, 45, -75 },
         rotation = { -30, 0, 0 },
@@ -364,7 +365,7 @@ function Session:startClient(address, port, name, adminToken)
         self:queueView('walker', netId, model)
         if owned then
             self.walker = Walker.new(self.scene.world, model)
-        elseif self.scene.world.physics then
+        elseif self.scene.root:find({ className = 'World3D' }).physics then
             self.walkerProxies[netId] = WalkerProxy.new(self.scene.world, netId, model)
         end
     end

@@ -40,7 +40,8 @@ function Content.new(scene)
     }, ui.content)
     -- The scene's own world is empty: skip its sky pass and render it at the lowest density, so
     -- the full-screen work is spent only on the editor view.
-    local host = scene.world.environment
+    local world3D = scene.root:find({ className = 'World3D' })
+    local host = world3D.environment
     host.sky.enabled, host.shadows.enabled, host.render.renderDensity = false, false, 0.5
     local root3D = ui:create('World3D', { name = 'EditorWorld', timeScale = 0 }, viewport)
     local world = root3D._world

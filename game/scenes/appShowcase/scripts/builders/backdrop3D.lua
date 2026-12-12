@@ -1,7 +1,6 @@
 -- The 3D backdrop: a small world behind the interface (a ground of tiles, a ring of coloured
 -- solids turning around a pillar, a slowly orbiting camera). It only shows that a 3D world and the
 -- window's content scaling work together; nothing in it is physical.
-local Mesh = require('source.engine.world.builders.mesh')
 
 local Backdrop = {}
 Backdrop.__index = Backdrop
@@ -10,7 +9,8 @@ local SOLIDS = 7
 local RADIUS = 7
 
 local function solid(scene, name, shape, position, size, color)
-    return Mesh.create(scene.world, {
+    local world3D = scene.root:find({ className = 'World3D' })
+    return world3D:create('Mesh3D', {
         name = name,
         shape = shape,
         position = position,
@@ -25,7 +25,7 @@ function Backdrop.create(scene)
     local world3D = scene.root:find('World3D')
     self.camera = world3D:create('Camera3D', { name = 'BackdropCamera' })
     world3D.currentCamera = self.camera
-    scene.world:configure({
+    scene.root:find({ className = 'World3D' }):configure({
         sky = { enabled = false },
         fog = { enabled = false },
         ambient = { 200, 200, 210 },

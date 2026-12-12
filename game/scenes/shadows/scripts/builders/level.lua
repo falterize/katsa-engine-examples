@@ -3,19 +3,20 @@ local object = require('./object')
 local Shadows = {}
 
 function Shadows.build(self, scene)
-    scene.world.lights[1].brightness = 0.25
-    scene.world.lights[1].forceUpdate = true
-    scene.world.environment.ambient = { 20, 24, 30 }
+    local world3D = scene.root:find({ className = 'World3D' })
+    world3D.lights[1].brightness = 0.25
+    world3D.lights[1].forceUpdate = true
+    world3D.environment.ambient = { 20, 24, 30 }
     -- This lab keeps all three lights selected while the camera moves.
-    scene.world.environment.lightSettings.cullInvisible = false
-    self.directionalShadow = scene.world:create('DirectionalLight3D', {
+    world3D.environment.lightSettings.cullInvisible = false
+    self.directionalShadow = world3D:create('DirectionalLight3D', {
         name = 'DirectionalSun',
         enabled = false,
         rotation = { 63.434948822922, 53.130102354156, 0 },
         brightness = 1.2,
         castShadow = true,
     })
-    self.directionalFill = scene.world:create('DirectionalLight3D', {
+    self.directionalFill = world3D:create('DirectionalLight3D', {
         name = 'DirectionalFill',
         rotation = { 50, -50, 0 },
         color = { 150, 180, 255 },
@@ -24,8 +25,8 @@ function Shadows.build(self, scene)
         castShadow = true,
     })
     self.shadowMotion = false
-    scene.world.environment.shadows.enabled = true
-    scene.world.environment.shadows.distance = 240
+    world3D.environment.shadows.enabled = true
+    world3D.environment.shadows.distance = 240
     self.shadowCube = object.create(
         scene,
         'ShadowCaster',
@@ -50,7 +51,7 @@ function Shadows.build(self, scene)
         { shape = 'Sphere' },
         { type = 'Static', collider = { shape = 'Sphere', radius = 20 } }
     )
-    self.shadowSpot = scene.world:create('SpotLight3D', {
+    self.shadowSpot = world3D:create('SpotLight3D', {
         name = 'ShadowSpot',
         position = { 0, 100, -20 },
         rotation = { 40, 0, 0 },
@@ -60,7 +61,7 @@ function Shadows.build(self, scene)
         castShadow = true,
         forceUpdate = true,
     })
-    self.shadowPoint = scene.world:create('PointLight3D', {
+    self.shadowPoint = world3D:create('PointLight3D', {
         name = 'ShadowPoint',
         position = { 60, 100, 60 },
         range = 300,

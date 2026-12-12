@@ -16,7 +16,8 @@ function Content.new(scene)
     self.onQuit = katsa.event.quit -- replaceable, so tests do not end the run
     self.saved = WindowShow.save()
     self.desktop = WindowShow.fillDisplay()
-    scene.world.environment.debug.gizmos.enabled = false
+    local world3D = scene.root:find({ className = 'World3D' })
+    world3D.environment.debug.gizmos.enabled = false
     -- The 3D backdrop is not flown about: no touch joystick over the show.
     scene.controls.joystick.blocked = true
     self.backdrop = Backdrop.create(scene)
@@ -86,7 +87,8 @@ function Content:quit()
 end
 
 function Content:update(dt)
-    self.scene.world:updateNodes(dt)
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
     self.backdrop:update(dt)
     self.bounce:update(dt)
     if self.scene.input.map:justPressed('quit') then

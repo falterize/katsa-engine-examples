@@ -23,7 +23,7 @@ function Methods:update(dt)
         end
     end
     scene.physics3D:update(dt)
-    scene.world:updateNodes(dt)
+    scene.root:find({ className = 'World3D' }):updateNodes(dt)
 end
 
 return Methods

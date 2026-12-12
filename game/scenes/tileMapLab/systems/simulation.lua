@@ -6,7 +6,8 @@ function Simulation.create(state)
 end
 
 function Simulation:update3D(dt)
-    self.state.scene.world:updateNodes(dt)
+    local world3D = self.state.scene.root:find({ className = 'World3D' })
+    world3D:updateNodes(dt)
 end
 
 return Simulation

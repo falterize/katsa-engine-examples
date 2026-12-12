@@ -160,7 +160,8 @@ end
 -- A wheel was torn off: hide it and let a copy roll away as a loose rigid body (cosmetic, local).
 function CarView:shedWheel(index)
     local wheel, car = self.wheels[index], self.model
-    if not wheel or not self.scene.world.physics then
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    if not wheel or not world3D.physics then
         return
     end
     wheel.visible = false

@@ -7,7 +7,8 @@ Ragdoll.__index = Ragdoll
 local STAND_CLEARANCE = 1 -- how far above the pelvis the capsule is put when the player gets up
 
 function Ragdoll.new(scene, player)
-    local node = scene.world:create('Ragdoll3D', {
+    local world3D = scene.root:find({ className = 'World3D' })
+    local node = world3D:create('Ragdoll3D', {
         name = 'PlayerRagdoll',
         source = player.body.node,
     }, player.model.root)

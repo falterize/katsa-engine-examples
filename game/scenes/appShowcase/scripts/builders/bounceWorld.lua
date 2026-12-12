@@ -100,7 +100,7 @@ function Bounce:buildBounds(width, height)
     wall('Ceiling', width / 2, -THICKNESS / 2, width + THICKNESS * 2, THICKNESS, 0.9, { 0, 0, 0 })
     for _, item in ipairs(self.bounds) do
         if item.name ~= 'Trampoline' then
-            item:findByType('Frame', true).backgroundTransparency = 1
+            item:find({ className = 'Frame' }, true).backgroundTransparency = 1
         end
     end
 end

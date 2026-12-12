@@ -94,7 +94,8 @@ function Interface.create(self)
             self.status.text = 'Ramp event: ' .. event
         end)
     end
-    self.scene.world:create(
+    local world3D = self.scene.root:find({ className = 'World3D' })
+    world3D:create(
         'ParticleEmitter3D',
         { name = 'RampParticles', position = { 55, 0, 60 }, rate = 12, startSize = { 3, 5 } }
     )

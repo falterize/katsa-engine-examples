@@ -1,4 +1,3 @@
-local Mesh = require('source.engine.world.builders.mesh')
 
 -- Independent worlds share immutable resources, never lighting/camera/simulation state.
 
@@ -34,13 +33,13 @@ function Interface.create(self)
             rotation = { -13, -35, 0 },
             drawDistance = 700,
         })
-        local cube = Mesh.create(root, {
+        local cube = root:create('Mesh3D', {
             name = 'PreviewCube',
             position = { 0, 15, 35 },
             size = { 25, 30, 25 },
             surfaceAppearance = { colorMap = 'bricks' },
         })
-        Mesh.create(root, {
+        root:create('Mesh3D', {
             name = 'PreviewFloor',
             position = { 0, -3, 40 },
             size = { 160, 6, 170 },

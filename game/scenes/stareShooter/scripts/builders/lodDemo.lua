@@ -1,4 +1,3 @@
-local Mesh = require('source.engine.world.builders.mesh')
 local Geometry = require('source.engine.graphics.geometry.primitives')
 local Level = require('./level')
 
@@ -45,14 +44,14 @@ end
 local function level(world, name, index, crowns, parent)
     local node = world:create('Node3D', { name = name }, parent)
     local settings = LEVELS[index]
-    Mesh.create(world, {
+    world:create('Mesh3D', {
         name = name .. 'Trunk',
         size = { 0.45, 1.8, 0.45 },
         position = { 0, 0.9, 0 },
         color = { 0.4, 0.26, 0.14 },
         castShadow = index == 1,
     }, node)
-    Mesh.create(world, {
+    world:create('Mesh3D', {
         name = name .. 'Crown',
         geometry = crowns[index],
         size = { 2.6, 2.6, 2.6 },
@@ -106,7 +105,7 @@ function LodDemo.create(scene)
     local folder = world:create('Node3D', { name = 'LodDemo' })
     -- The start ground is only 20 m wide; this strip carries the trees further out.
     local length = START + SPACING * COUNT - 10
-    Mesh.create(world, {
+    world:create('Mesh3D', {
         name = 'LodField',
         geometry = Level.tiledPlane(scene, 10),
         size = { 40, 0, length },

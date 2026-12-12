@@ -47,7 +47,7 @@ function Interface.create(self)
             radius = Theme.corner,
         }, panel)
         node:connect('press', function()
-            local r = scene.world.environment.render
+            local r = scene.root:find({ className = 'World3D' }).environment.render
             r.renderDensity = r.renderDensity == 3 and 1 or 3
             r.msaa = r.renderDensity == 3 and 8 or 0
         end)
@@ -98,7 +98,7 @@ function Interface.create(self)
                 radius = Theme.corner,
             }, panel)
             node:connect('press', function()
-                local section = effect[2](scene.world.environment)
+                local section = effect[2](scene.root:find({ className = 'World3D' }).environment)
                 local key = effect[3] or 'enabled'
                 section[key] = not section[key]
             end)
@@ -115,7 +115,7 @@ function Interface.create(self)
             radius = Theme.corner,
         }, panel)
         node:connect('press', function()
-            local r = scene.world.environment.render
+            local r = scene.root:find({ className = 'World3D' }).environment.render
             r.screenSpaceAA = r.screenSpaceAA == 'FXAA' and 'Disabled' or 'FXAA'
         end)
     end

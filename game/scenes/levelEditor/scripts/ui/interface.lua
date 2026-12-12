@@ -22,7 +22,7 @@ local Interface = {}
 
 local function styler(state, ui)
     local scene = state.scene
-    local node = scene.world:create('UIStyler', {
+    local node = scene.root:find({ className = 'World3D' }):create('UIStyler', {
         name = 'UIStyler',
         theme = state.prefs.theme,
         stylesFolder = 'scene://styles',
