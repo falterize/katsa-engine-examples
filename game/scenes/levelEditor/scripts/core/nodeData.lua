@@ -17,7 +17,7 @@ local SKIPPED = {
     skinDrawCount = true,
     effectiveBonePaletteLimit = true,
 }
-local Shapes = require('scene.scripts.builders.shapes')
+local Shapes = require('../builders.shapes')
 local UiText = require('./uiText')
 
 -- A root name for a model about to be built: parts are named '<root>.<part>', so no registered

@@ -3,9 +3,9 @@
 -- placing it in the scene is a separate step (Add to level, Use as texture), so nothing appears
 -- in the level that the author did not ask for. Project files can also be used in place
 -- (shared://) without a copy.
-local AssetStore = require('scene.scripts.io.assetStore')
+local AssetStore = require('../io.assetStore')
 local Clone = require('source.engine.nodes.core.clone')
-local LevelFiles = require('scene.scripts.io.levelFiles')
+local LevelFiles = require('../io.levelFiles')
 local Models = require('source.engine.import.models')
 
 local Importer = {}

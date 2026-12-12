@@ -89,7 +89,7 @@ function Interface.create(self)
         text = 'Prepared Ramp is stopped until play()',
         fontSize = 12,
     }, list)
-    for _, event in ipairs({ 'Started', 'Completed', 'Stopped', 'Resumed' }) do
+    for _, event in ipairs({ 'started', 'completed', 'stopped', 'resumed' }) do
         self.ramp:connect(event, function()
             self.status.text = 'Ramp event: ' .. event
         end)

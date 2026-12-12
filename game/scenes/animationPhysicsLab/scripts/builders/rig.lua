@@ -41,7 +41,7 @@ function Lab.new(scene)
     self.track = self.animator:transition('Demo Walk', 0)
     self.markerCount = 0
     self._markerTracks = { [self.track] = true }
-    self.track:connect('Marker', function()
+    self.track:connect('marker', function()
         self.markerCount = self.markerCount + 1
     end)
     local hand = self.model.byNodeName['mixamorig:RightHand']

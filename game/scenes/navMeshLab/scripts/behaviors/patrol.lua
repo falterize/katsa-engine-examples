@@ -5,10 +5,10 @@ Patrol.__index = Patrol
 function Patrol.new(agent, points, rest)
     local self =
         setmetatable({ agent = agent, points = points, index = 0, rest = rest or 1 }, Patrol)
-    agent:connect('Arrived', function()
+    agent:connect('arrived', function()
         self.timer = self.rest
     end)
-    agent:connect('PathFailed', function()
+    agent:connect('pathFailed', function()
         self.timer = self.rest
     end)
     self:advance()

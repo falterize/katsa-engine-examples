@@ -4,7 +4,7 @@ local Affine = require('source.engine.math.affine')
 local Clone = require('source.engine.nodes.core.clone')
 local Math = require('source.engine.math.math3d')
 local Shapes = require('./shapes')
-local UiText = require('scene.scripts.core.uiText')
+local UiText = require('../core.uiText')
 
 local Catalog = {}
 

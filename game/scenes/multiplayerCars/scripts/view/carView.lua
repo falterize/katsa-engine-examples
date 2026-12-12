@@ -4,9 +4,9 @@ local CarModel = require('./carModel')
 local Skid = require('./skid')
 local EngineSound = require('./engineSound')
 
-local orientation = require('scene.scripts.shared.orientation')
-local CarAxes = require('scene.scripts.game.carAxes')
-local CarNode = require('scene.scripts.shared.carNode')
+local orientation = require('../shared.orientation')
+local CarAxes = require('../game.carAxes')
+local CarNode = require('../shared.carNode')
 
 local CarView = {}
 CarView.__index = CarView

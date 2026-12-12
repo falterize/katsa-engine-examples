@@ -43,7 +43,7 @@ function Interface.create(self)
             self.track = self.animator:transition('Demo ' .. name, 0.25)
             if not self._markerTracks[self.track] then
                 self._markerTracks[self.track] = true
-                self.track:connect('Marker', function()
+                self.track:connect('marker', function()
                     self.markerCount = self.markerCount + 1
                 end)
             end
