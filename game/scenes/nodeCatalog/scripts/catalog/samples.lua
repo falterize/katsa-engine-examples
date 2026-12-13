@@ -24,6 +24,7 @@ local routes = {
     VideoFrame = 'surfaceGallery',
     Mesh3D = 'nodes',
     Attachment3D = 'nodes',
+    RemoteTransform3D = 'animationPhysicsLab',
     Camera3D = 'nightPlayer',
     PointLight3D = 'nodes',
     SpotLight3D = 'nightPlayer',
@@ -60,6 +61,7 @@ local descriptions = {
     NavObstacle3D = 'Blocks a circle or box; the mesh under it is rebuilt as it moves.',
     NavLink3D = 'Names an action (jump, climb ...) between two places; agents price the action themselves.',
     NavArea3D = 'Names a region (water, mud); each agent prices it with areaCosts.',
+    RemoteTransform3D = 'Copies its pose to the target node every frame (the lab marker follows the hand tool).',
     InverseKinematics3D = 'Pick the solver type and bones; targets and poles are node references.',
     AnimationGraphNode = 'Pick the node type; children are its inputs. Edit Param, Fade or Filter and press Rebuild.',
     AnimationTransition = 'Edit from, to, the condition and switch of a state machine transition.',
@@ -246,6 +248,13 @@ function Catalog.prepare(scene, name)
             or name == 'StorageFolder'
         then
             node = scene.root:find({ className = 'World3D' }):create(name, { name = 'Catalog' .. name })
+        elseif name == 'Window' then
+            -- Closed: the inspector shows its properties without opening an operating-system window.
+            node = scene.root:find({ className = 'World3D' }):create(name, {
+                name = 'CatalogWindow',
+                title = 'Catalog window',
+                open = false,
+            })
         elseif name == 'Root' then
             node = scene.root
         elseif name == 'Node2D' then
