@@ -92,7 +92,6 @@ function Demo.new(scene)
         name = 'AreaGrid',
         image = 'assets/textures/ui/litter.png',
         imageMode = 'Tiles',
-        fitMode = 'Tile',
         tileSize = { 0.25, 0, 0.25, 0 },
         tileOffset = { 4, 4 },
         face = 'Front',
