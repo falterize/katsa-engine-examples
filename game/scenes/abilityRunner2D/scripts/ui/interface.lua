@@ -3,7 +3,7 @@ local Interface = {}
 
 function Interface.create(state)
     local scene, ui = state.scene, state.scene.root:find('World3D/World2D')
-    state.status = ui:text({
+    state.status = ui:create('Label', {
         name = 'RunnerStatus',
         position = { 0.5, 0, 0, 112 },
         anchorPoint = { 0.5, 0 },
@@ -15,7 +15,7 @@ function Interface.create(state)
         backgroundTransparency = 0.2,
         zIndex = 10,
     }, ui.content)
-    local panel = ui:scroll({
+    local panel = ui:create('ScrollFrame', {
         name = 'RunnerControls',
         position = { 0, 12, 0, 155 },
         size = { 0, 280, 0, 210 },
@@ -26,7 +26,7 @@ function Interface.create(state)
     }, ui.content)
     state.controlsPanel = panel
     require('source.engine.ui.widgets.collapsible').create(scene, panel, 'Runner 2D / controls')
-    ui:text({
+    ui:create('Label', {
         position = { 0, 8, 0, 8 },
         size = { 1, -16, 0, 92 },
         text = 'A/D or touch: move\nSpace: jump twice | Shift: dash\nC: slide | R: respawn\nGold '

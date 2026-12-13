@@ -11,7 +11,7 @@ local STATE_COLORS = {
 
 function Hud.create(ui, session)
     local self = setmetatable({ session = session }, Hud)
-    self.banner = ui:text({
+    self.banner = ui:create('Label', {
         name = 'RoundBanner',
         position = { 0.5, 0, 0, 14 },
         size = { 0, 560, 0, 70 },
@@ -24,7 +24,7 @@ function Hud.create(ui, session)
         backgroundTransparency = 0.35,
         interactable = false,
     }, ui.content)
-    self.board = ui:text({
+    self.board = ui:create('Label', {
         name = 'Scoreboard',
         position = { 1, -16, 0, 16 },
         size = { 0, 240, 0, 220 },

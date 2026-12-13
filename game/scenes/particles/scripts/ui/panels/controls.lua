@@ -5,7 +5,7 @@ local Controls = {}
 
 function Controls.build(lab)
     local scene, ui = lab.scene, lab.scene.root:find('World3D/World2D')
-    lab.panel = ui:container({
+    lab.panel = ui:create('Frame', {
         name = 'ParticleControls',
         position = { 0, 12, 0, 112 },
         size = { 0, 310, 1, -206 },
@@ -30,14 +30,14 @@ function Controls.build(lab)
             lab.collapse.visible = false
         end
     )
-    lab.status = ui:text({
+    lab.status = ui:create('Label', {
         position = { 0, 8, 0, 6 },
         size = { 1, -16, 0, 58 },
         fontSize = 12,
         align = 'Left',
         text = 'Particle counters',
     }, lab.panel)
-    lab.controlsBody = ui:scroll({
+    lab.controlsBody = ui:create('ScrollFrame', {
         position = { 0, 6, 0, 68 },
         size = { 1, -12, 1, -74 },
         canvasSize = { 0, 0, 0, 0 },
@@ -87,7 +87,7 @@ function Controls.build(lab)
     end
 
     local function slider(key, text, min, max, get, set)
-        local label = ui:text({
+        local label = ui:create('Label', {
             position = { 0, 5, 0, y },
             size = { 1, -10, 0, 20 },
             text = text,
@@ -95,7 +95,7 @@ function Controls.build(lab)
             align = 'Left',
         }, body)
         y = y + 22
-        local s = ui:slider({
+        local s = ui:create('Slider', {
             position = { 0, 3, 0, y },
             size = { 1, -6, 0, 28 },
             min = min,

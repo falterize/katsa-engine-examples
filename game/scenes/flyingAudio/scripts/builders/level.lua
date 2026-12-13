@@ -31,7 +31,7 @@ function FlyingAudio.build(self, scene)
         sizeMode = 'Screen',
         onTop = true,
     })
-    self.board.ui:text({
+    self.board.ui:create('Label', {
         position = { 0, 0, 0, 0 },
         size = { 0, 330, 0, 90 },
 

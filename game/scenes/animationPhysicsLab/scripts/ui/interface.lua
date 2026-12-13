@@ -6,7 +6,7 @@ local Interface = {}
 
 function Interface.create(self)
     local scene, ui = self.scene, self.scene.root:find('World3D/World2D')
-    local panel = ui:scroll({
+    local panel = ui:create('ScrollFrame', {
         name = 'AnimationPhysicsControls',
         position = { 0, 12, 0, 112 },
         size = { 0, 300, 0.66, -124 },
@@ -62,7 +62,7 @@ function Interface.create(self)
     button('Bone debug', function()
         self.animator.debugEnabled = not self.animator.debugEnabled
     end)
-    local label = ui:text({
+    local label = ui:create('Label', {
         position = { 0, 8, 0, y },
         size = { 1, -16, 0, 26 },
         text = 'Animation Speed: 1.00',
@@ -70,7 +70,7 @@ function Interface.create(self)
     }, panel)
     y = y + 30
     do
-        local node = ui:slider({
+        local node = ui:create('Slider', {
             position = { 0, 8, 0, y },
             size = { 1, -16, 0, 36 },
             min = -2,
@@ -85,7 +85,7 @@ function Interface.create(self)
         end)
     end
     y = y + 42
-    self.info = ui:text({
+    self.info = ui:create('Label', {
         position = { 0, 8, 0, y },
         size = { 1, -16, 0, 100 },
         text = 'Same Order blends weights. Higher Order overrides masked bones. Inspect '

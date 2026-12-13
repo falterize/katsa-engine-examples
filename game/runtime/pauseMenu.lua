@@ -74,20 +74,20 @@ end
 function PauseMenu:build()
     local scene = self.scene
     local ui = scene.root:find('World3D/World2D')
-    self.root = ui:container({
+    self.root = ui:create('Frame', {
         size = { 1, 0, 1, 0 },
         backgroundColor = { 0, 0, 0 },
         backgroundTransparency = 0.4,
         zIndex = 400,
         visible = false,
     }, ui.overlays or ui.content)
-    local panel = ui:container({
+    local panel = ui:create('Frame', {
         position = { 0.5, 0, 0.5, 0 },
         size = { 0, 360, 0, 200 },
         anchorPoint = { 0.5, 0.5 },
         backgroundColor = { 0.035, 0.065, 0.105 },
     }, self.root)
-    ui:text({
+    ui:create('Label', {
         position = { 0, 16, 0, 12 },
         size = { 1, -32, 0, 40 },
         text = 'Paused',

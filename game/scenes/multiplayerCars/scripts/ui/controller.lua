@@ -19,7 +19,7 @@ end
 function Social.create(scene, callbacks)
     local ui = scene.root:find('World3D/World2D')
     local self = setmetatable({ ui = ui, callbacks = callbacks, lines = {}, open = false }, Social)
-    self.root = ui:container({
+    self.root = ui:create('Frame', {
         name = 'CarsSocial',
         position = { 0, 0, 0, 0 },
         size = { 1, 0, 1, 0 },
@@ -27,7 +27,7 @@ function Social.create(scene, callbacks)
     }, ui.content)
     self.chat = styled(
         ui,
-        ui:container({
+        ui:create('Frame', {
             name = 'ChatPanel',
             position = { 0, 16, 1, -330 },
             size = { 0, 380, 0, 180 },
@@ -35,7 +35,7 @@ function Social.create(scene, callbacks)
             backgroundTransparency = 0.25,
         }, self.root)
     )
-    self.log = ui:text({
+    self.log = ui:create('Label', {
         position = { 0, 12, 0, 8 },
         size = { 1, -24, 1, -16 },
         text = '',
@@ -71,7 +71,7 @@ function Social.create(scene, callbacks)
 
     self.players = styled(
         ui,
-        ui:container({
+        ui:create('Frame', {
             name = 'PlayersPanel',
             position = { 0.5, 0, 0.5, 0 },
             size = { 0, 380, 0, 410 },
@@ -82,7 +82,7 @@ function Social.create(scene, callbacks)
         }, self.root),
         14
     )
-    ui:text({
+    ui:create('Label', {
         position = { 0, 16, 0, 10 },
         size = { 1, -32, 0, 30 },
         text = 'Players',
@@ -129,13 +129,13 @@ function Social.create(scene, callbacks)
         callbacks.cycleWebcam()
     end)
     self.webcam.text = 'Webcam: off (click to show it over your head)'
-    self.list = ui:scroll({
+    self.list = ui:create('ScrollFrame', {
         position = { 0, 12, 0, 48 },
         size = { 1, -24, 1, -196 },
         canvasSize = { 0, 0, 0, 0 },
     }, self.players)
     -- Host tools: shown to the host only (the server checks again).
-    self.hostTools = ui:container({
+    self.hostTools = ui:create('Frame', {
         position = { 0, 12, 1, -142 },
         size = { 1, -24, 0, 60 },
         backgroundTransparency = 1,
@@ -164,7 +164,7 @@ function Social.create(scene, callbacks)
         end
     end
     -- Network simulation: the player's own connection, and (hosting) the whole server.
-    self.net = ui:container({
+    self.net = ui:create('Frame', {
         position = { 0, 12, 1, -80 },
         size = { 1, -24, 0, 44 },
         backgroundTransparency = 1,
@@ -245,19 +245,19 @@ function Social:setSpeaking(meters)
         local meter = meters[index]
         if meter and not row then
             row = {
-                frame = ui:container({
+                frame = ui:create('Frame', {
                     position = { 0, 16, 0, 130 + (index - 1) * 26 },
                     size = { 0, 300, 0, 22 },
                     backgroundColor = PANEL,
                     backgroundTransparency = 0.3,
                 }, self.root),
             }
-            row.fill = ui:container({
+            row.fill = ui:create('Frame', {
                 position = { 0, 2, 0, 2 },
                 size = { 0, 0, 1, -4 },
                 backgroundColor = { 0.3, 0.9, 0.5 },
             }, row.frame)
-            row.name = ui:text({
+            row.name = ui:create('Label', {
                 position = { 0, 6, 0, 0 },
                 size = { 1, -12, 1, 0 },
                 text = '',
@@ -346,7 +346,7 @@ function Social:setPlayers(players, hostId, myId)
         local y = (index - 1) * 40
         local tags = (player.id == hostId and ' [HOST]' or '')
             .. (player.id == myId and ' (you)' or '')
-        ui:text({
+        ui:create('Label', {
             position = { 0, 6, 0, y },
             size = { 1, -170, 0, 34 },
             text = player.name .. tags,
@@ -356,7 +356,7 @@ function Social:setPlayers(players, hostId, myId)
             align = 'Left',
             textColor = player.id == hostId and { 1, 0.8, 0.3 } or { 1, 1, 1 },
         }, self.list)
-        ui:text({
+        ui:create('Label', {
             position = { 1, -166, 0, y },
             size = { 0, 64, 0, 34 },
             text = player.ping and (math.floor(player.ping + 0.5) .. ' ms') or '-',

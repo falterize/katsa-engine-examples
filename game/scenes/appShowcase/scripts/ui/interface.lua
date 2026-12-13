@@ -18,20 +18,20 @@ local TEXT = 'Application info showcase\n\n'
 -- `callbacks.quit` run on press.
 function Interface.create(scene, callbacks)
     local ui = scene.root:find('World3D/World2D')
-    local card = ui:container({
+    local card = ui:create('Frame', {
         position = { 0.5, -260, 0.5, -150 },
         size = { 0, 520, 0, 300 },
         backgroundColor = { 0.08, 0.1, 0.16 },
         backgroundTransparency = 0.1,
     }, ui.content)
-    ui:text({
+    ui:create('Label', {
         position = { 0, 16, 0, 12 },
         size = { 1, -32, 0, 150 },
         text = TEXT,
         fontSize = 16,
     }, card)
     local widgets = {}
-    widgets.readout = ui:text({
+    widgets.readout = ui:create('Label', {
         position = { 0, 16, 0, 170 },
         size = { 1, -32, 0, 54 },
         text = '',

@@ -21,7 +21,7 @@ end
 function Interface.lodPanel(state, ui)
     local Theme = require('source.engine.ui.style.theme')
     local demo = state.lod
-    local panel = ui:container({
+    local panel = ui:create('Frame', {
         name = 'LodControls',
         position = { 1, -12, 0, 12 },
         anchorPoint = { 1, 0 },
@@ -37,7 +37,7 @@ function Interface.lodPanel(state, ui)
     local function show()
         title.text = ('Max distance: %d m'):format(demo.reach + 0.5)
     end
-    local slider = ui:slider({
+    local slider = ui:create('Slider', {
         position = { 0, 4, 0, 32 },
         size = { 1, -8, 0, 28 },
         min = demo.minReach,

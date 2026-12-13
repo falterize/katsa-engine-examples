@@ -6,7 +6,7 @@ local Interface = {}
 
 function Interface.create(self)
     local ui = self.scene.root:find('World3D/World2D')
-    self.panel = ui:container({
+    self.panel = ui:create('Frame', {
         name = 'AnimationControls',
         position = { 0, 12, 0, 112 },
         size = { 0, 290, 0.66, -124 },
@@ -14,7 +14,7 @@ function Interface.create(self)
     }, ui.content)
     ui:create('UICorner', { radius = { 0, Theme.corner } }, self.panel)
     require('source.engine.ui.widgets.collapsible').create(self.scene, self.panel, 'Ramp / Tween')
-    local list = ui:scroll({
+    local list = ui:create('ScrollFrame', {
         position = { 0, 8, 0, 8 },
         size = { 1, -16, 1, -16 },
         automaticCanvasSize = 'Y',
@@ -62,7 +62,7 @@ function Interface.create(self)
         local root = self.scene.root:find('World3D')
         root.timeScale = root.timeScale == 1 and 0.25 or root.timeScale == 0.25 and 0 or 1
     end)
-    self.fade = ui:container(
+    self.fade = ui:create('Frame', 
         { position = { 0, 0, 0, y }, size = { 1, 0, 0, 66 }, backgroundColor = { 0.15, 0.35, 0.5 } },
         list
     )
@@ -83,7 +83,7 @@ function Interface.create(self)
     button('Programmatic multi-cycle Tween', function()
         self.tween:play()
     end)
-    self.status = ui:text({
+    self.status = ui:create('Label', {
         position = { 0, 0, 0, y },
         size = { 1, 0, 0, 70 },
         text = 'Prepared Ramp is stopped until play()',

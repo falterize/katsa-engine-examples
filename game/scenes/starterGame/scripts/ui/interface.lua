@@ -3,7 +3,7 @@ local Interface = {}
 function Interface.create(state)
     local ui = state.scene.root:find('World3D/World2D')
     local controls = {}
-    local label = ui:text({
+    local label = ui:create('Label', {
         position = { 0, 20, 0, 20 },
         size = { 1, -40, 0, 44 },
         text = 'Your game starts here. F3: Stats',

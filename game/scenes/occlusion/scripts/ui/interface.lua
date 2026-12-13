@@ -5,7 +5,7 @@ local Interface = {}
 
 function Interface.create(self)
     local scene, ui = self.scene, self.scene.root:find('World3D/World2D')
-    local panel = ui:scroll({
+    local panel = ui:create('ScrollFrame', {
         name = 'OcclusionControls',
         position = { 0, 12, 0, 112 },
         size = { 0, 280, 0.66, -124 },
@@ -14,7 +14,7 @@ function Interface.create(self)
         backgroundColor = Theme.panel,
     }, ui.content)
     require('source.engine.ui.widgets.collapsible').create(scene, panel, 'Occlusion culling')
-    ui:text({
+    ui:create('Label', {
         position = { 0, 8, 0, 8 },
         size = { 1, -16, 0, 54 },
         textScaled = true,

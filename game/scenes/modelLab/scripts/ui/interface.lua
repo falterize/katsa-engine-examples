@@ -6,7 +6,7 @@ local Interface = {}
 
 function Interface.create(self)
     local scene, ui = self.scene, self.scene.root:find('World3D/World2D')
-    local panel = ui:container({
+    local panel = ui:create('Frame', {
         name = 'ModelControls',
         position = { 0, 12, 0, 112 },
         size = { 0, 265, 0.66, -124 },
@@ -19,7 +19,11 @@ function Interface.create(self)
         'Models / bones / playback'
     )
     local body =
-        ui:scroll({ size = { 1, 0, 1, 0 }, automaticCanvasSize = 'Y', contentPadding = 8 }, panel)
+        ui:create('ScrollFrame', {
+            size = { 1, 0, 1, 0 },
+            automaticCanvasSize = 'Y',
+            contentPadding = 8,
+        }, panel)
     local y = 0
 
     local function button(text, callback)
@@ -106,7 +110,7 @@ function Interface.create(self)
             editor:inspect(self.multi.root)
         end
     end)
-    self.info = ui:text({
+    self.info = ui:create('Label', {
         position = { 0, 6, 0, y },
         size = { 1, -12, 0, 74 },
         fontSize = 11,

@@ -78,13 +78,13 @@ function Lab.new(scene)
     scene.clearColor = Lab.TRANSPARENT
     katsa.window.setTransparent(true)
     local ui = scene.root:find('World3D/World2D')
-    local card = ui:container({
+    local card = ui:create('Frame', {
         position = { 0.5, -190, 0.5, -70 },
         size = { 0, 380, 0, 210 },
         backgroundColor = { 0.08, 0.1, 0.16 },
         backgroundTransparency = 0.2,
     }, ui.content)
-    ui:text({
+    ui:create('Label', {
         position = { 0, 14, 0, 10 },
         size = { 1, -28, 1, -20 },
         text = 'Transparent main window\nT  opacity     B  title bar     F11  fullscreen\nM  mini game window     R  resize windows     Space  pause\nV  move mode     Y  transparency     O  owned     S  vsync',
@@ -93,7 +93,7 @@ function Lab.new(scene)
         maxTextSize = 17,
         align = 'Left',
     }, card)
-    self.status = ui:text({
+    self.status = ui:create('Label', {
         position = { 0, 14, 1, -50 },
         size = { 1, -28, 0, 40 },
         text = '',

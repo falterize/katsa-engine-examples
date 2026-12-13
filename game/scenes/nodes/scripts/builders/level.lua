@@ -23,7 +23,7 @@ function Nodes.build(self, scene)
         sizeMode = 'Screen',
         onTop = true,
     })
-    board.ui:text({
+    board.ui:create('Label', {
         position = { 0, 0, 0, 0 },
         size = { 0, 320, 0, 80 },
 

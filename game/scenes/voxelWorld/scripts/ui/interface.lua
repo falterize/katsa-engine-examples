@@ -22,7 +22,7 @@ end
 
 local function crosshair(ui)
     for _, size in ipairs({ { 20, 2 }, { 2, 20 } }) do
-        ui:container({
+        ui:create('Frame', {
             position = { 0.5, 0, 0.5, 0 },
             anchorPoint = { 0.5, 0.5 },
             size = { 0, size[1], 0, size[2] },
@@ -35,7 +35,7 @@ end
 
 local function hotbar(state, ui)
     local blocks, hotbar = state.blocks, state.hotbar
-    local bar = ui:container({
+    local bar = ui:create('Frame', {
         name = 'Hotbar',
         position = { 0.5, 0, 1, -14 },
         anchorPoint = { 0.5, 1 },
@@ -54,7 +54,7 @@ local function hotbar(state, ui)
     }, ui.content)
     local cells = {}
     for i = 1, 9 do
-        local cell = ui:container({
+        local cell = ui:create('Frame', {
             position = { 0, GAP + (i - 1) * (SLOT + GAP), 0, GAP },
             size = { 0, SLOT, 0, SLOT },
             backgroundColor = { 0.2, 0.2, 0.22 },
@@ -80,7 +80,7 @@ local function picker(state, ui)
     local blocks, hotbar = state.blocks, state.hotbar
     local columns = 7
     local rows = math.ceil(#blocks.list / columns)
-    local panel = ui:container({
+    local panel = ui:create('Frame', {
         name = 'BlockPicker',
         position = { 0.5, 0, 0.5, 0 },
         anchorPoint = { 0.5, 0.5 },

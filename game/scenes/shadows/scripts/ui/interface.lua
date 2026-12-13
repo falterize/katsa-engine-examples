@@ -2,7 +2,7 @@ local Interface = {}
 
 function Interface.create(self)
     local scene, ui = self.scene, self.scene.root:find('World3D/World2D')
-    self.toolbar = ui:scroll({
+    self.toolbar = ui:create('ScrollFrame', {
         name = 'Lab controls',
         position = { 0, 12, 0, 112 },
         size = { 0, 340, 0.45, -24 },
@@ -43,7 +43,7 @@ function Interface.create(self)
         self.shadowMotion = not self.shadowMotion
         n.text = self.shadowMotion and 'Motion: ON' or 'Motion: OFF'
     end)
-    ui:text({
+    ui:create('Label', {
         position = { 0, 8, 0, 270 },
         size = { 1, -16, 0, 88 },
 

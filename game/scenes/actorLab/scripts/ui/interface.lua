@@ -17,7 +17,7 @@ end
 
 function Interface.create(self)
     local ui = self.scene.root:find('World3D/World2D')
-    local card = ui:container({
+    local card = ui:create('Frame', {
         position = { 0, 12, 0, 96 }, -- below the Menu / Pause bar
         size = { 0, 420, 0, 270 },
         backgroundColor = { 0.08, 0.1, 0.16 },
@@ -32,7 +32,7 @@ function Interface.create(self)
     button(ui, card, 106, 'Send a ping message', { 0.1, 0.25, 0.35 }, function()
         self:ping()
     end)
-    self.status = ui:text({
+    self.status = ui:create('Label', {
         position = { 0, 14, 0, 158 },
         size = { 1, -28, 0, 104 },
         text = 'Press a button',

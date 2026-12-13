@@ -121,7 +121,7 @@ function NightPlayer.build(self, scene)
             sizeMode = 'Screen',
             onTop = true,
         })
-        label.ui:text({
+        label.ui:create('Label', {
             position = { 0, 0, 0, 0 },
             size = { 0, 240, 0, 54 },
 

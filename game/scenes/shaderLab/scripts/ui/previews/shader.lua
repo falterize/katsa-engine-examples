@@ -53,13 +53,13 @@ function Preview.create(scene, frame, name)
         },
     }
     for i, color in ipairs(colors) do
-        overlay:container({
+        overlay:create('Frame', {
             position = { (i - 1) / 5, 0, 0, 0 },
             size = { 1 / 5, 0, 0, 22 },
             backgroundColor = color,
         }, overlay.content)
     end
-    overlay:text({
+    overlay:create('Label', {
         position = { 0, 8, 1, -40 },
         size = { 1, -16, 0, 28 },
         text = 'SHARP DETAILS / 012345',

@@ -22,7 +22,7 @@ function UiText.apply(node)
     end
     local label = node._editorLabel
     if not label or label.destroyed then
-        label = node.ui:text({
+        label = node.ui:create('Label', {
             size = { 1, 0, 1, 0 },
             text = text,
             fontSize = FONT_SIZE,

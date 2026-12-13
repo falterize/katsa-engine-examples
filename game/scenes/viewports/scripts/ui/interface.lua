@@ -75,7 +75,7 @@ function Interface.create(self)
             canvasSize = { 0, 100, 0, 24 },
             onTop = true,
         })
-        board.ui:text({
+        board.ui:create('Label', {
             size = { 1, 0, 1, 0 },
             text = 'World ' .. i,
             fontSize = 14,
@@ -83,7 +83,7 @@ function Interface.create(self)
             backgroundTransparency = 0.4,
         }, board.ui.content)
         local overlay = root:create('World2D', { name = 'PreviewUI' })
-        local label = overlay:text({
+        local label = overlay:create('Label', {
             position = { 0, 8, 0, 8 },
             size = { 1, -16, 0, 24 },
             text = 'Independent Environment',

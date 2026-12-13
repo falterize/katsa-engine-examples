@@ -19,7 +19,10 @@ function Interface.create(self)
     end)
     local ui = self.board.ui
     local panel =
-        ui:container({ size = { 1, 0, 1, 0 }, backgroundColor = { 0.035, 0.08, 0.14 } }, self.board)
+        ui:create('Frame', {
+            size = { 1, 0, 1, 0 },
+            backgroundColor = { 0.035, 0.08, 0.14 },
+        }, self.board)
     require('source.engine.ui.widgets.collapsible').create(
         self.scene,
         panel,
@@ -32,7 +35,7 @@ function Interface.create(self)
         { target = 'Border', color = { 0.3, 0.8, 1 }, thickness = { 0, 2 } },
         panel
     )
-    ui:text({
+    ui:create('Label', {
         position = { 0, 12, 0, 10 },
         size = { 1, -24, 0, 44 },
         text = 'Collision box',
@@ -77,7 +80,7 @@ function Interface.create(self)
         end
         ui:create('UICorner', { radius = { 0, 8 } }, button)
     end
-    self.count = ui:text({
+    self.count = ui:create('Label', {
         position = { 0, 10, 1, -48 },
         size = { 1, -20, 0, 40 },
         text = 'Bodies: 5',

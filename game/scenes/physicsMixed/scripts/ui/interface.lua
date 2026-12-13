@@ -3,7 +3,7 @@ local Interface = {}
 function Interface.create(state)
     local scene, physics = state.scene, state.physics
     local ui = scene.root:find('World3D/World2D')
-    ui:text({
+    ui:create('Label', {
         name = 'Title',
         position = { 0, 24, 0, 60 },
         size = { 1, -48, 0, 36 },
@@ -12,7 +12,7 @@ function Interface.create(state)
         textScaled = true,
         maxTextSize = 25,
     }, ui.content)
-    state.triggerLabel = ui:text({
+    state.triggerLabel = ui:create('Label', {
         position = { 0, 24, 0, 112 },
         size = { 0, 300, 0, 28 },
         text = 'Trigger entries: 0',
@@ -20,7 +20,7 @@ function Interface.create(state)
         textScaled = true,
         maxTextSize = 18,
     }, ui.content)
-    local panel = ui:scroll({
+    local panel = ui:create('ScrollFrame', {
         name = 'PhysicsControls',
         position = { 0, 12, 0, 155 },
         size = { 0, 250, 0, 280 },

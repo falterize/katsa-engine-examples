@@ -1,7 +1,7 @@
 local Scrolling = {}
 
 function Scrolling.create(ui, parent)
-    local frame = ui:scroll({
+    local frame = ui:create('ScrollFrame', {
         name = 'TwoAxisScrollDemo',
         position = { 0, 12, 0, 450 },
         size = { 1, -24, 0, 180 },
@@ -28,7 +28,7 @@ function Scrolling.create(ui, parent)
     end)
     for row = 1, 4 do
         for column = 1, 6 do
-            ui:text({
+            ui:create('Label', {
                 name = 'Tile' .. row .. '_' .. column,
                 position = { 0, 12 + (column - 1) * 100, 0, 12 + (row - 1) * 72 },
                 size = { 0, 88, 0, 60 },

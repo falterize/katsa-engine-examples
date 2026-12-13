@@ -276,13 +276,16 @@ function Catalog.prepare(scene, name)
             )
             scene.root
                 :find('World3D/World2D')
-                :text({ size = { 1, 0, 1, 0 }, text = 'Base UI node / child content' }, node)
+                :create('Label', {
+                    size = { 1, 0, 1, 0 },
+                    text = 'Base UI node / child content',
+                }, node)
         else
             error('Catalog sample missing for ' .. name)
         end
     end
     scene.nodeSample = node
-    local root = scene.root:find('World3D/World2D'):scroll({
+    local root = scene.root:find('World3D/World2D'):create('ScrollFrame', {
         position = { 0, 12, 1, -96 },
         size = { 0, math.min(480, scene.root:find('World3D/World2D').width - 24), 0, 84 },
         anchorPoint = { 0, 0 },
@@ -291,7 +294,7 @@ function Catalog.prepare(scene, name)
         name = 'Node sample controls',
     }, scene.root:find('World3D/World2D').content)
     scene.nodeSampleControls = root
-    local label = scene.root:find('World3D/World2D'):text({
+    local label = scene.root:find('World3D/World2D'):create('Label', {
         position = { 0, 8, 0, 4 },
         size = { 1, -16, 0, 50 },
         text = name

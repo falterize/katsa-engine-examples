@@ -6,7 +6,10 @@ function Interface.create(self)
     for _, panel in ipairs(self.panels) do
         local ui = panel.ui
         local frame =
-            ui:container({ size = { 1, 0, 1, 0 }, backgroundColor = { 0.08, 0.15, 0.23 } }, panel)
+            ui:create('Frame', {
+                size = { 1, 0, 1, 0 },
+                backgroundColor = { 0.08, 0.15, 0.23 },
+            }, panel)
         ui:create('UICorner', { radius = { 0, 20 } }, frame)
         ui:create('Ramp', {
             rotation = 45,
@@ -23,7 +26,7 @@ function Interface.create(self)
             { target = 'Border', thickness = { 0, 3 }, color = { 0.4, 0.8, 1 } },
             frame
         )
-        ui:text({
+        ui:create('Label', {
             position = { 0.5, 0, 0.25, 0 },
             size = { 0.9, 0, 0.28, 0 },
             anchorPoint = { 0.5, 0.5 },
@@ -46,7 +49,7 @@ function Interface.create(self)
         ui:create('UICorner', { radius = { 0, 14 } }, b)
         ui:create('UIStroke', { target = 'Text', thickness = { 0, 1 }, color = { 0, 0, 0 } }, b)
     end
-    self.overlay.ui:text({
+    self.overlay.ui:create('Label', {
         size = { 1, 0, 1, 0 },
         text = 'onTop = true',
         backgroundColor = { 0.5, 0.16, 0.1 },
@@ -54,7 +57,7 @@ function Interface.create(self)
         textScaled = true,
     }, self.overlay)
     local board = self.attachmentBoard
-    self.attachmentTitle = board.ui:text({
+    self.attachmentTitle = board.ui:create('Label', {
         position = { 0, 8, 0, 4 },
         size = { 1, -16, 0, 36 },
         text = 'Attachment3D / Support offset',
@@ -96,18 +99,18 @@ function Interface.create(self)
     self.videos = {}
     local function addVideo(parent, settings)
         settings.source, settings.looped, settings.playing = clip, true, true
-        local video = parent.ui:video(settings, parent)
+        local video = parent.ui:create('VideoFrame', settings, parent)
         self.videos[#self.videos + 1] = video
         return video
     end
-    local screen = self.videoScreen.ui:container(
+    local screen = self.videoScreen.ui:create('Frame', 
         { size = { 1, 0, 1, 0 }, backgroundColor = { 0, 0, 0 } },
         self.videoScreen
     )
     local world3D = self.scene.root:find({ className = 'World3D' })
     local tvSound = world3D:create('Sound', { name = 'TvSound', volume = 0.6 })
     self.tvVideo = addVideo(screen, { name = 'TvVideo', size = { 1, 0, 1, 0 }, sound = tvSound })
-    local floating = self.videoBillboard.ui:container(
+    local floating = self.videoBillboard.ui:create('Frame', 
         { size = { 1, 0, 1, 0 }, backgroundColor = { 0.04, 0.11, 0.16 }, clip = true },
         self.videoBillboard
     )
@@ -121,7 +124,7 @@ function Interface.create(self)
     })
     self.videoBillboard.ui:create('UICorner', { radius = { 0, 14 } }, inner)
     local ui = self.scene.root:find('World3D/World2D')
-    local controls = ui:container({
+    local controls = ui:create('Frame', {
         name = 'SurfaceControls',
         visible = false,
         position = { 0, 12, 0, 112 },
@@ -159,7 +162,7 @@ function Interface.create(self)
     end
     -- A third VideoFrame on the screen itself, in the corner.
     do
-        local corner = ui:video({
+        local corner = ui:create('VideoFrame', {
             name = 'ScreenVideo',
             position = { 1, -12, 1, -90 },
             anchorPoint = { 1, 1 },
@@ -223,7 +226,7 @@ function Interface.create(self)
             board.rotation = board.rotation[1] == 0 and { 12, 20, 8 } or { 0, 0, 0 }
         end)
     end
-    self.status = self.scene.root:find('World3D/World2D'):text({
+    self.status = self.scene.root:find('World3D/World2D'):create('Label', {
         position = { 0.5, 0, 1, -35 },
         size = { 1, -24, 0, 48 },
         anchorPoint = { 0.5, 0.5 },

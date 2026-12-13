@@ -7,27 +7,27 @@ local Interface = {}
 
 function Interface.create(self)
     local scene, ui = self.scene, self.scene.root:find('World3D/World2D')
-    self.root = ui:container({
+    self.root = ui:create('Frame', {
         name = 'ShaderShowcase',
         position = { 0, 12, 0, 112 },
         size = { 1, -24, 1, -128 },
         backgroundColor = Theme.panel,
     }, ui.content)
     ui:create('UICorner', { radius = { 0, Theme.corner } }, self.root)
-    self.controls = ui:scroll({
+    self.controls = ui:create('ScrollFrame', {
         name = 'ShaderControls',
         position = { 0, 8, 0, 8 },
         size = { 0, 238, 1, -16 },
         automaticCanvasSize = 'Y',
         contentPadding = 12,
     }, self.root)
-    self.views = ui:container({
+    self.views = ui:create('Frame', {
         name = 'ShaderComparison',
         position = { 0, 254, 0, 8 },
         size = { 1, -262, 1, -16 },
         backgroundTransparency = 1,
     }, self.root)
-    self.header = ui:text({
+    self.header = ui:create('Label', {
         position = { 0, 0, 0, 0 },
         size = { 1, 0, 0, 30 },
         text = 'Same scene: original / processed',
@@ -134,7 +134,7 @@ function Interface.create(self)
         shaderPath = 'scene://shaders/screenSwap.glsl',
         enabled = false,
     })
-    ui:text({
+    ui:create('Label', {
         position = { 0, 0, 0, 34 },
         size = { 0.5, -6, 0, 26 },
         text = 'ORIGINAL',
@@ -145,14 +145,14 @@ function Interface.create(self)
             1,
         },
     }, self.views)
-    self.effectLabel = ui:text({
+    self.effectLabel = ui:create('Label', {
         position = { 0.5, 6, 0, 34 },
         size = { 0.5, -6, 0, 26 },
         text = 'PIXEL / 24 px',
         fontSize = 13,
         textColor = { 1, 0.8, 0.3 },
     }, self.views)
-    self.status = ui:text({
+    self.status = ui:create('Label', {
         position = { 0, 0, 1, -28 },
         size = { 1, 0, 0, 26 },
         text = 'Compare the color bars, lettering and brick pattern.',
@@ -179,7 +179,7 @@ function Interface.create(self)
         y = y + 40
         return node
     end
-    ui:text(
+    ui:create('Label', 
         { size = { 1, 0, 0, 26 }, text = '2D screen effects', fontSize = 15, align = 'Left' },
         self.controls
     )
@@ -191,7 +191,7 @@ function Interface.create(self)
     end
 
     local function slider(key, text, min, max, value, callback)
-        local label = ui:text({
+        local label = ui:create('Label', {
             position = { 0, 0, 0, y },
             size = { 1, 0, 0, 22 },
             text = text,
@@ -199,7 +199,7 @@ function Interface.create(self)
             align = 'Left',
         }, self.controls)
         y = y + 24
-        local node = ui:slider({
+        local node = ui:create('Slider', {
             position = { 0, 0, 0, y },
             size = { 1, 0, 0, 30 },
             min = min,

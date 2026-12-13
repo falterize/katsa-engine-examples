@@ -8,7 +8,7 @@ local MAX_LINES = 8
 -- callbacks: send(text), typing(isTyping)
 function Chat.create(ui, callbacks)
     local self = setmetatable({ lines = {}, callbacks = callbacks }, Chat)
-    self.log = ui:text({
+    self.log = ui:create('Label', {
         name = 'ChatLog',
         position = { 0, 16, 1, -120 },
         size = { 0, 420, 0, 170 },

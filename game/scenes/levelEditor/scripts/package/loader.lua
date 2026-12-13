@@ -69,7 +69,7 @@ local function build(world, entry, parent, root, Shapes)
     -- Billboard and surface text: the label is rebuilt from the EditorText attribute.
     local boardText = entry.attributes and entry.attributes.EditorText
     if boardText and node.ui then
-        node.ui:text({
+        node.ui:create('Label', {
             size = { 1, 0, 1, 0 },
             text = boardText,
             fontSize = 28,

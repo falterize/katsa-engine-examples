@@ -2,7 +2,7 @@ local Interface = {}
 
 function Interface.create(self)
     local scene, ui = self.scene, self.scene.root:find('World3D/World2D')
-    self.toolbar = ui:scroll({
+    self.toolbar = ui:create('ScrollFrame', {
         name = 'Lab controls',
         position = { 0, 12, 0, 112 },
         size = { 0, 340, 0.45, -24 },
@@ -43,14 +43,14 @@ function Interface.create(self)
     button('Flashlight', 650, function()
         self.flashlight.enabled = not self.flashlight.enabled
     end)
-    self.dayLabel = ui:text({
+    self.dayLabel = ui:create('Label', {
         position = { 0, 8, 0, 166 },
         size = { 1, -16, 0, 36 },
 
         text = 'time of day: 00:00',
         fontSize = 20,
     }, self.toolbar)
-    self.daySlider = ui:slider({
+    self.daySlider = ui:create('Slider', {
         position = { 0, 8, 0, 208 },
         size = { 1, -16, 0, 44 },
 
@@ -63,7 +63,7 @@ function Interface.create(self)
     self.daySlider:connect('changed', function(value)
         self:setTimeOfDay(value)
     end)
-    ui:text({
+    ui:create('Label', {
         position = { 0, 8, 0, 268 },
         size = { 1, -16, 0, 52 },
         text = 'Aim at the orange cube.\nInteract / F toggles the flashlight.\nTap the cube also '

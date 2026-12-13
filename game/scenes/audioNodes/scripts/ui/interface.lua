@@ -33,7 +33,7 @@ function Interface.create(self)
         { target = 'Border', thickness = { 0, 2 }, color = { 0.25, 0.7, 0.95 } },
         panel
     )
-    local title = ui:text({
+    local title = ui:create('Label', {
         position = { 0, 18, 0, 12 },
         size = { 1, -36, 0, 42 },
         text = 'Sound nodes / effect listening lab',
@@ -49,7 +49,7 @@ function Interface.create(self)
         },
     }, title)
     ui:create('UIStroke', { target = 'Text', thickness = { 0, 1 } }, title)
-    local body = ui:scroll({
+    local body = ui:create('ScrollFrame', {
         position = { 0, 12, 0, 62 },
         size = { 1, -24, 1, -74 },
         canvasSize = { 0, 0, 0, 420 },
@@ -130,7 +130,7 @@ function Interface.create(self)
         self.sound:play()
         self.spatialButton.text = self.sound.spatial and 'Spatial: ON' or 'Spatial: OFF'
     end)
-    ui:text({
+    ui:create('Label', {
         position = { 0, 4, 0, 220 },
         size = { 0.33, -4, 0, 30 },
         text = 'Group volume',
@@ -140,7 +140,7 @@ function Interface.create(self)
         align = 'Left',
     }, body)
     do
-        local node = ui:slider({
+        local node = ui:create('Slider', {
             position = { 0.34, 0, 0, 216 },
             size = { 0.66, -4, 0, 38 },
             min = 0,
@@ -151,7 +151,7 @@ function Interface.create(self)
             self.group.volume = value
         end)
     end
-    ui:text({
+    ui:create('Label', {
         position = { 0, 4, 0, 270 },
         size = { 0.33, -4, 0, 30 },
         text = 'Playback speed',
@@ -161,7 +161,7 @@ function Interface.create(self)
         align = 'Left',
     }, body)
     do
-        local node = ui:slider({
+        local node = ui:create('Slider', {
             position = { 0.34, 0, 0, 266 },
             size = { 0.66, -4, 0, 38 },
             min = 0.5,
@@ -172,7 +172,7 @@ function Interface.create(self)
             self.sound.playbackSpeed = value
         end)
     end
-    self.status = ui:text({
+    self.status = ui:create('Label', {
         position = { 0, 4, 0, 320 },
         size = { 1, -8, 0, 96 },
         text = 'Select a preset to listen. No sound starts automatically.',

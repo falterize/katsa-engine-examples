@@ -5,7 +5,7 @@ local Interface = {}
 
 function Interface.create(lab)
     local scene, ui = lab.scene, lab.scene.root:find('World3D/World2D')
-    lab.status = ui:text({
+    lab.status = ui:create('Label', {
         name = 'RunnerStatus',
         position = { 0.5, 0, 0, 112 },
         anchorPoint = { 0.5, 0 },
@@ -37,7 +37,7 @@ function Interface.create(lab)
             end)
         end
     end
-    local panel = ui:scroll({
+    local panel = ui:create('ScrollFrame', {
         name = 'RunnerControls',
         position = { 0, 12, 0, 155 },
         size = { 0, 245, 0, 180 },
@@ -49,7 +49,7 @@ function Interface.create(lab)
     lab.controlsPanel = panel
     ui:create('UICorner', { radius = { 0, Theme.corner } }, panel)
     require('source.engine.ui.widgets.collapsible').create(scene, panel, 'Runner / systems')
-    ui:text({
+    ui:create('Label', {
         position = { 0, 8, 0, 8 },
         size = { 1, -16, 0, 54 },
         textScaled = true,

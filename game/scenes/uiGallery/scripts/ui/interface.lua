@@ -4,7 +4,7 @@ local Interface = {}
 
 function Interface.create(self)
     local ui = self.scene.root:find('World3D/World2D')
-    local root = ui:container({
+    local root = ui:create('Frame', {
         name = 'UIGallery',
         position = { 0.5, 0, 0.6, 0 },
         size = { 0.82, 0, 0.65, 0 },
@@ -25,21 +25,21 @@ function Interface.create(self)
         { target = 'Border', thickness = { 0, 2 }, color = { 0.3, 0.7, 1 } },
         root
     )
-    ui:text({
+    ui:create('Label', {
         position = { 0, 20, 0, 10 },
         size = { 1, -40, 0, 42 },
         text = 'UI / Scale + Offset + AnchorPoint',
         textScaled = true,
         maxTextSize = 28,
     }, root)
-    local left = ui:scroll({
+    local left = ui:create('ScrollFrame', {
         position = { 0, 18, 0, 65 },
         size = { 0.48, -20, 1, -85 },
         automaticCanvasSize = 'Y',
         contentPadding = 30,
         backgroundColor = { 0.06, 0.11, 0.19 },
     }, root)
-    ui:text({
+    ui:create('Label', {
         position = { 0, 12, 0, 10 },
         size = { 1, -24, 0, 90 },
         text = '<b>Bold</b> <i>Italic</i> <u>Underline</u>\n<font color="#55CCFF">Blue</font> '
@@ -49,7 +49,7 @@ function Interface.create(self)
         maxTextSize = 22,
         fontSize = 22,
     }, left)
-    local gradient = ui:text({
+    local gradient = ui:create('Label', {
         position = { 0, 12, 0, 115 },
         size = { 1, -24, 0, 70 },
         text = 'Gradient + TextScaled',
@@ -81,7 +81,7 @@ function Interface.create(self)
         self.presses = self.presses + 1
         self.button.text = 'Click / tap: ' .. self.presses
     end)
-    self.value = ui:text({
+    self.value = ui:create('Label', {
         position = { 0, 12, 0, 270 },
         size = { 1, -24, 0, 35 },
         text = 'Slider: 50%',
@@ -90,7 +90,7 @@ function Interface.create(self)
         maxTextSize = 20,
     }, left)
     do
-        local node = ui:slider({
+        local node = ui:create('Slider', {
             position = { 0, 12, 0, 312 },
             size = { 1, -24, 0, 40 },
             value = 0.5,
@@ -99,7 +99,7 @@ function Interface.create(self)
             self.value.text = string.format('Slider: %.0f%%', v * 100)
         end)
     end
-    self.fitImage = ui:image({
+    self.fitImage = ui:create('ImageRect', {
         name = 'FitModeExample',
         fitMode = 'Fit',
         pixelate = true,
@@ -129,12 +129,12 @@ function Interface.create(self)
             self.fitImage.pixelate = not self.fitImage.pixelate
         end)
     end
-    local group = ui:canvasGroup(
+    local group = ui:create('CanvasGroup', 
         { position = { 0, 12, 0, 556 }, size = { 1, -24, 0, 170 }, transparency = 0.35 },
         left
     )
     self.opacityGroup = group
-    ui:text({
+    ui:create('Label', {
         size = { 1, 0, 1, 0 },
         text = 'CanvasGroup opacity\nScrolled and clipped',
         textScaled = true,
@@ -162,7 +162,7 @@ function Interface.create(self)
             end
         end)
     end
-    local right = ui:scroll({
+    local right = ui:create('ScrollFrame', {
         position = { 0.5, 0, 0, 65 },
         size = { 0.5, -18, 1, -85 },
         automaticCanvasSize = 'Y',
@@ -172,21 +172,26 @@ function Interface.create(self)
     self.left, self.right = left, right
     require('scene.scripts.ui.examples.textBoxes').create(self, left)
     require('scene.scripts.ui.examples.scrolling').create(ui, right)
-    ui:text({
+    ui:create('Label', {
         position = { 0, 10, 0, 10 },
         size = { 1, -20, 0, 45 },
         text = 'relativeTo: XY / XX / YY',
         textScaled = true,
     }, right)
     for i, mode in ipairs({ 'XY', 'XX', 'YY' }) do
-        local box = ui:container({
+        local box = ui:create('Frame', {
             position = { 0, 12, 0, 65 + (i - 1) * 105 },
             size = { 0.18, 0, 0.18, 0 },
             sizeRelativeTo = mode,
             backgroundColor = { 0.12 * i, 0.35, 0.6 },
         }, right)
-        ui:text({ size = { 1, 0, 1, 0 }, text = mode, textScaled = true, maxTextSize = 22 }, box)
-        ui:text({
+        ui:create('Label', {
+            size = { 1, 0, 1, 0 },
+            text = mode,
+            textScaled = true,
+            maxTextSize = 22,
+        }, box)
+        ui:create('Label', {
             position = { 0.4, 0, 0, 65 + (i - 1) * 105 },
             size = { 0.58, 0, 0, 75 },
             text = mode

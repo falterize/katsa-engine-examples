@@ -5,7 +5,7 @@ local Interface = {}
 function Interface.create(self)
     local ui = self.scene.root:find('World3D/World2D')
     local count = #self.names
-    local card = ui:container({
+    local card = ui:create('Frame', {
         position = { 0, 12, 0, 96 }, -- below the Menu / Pause bar
         size = { 0, 380, 0, 70 + count * 58 },
         backgroundColor = { 0.08, 0.1, 0.16 },
@@ -14,14 +14,14 @@ function Interface.create(self)
     self.sliders = {}
     for index, name in ipairs(self.names) do
         local y = 10 + (index - 1) * 58
-        ui:text({
+        ui:create('Label', {
             position = { 0, 14, 0, y },
             size = { 1, -28, 0, 22 },
             text = name,
             fontSize = 16,
             align = 'Left',
         }, card)
-        self.sliders[name] = ui:slider({
+        self.sliders[name] = ui:create('Slider', {
             position = { 0, 14, 0, y + 26 },
             size = { 1, -28, 0, 22 },
             min = 0,

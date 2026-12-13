@@ -17,13 +17,13 @@ function Scene:load()
     scene:onResize(function(width, height)
         self:resize(width, height)
     end)
-    self.panel = self._ui:container({
+    self.panel = self._ui:create('Frame', {
         position = { 0.5, 0, 0.5, 0 },
         size = { 1, -24, 1, -24 },
         anchorPoint = { 0.5, 0.5 },
         backgroundColor = { 0.035, 0.065, 0.105 },
     }, self._ui.content)
-    self._ui:text({
+    self._ui:create('Label', {
         position = { 0, 16, 0, 12 },
         size = { 1, -32, 0, 44 },
         text = 'Node catalog / runnable samples',
@@ -70,14 +70,14 @@ function Scene:load()
             self:refill()
         end)
     end
-    self.count = self._ui:text({
+    self.count = self._ui:create('Label', {
         position = { 0, 16, 0, 190 },
         size = { 1, -32, 0, 22 },
         text = '',
         textScaled = true,
         maxTextSize = 14,
     }, self.panel)
-    self.list = self._ui:scroll(
+    self.list = self._ui:create('ScrollFrame', 
         { position = { 0, 16, 0, 216 }, size = { 1, -32, 1, -232 }, canvasSize = { 0, 0, 0, 0 } },
         self.panel
     )

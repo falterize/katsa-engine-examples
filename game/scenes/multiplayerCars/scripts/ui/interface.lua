@@ -12,7 +12,7 @@ local BUTTON = { 0.085, 0.135, 0.19 }
 function Menu.create(scene, callbacks)
     local ui = scene.root:find('World3D/World2D')
     local self = setmetatable({ ui = ui, callbacks = callbacks, rows = {} }, Menu)
-    self.panel = ui:container({
+    self.panel = ui:create('Frame', {
         name = 'CarsMenu',
         position = { 0.5, 0, 0.5, 0 },
         anchorPoint = { 0.5, 0.5 },
@@ -61,7 +61,7 @@ function Menu.create(scene, callbacks)
             self.windowToggle.text = 'Server window: ' .. (self.separate and 'ON' or 'OFF')
         end)
     end
-    ui:text({
+    ui:create('Label', {
         position = { 0, 20, 0, 12 },
         size = { 1, -40, 0, 36 },
         text = 'KATSA CARS / multiplayer',
@@ -70,7 +70,7 @@ function Menu.create(scene, callbacks)
         maxTextSize = 26,
         align = 'Left',
     }, self.panel)
-    ui:text({
+    ui:create('Label', {
         position = { 0, 20, 0, 50 },
         size = { 1, -40, 0, 22 },
         text = 'WASD move or drive, Space jump / handbrake drift, Shift run or nitro, E enter / exit a car, N watch an ad for nitro',
@@ -108,7 +108,7 @@ function Menu.create(scene, callbacks)
             })
         end)
     end
-    ui:text({
+    ui:create('Label', {
         position = { 0, 20, 0, 134 },
         size = { 1, -40, 0, 22 },
         text = 'Games on your network',
@@ -117,13 +117,13 @@ function Menu.create(scene, callbacks)
         maxTextSize = 15,
         align = 'Left',
     }, self.panel)
-    self.list = ui:scroll({
+    self.list = ui:create('ScrollFrame', {
         position = { 0, 20, 0, 160 },
         size = { 1, -40, 0, 220 },
         canvasSize = { 0, 0, 0, 220 },
         backgroundColor = { 0.025, 0.045, 0.075 },
     }, self.panel)
-    self.empty = ui:text({
+    self.empty = ui:create('Label', {
         position = { 0, 10, 0, 10 },
         size = { 1, -20, 0, 30 },
         text = 'Searching...',
@@ -159,7 +159,7 @@ function Menu.create(scene, callbacks)
             end
         end)
     end
-    self.status = ui:text({
+    self.status = ui:create('Label', {
         position = { 0, 20, 0, 448 },
         size = { 1, -40, 0, 50 },
         text = '',
@@ -241,13 +241,13 @@ end
 function Hud.create(scene, callbacks)
     local ui = scene.root:find('World3D/World2D')
     local self = setmetatable({ ui = ui }, Hud)
-    self.root = ui:container({
+    self.root = ui:create('Frame', {
         name = 'CarsHud',
         position = { 0, 0, 0, 0 },
         size = { 1, 0, 1, 0 },
         backgroundTransparency = 1,
     }, ui.content)
-    self.info = ui:text({
+    self.info = ui:create('Label', {
         position = { 0, 16, 0, 62 },
         size = { 0.6, 0, 0, 56 },
         text = '',
@@ -256,7 +256,7 @@ function Hud.create(scene, callbacks)
         maxTextSize = 17,
         align = 'Left',
     }, self.root)
-    self.barBack = ui:container({
+    self.barBack = ui:create('Frame', {
         position = { 0, 16, 1, -52 },
         size = { 0, 260, 0, 22 },
         backgroundColor = { 0.05, 0.07, 0.1 },
@@ -267,7 +267,7 @@ function Hud.create(scene, callbacks)
         { target = 'Border', thickness = { 0, 1.5 }, color = { 0.3, 0.6, 0.9 } },
         self.barBack
     )
-    self.bar = ui:container({
+    self.bar = ui:create('Frame', {
         position = { 0, 2, 0, 2 },
         size = { 1, -4, 1, -4 },
         backgroundColor = { 0.2, 0.75, 1 },
@@ -280,7 +280,7 @@ function Hud.create(scene, callbacks)
             { time = 1, value = { 0.35, 0.95, 1, 1 } },
         },
     }, self.bar)
-    ui:text({
+    ui:create('Label', {
         position = { 0, 16, 1, -80 },
         size = { 0, 260, 0, 22 },
         text = 'NITRO',
@@ -289,7 +289,7 @@ function Hud.create(scene, callbacks)
         maxTextSize = 14,
         align = 'Left',
     }, self.root)
-    self.speed = ui:text({
+    self.speed = ui:create('Label', {
         position = { 1, -16, 1, -64 },
         size = { 0, 200, 0, 40 },
         anchorPoint = { 1, 0 },
@@ -454,7 +454,7 @@ function Hud.create(scene, callbacks)
     if callbacks.chat then
         self.chatButton:connect('press', callbacks.chat)
     end
-    self.message = ui:text({
+    self.message = ui:create('Label', {
         position = { 0.5, 0, 0, 120 },
         size = { 0, 500, 0, 30 },
         anchorPoint = { 0.5, 0 },

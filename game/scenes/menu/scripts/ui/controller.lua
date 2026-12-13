@@ -28,14 +28,14 @@ function Menu:load()
             return self:keyUnhandled(key)
         end,
     })
-    local panel = self._ui:container({
+    local panel = self._ui:create('Frame', {
         position = { 0.5, 0, 0.5, 0 },
         size = { 1, -24, 1, -24 },
         anchorPoint = { 0.5, 0.5 },
         backgroundColor = { 0.035, 0.065, 0.105 },
     }, self._ui.content)
     self._ui:create('UICorner', { radius = { 0, 16 } }, panel)
-    self._ui:text({
+    self._ui:create('Label', {
         position = { 0, 20, 0, 10 },
         size = { 1, -40, 0, 40 },
         text = 'KATSA / 3D + 2D',
@@ -43,7 +43,7 @@ function Menu:load()
         maxTextSize = 30,
         align = 'Left',
     }, panel)
-    self._ui:text({
+    self._ui:create('Label', {
         position = { 0, 20, 0, 52 },
         size = { 1, -40, 0, 24 },
         text = 'Katsa ' .. Version.value .. ' • Scenes and interactive labs',
@@ -86,7 +86,7 @@ function Menu:load()
         radius = 8,
     }, panel)
     self.tagButton = tagButton
-    local list = self._ui:scroll({
+    local list = self._ui:create('ScrollFrame', {
         name = 'LevelList',
         position = { 0, 16, 0, 136 },
         size = { 1, -32, 1, -178 },
@@ -118,7 +118,7 @@ function Menu:load()
                     self:choose(entry.title, entry.id)
                 end)
                 -- Title above, tags below; labels do not take input, the button stays pressable.
-                self._ui:text({
+                self._ui:create('Label', {
                     position = { 0, 14, 0, 5 },
                     size = { 1, -28, 0, 30 },
                     text = entry.title,
@@ -126,7 +126,7 @@ function Menu:load()
                     maxTextSize = 20,
                     align = 'Left',
                 }, button)
-                self._ui:text({
+                self._ui:create('Label', {
                     position = { 0, 14, 0, 36 },
                     size = { 1, -28, 0, 20 },
                     text = table.concat(entry.tags, ',  '),
@@ -153,7 +153,7 @@ function Menu:load()
         rebuild()
     end
 
-    local chooser = self._ui:scroll({
+    local chooser = self._ui:create('ScrollFrame', {
         name = 'Tags',
         position = { 1, -280, 0, 128 },
         size = { 0, 264, 0, 320 },
@@ -219,7 +219,7 @@ function Menu:load()
         chooser.visible = not chooser.visible
     end)
 
-    self._ui:text({
+    self._ui:create('Label', {
         position = { 0, 20, 1, -34 },
         size = { 1, -40, 0, 24 },
         text = 'Scroll for more scenes • Touch or WASD + drag',
@@ -229,7 +229,7 @@ function Menu:load()
     }, panel)
     self.menuPanel = panel
     -- Building a large scene blocks the frame for a while, so the label is drawn first.
-    self.loadingLabel = self._ui:text({
+    self.loadingLabel = self._ui:create('Label', {
         position = { 0.5, 0, 0.5, 0 },
         size = { 1, -40, 0, 48 },
         anchorPoint = { 0.5, 0.5 },

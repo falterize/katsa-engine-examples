@@ -146,7 +146,7 @@ function Lab.new(scene)
             position = { 0, -4, 0 },
             onTop = true,
         }, support)
-        board.ui:text({
+        board.ui:create('Label', {
             size = { 1, 0, 1, 0 },
             text = name,
             fontSize = 13,

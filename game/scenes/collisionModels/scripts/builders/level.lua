@@ -61,7 +61,7 @@ function CollisionModels.build(self, scene)
             sizeMode = 'Screen',
             onTop = true,
         })
-        board.ui:text({
+        board.ui:create('Label', {
             position = { 0, 0, 0, 0 },
             size = { 0, 230, 0, 64 },
 

@@ -46,7 +46,7 @@ function Interface.create(state)
             state:paint(x, y, erase)
         end
     end)
-    state.status = ui:text({
+    state.status = ui:create('Label', {
         position = { 0.5, 100, 0.5, 250 },
         anchorPoint = { 0.5, 0 },
         size = { 0, Content.COLUMNS * cell, 0, 28 },
@@ -56,7 +56,7 @@ function Interface.create(state)
         backgroundColor = Theme.panel,
         backgroundTransparency = 0.2,
     }, ui.content)
-    local panel = ui:container({
+    local panel = ui:create('Frame', {
         name = 'TilePalette',
         position = { 0, 12, 0.5, 0 },
         anchorPoint = { 0, 0.5 },

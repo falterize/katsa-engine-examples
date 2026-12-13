@@ -17,7 +17,7 @@ end
 
 function Examples.create(state, left)
     local scene, ui = state.scene, state.scene.root:find('World3D/World2D')
-    ui:text({
+    ui:create('Label', {
         position = { 0, 12, 0, 810 },
         size = { 1, -24, 0, 32 },
         text = 'TextBox / selection + clipboard',

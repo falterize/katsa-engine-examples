@@ -7,7 +7,7 @@ function Interface.create(state)
     local ui, service = state.scene.root:find('World3D/World2D'), state.service
     -- Changing `count` in place updates the plural text: nodes with textParams re-translate.
     state.params = { count = state.items }
-    local panel = ui:container({
+    local panel = ui:create('Frame', {
         name = 'LocalizationPanel',
         position = { 0.5, 0, 0.5, 0 },
         anchorPoint = { 0.5, 0.5 },
@@ -15,21 +15,21 @@ function Interface.create(state)
         backgroundColor = Theme.panel,
     }, ui.content)
     require('source.engine.ui.widgets.collapsible').create(state.scene, panel, 'Localization')
-    ui:text({
+    ui:create('Label', {
         position = { 0, 16, 0, 12 },
         size = { 1, -32, 0, 40 },
         textKey = 'lab.title',
         textScaled = true,
         maxTextSize = 28,
     }, panel)
-    ui:text({
+    ui:create('Label', {
         position = { 0, 16, 0, 56 },
         size = { 1, -32, 0, 28 },
         textKey = 'lab.hint',
         textScaled = true,
         maxTextSize = 16,
     }, panel)
-    ui:text({
+    ui:create('Label', {
         position = { 0, 16, 0, 96 },
         size = { 1, -32, 0, 30 },
         textKey = 'lab.greeting',
@@ -37,7 +37,7 @@ function Interface.create(state)
         textScaled = true,
         maxTextSize = 20,
     }, panel)
-    ui:text({
+    ui:create('Label', {
         position = { 0, 16, 0, 136 },
         size = { 1, -32, 0, 30 },
         textKey = 'lab.items',
@@ -67,7 +67,7 @@ function Interface.create(state)
             state.params.count = state.items
         end)
     end
-    ui:text({
+    ui:create('Label', {
         position = { 0, 16, 0, 232 },
         size = { 1, -32, 0, 24 },
         textKey = 'lab.language',
@@ -89,7 +89,7 @@ function Interface.create(state)
         x = x + 160
     end
     -- A key found only in English shows the fallback text in other languages.
-    ui:text({
+    ui:create('Label', {
         position = { 0, 16, 0, 312 },
         size = { 1, -32, 0, 28 },
         textKey = 'lab.missing',
