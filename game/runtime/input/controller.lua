@@ -85,11 +85,11 @@ function Controller:pressWorld(input, id, x, y, pending)
         input.cameraId = id
         input.captures[id] = { kind = 'camera', pendingClick = pending }
         if pending then
-            Picking.each(pending.detectors, 'press', id)
+            Picking.each(pending.detectors, 'pointerDown', id)
         end
     elseif pending and not input.cameraId then
         input.captures[id] = { kind = 'click', pendingClick = pending }
-        Picking.each(pending.detectors, 'press', id)
+        Picking.each(pending.detectors, 'pointerDown', id)
     end
 end
 
