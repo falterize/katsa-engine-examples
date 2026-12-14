@@ -23,8 +23,7 @@ function Builder.create(scene)
     local collider = world3D:create('Collider3D', {
         name = 'Capsule',
         shape = 'Capsule',
-        radius = settings.radius,
-        height = settings.standingHeight - 2 * settings.radius,
+        size = { settings.radius * 2, settings.standingHeight, settings.radius * 2 },
     }, body)
     body:update(0)
     local registry = world3D.layerGroups

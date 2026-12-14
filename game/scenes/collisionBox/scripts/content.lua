@@ -54,8 +54,8 @@ function Demo:spawn()
     end
     self.serial = self.serial + 1
     local shape = ({ 'Box', 'Sphere', 'Capsule' })[(self.serial - 1) % 3 + 1]
-    local collider = shape == 'Sphere' and { shape = 'Sphere', radius = 6 }
-        or shape == 'Capsule' and { height = 12, shape = 'Capsule', radius = 6 }
+    local collider = shape == 'Sphere' and { shape = 'Sphere', size = { 12, 12, 12 } }
+        or shape == 'Capsule' and { shape = 'Capsule', size = { 12, 24, 12 } }
         or { shape = 'Box' }
     local mesh = add.create(
         self.scene,

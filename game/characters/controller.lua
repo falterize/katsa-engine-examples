@@ -109,11 +109,8 @@ function Player:step(dt)
     local height = Math.approach(self.height, self.targetHeight, self.settings.heightSpeed * dt)
     if height ~= self.height then
         self.height = height
-        -- Godot height includes both hemispheres; engine height is the cylinder.
-        -- A fully crouched 1 m capsule with radius 0.5 is exactly a sphere.
-        local cylinder = height - 2 * self.settings.radius
-        self.collider.shape = cylinder <= 0 and 'Sphere' or 'Capsule'
-        self.collider.height = math.max(0.001, cylinder)
+        -- The capsule size is its total height; a capsule no taller than its width is a sphere.
+        self.collider.size[2] = height
         -- Keep the capsule's feet fixed while its top and camera pivot lower.
         self.collider.position[2] = (height - self.settings.standingHeight) / 2
         self.body.node:update(0)

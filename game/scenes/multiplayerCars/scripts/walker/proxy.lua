@@ -10,7 +10,6 @@ Proxy.__index = Proxy
 
 function Proxy.new(world, netId, model)
     local settings = Walker.settings
-    local cylinder = settings.standingHeight - 2 * settings.radius
     local node = world:create('Body3D', {
         name = 'WalkerProxy' .. netId,
         bodyType = 'Kinematic',
@@ -22,8 +21,7 @@ function Proxy.new(world, netId, model)
     local collider = node:addCollider({
         name = 'Capsule',
         shape = 'Capsule',
-        radius = settings.radius,
-        height = cylinder,
+        size = { settings.radius * 2, settings.standingHeight, settings.radius * 2 },
     })
     return setmetatable(
         { node = node, collider = collider, model = model, half = settings.standingHeight / 2 },

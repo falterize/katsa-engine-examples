@@ -28,7 +28,7 @@ function PhysicsExample.build(self, scene)
         { 28, 28, 28 },
         { shape = 'Sphere', color = { 1, 0.5, 0.15 } },
         {
-            collider = { shape = 'Sphere', radius = 14 },
+            collider = { shape = 'Sphere', size = { 28, 28, 28 } },
             density = 1,
             restitution = 0.8,
             friction = 0.2,
@@ -40,7 +40,7 @@ function PhysicsExample.build(self, scene)
         { 70, 90, 30 },
         { 20, 20, 20 },
         { shape = 'Capsule', color = { 0.3, 0.8, 1 } },
-        { collider = { height = 20, shape = 'Capsule', radius = 10 }, density = 2, friction = 0.6 }
+        { collider = { shape = 'Capsule', size = { 20, 40, 20 } }, density = 2, friction = 0.6 }
     )
     local anchor = object.create(
         scene,
@@ -77,7 +77,7 @@ function PhysicsExample.build(self, scene)
     }, pivot)
     self.independentCollider = world:create(
         'Collider3D',
-        { name = 'EditableCollider', shape = 'Sphere', radius = 8, size = { 16, 16, 16 } },
+        { name = 'EditableCollider', shape = 'Sphere', size = { 16, 16, 16 } },
         self.independentBody
     )
     world:create('Mesh3D', {

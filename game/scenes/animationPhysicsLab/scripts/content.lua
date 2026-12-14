@@ -103,7 +103,7 @@ function Lab.new(scene)
     })
     w:create(
         'Collider3D',
-        { name = 'RigCapsule', shape = 'Capsule', radius = 10, height = 80 },
+        { name = 'RigCapsule', shape = 'Capsule', size = { 20, 100, 20 } },
         self.rigBody
     )
     self.model.root.parent = self.rigBody
@@ -113,7 +113,7 @@ function Lab.new(scene)
         local p = self.attachment:getWorldPosition()
         local weight =
             w:create('Body3D', { name = 'HandRopeWeight', position = { p[1], p[2] - 20, p[3] } })
-        w:create('Collider3D', { shape = 'Sphere', radius = 4 }, weight)
+        w:create('Collider3D', { shape = 'Sphere', size = { 8, 8, 8 } }, weight)
         w:create('Mesh3D', {
             name = 'HandRopeVisual',
             shape = 'Sphere',
@@ -158,7 +158,7 @@ function Lab:dropBalls()
             friction = 0.1,
             restitution = 0.35,
         })
-        w:create('Collider3D', { shape = 'Sphere', radius = 6 }, body)
+        w:create('Collider3D', { shape = 'Sphere', size = { 12, 12, 12 } }, body)
         w:create('Mesh3D', {
             name = 'RollingVisual' .. self.dropCount,
             shape = 'Sphere',

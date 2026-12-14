@@ -49,7 +49,7 @@ function Shadows.build(self, scene)
         { 70, 28, 80 },
         { 40, 40, 40 },
         { shape = 'Sphere' },
-        { type = 'Static', collider = { shape = 'Sphere', radius = 20 } }
+        { type = 'Static', collider = { shape = 'Sphere', size = { 40, 40, 40 } } }
     )
     self.shadowSpot = world3D:create('SpotLight3D', {
         name = 'ShadowSpot',

@@ -49,7 +49,7 @@ function CollisionModels.build(self, scene)
                 { (i - 3) * 70 + (n - 2) * 12, 100 + n * 25, 65 },
                 { 12, 12, 12 },
                 { shape = 'Sphere', color = { 1, 0.7, 0.2 } },
-                { collider = { shape = 'Sphere', radius = 6 }, restitution = 0.35 }
+                { collider = { shape = 'Sphere', size = { 12, 12, 12 } }, restitution = 0.35 }
             )
         end
         local board = scene.root:find({ className = 'World3D' }):create('BillboardUI', {

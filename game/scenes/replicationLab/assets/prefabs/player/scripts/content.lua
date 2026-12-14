@@ -18,7 +18,7 @@ function Content.build(scene)
     })
     world:create(
         'Collider3D',
-        { name = 'Capsule', shape = 'Capsule', radius = 0.5, height = 1 },
+        { name = 'Capsule', shape = 'Capsule', size = { 1, 2, 1 } },
         body
     )
     -- Prefabs nest: the character is its own prefab, in the assets of the scene that loads this one.

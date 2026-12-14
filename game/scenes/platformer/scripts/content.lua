@@ -30,7 +30,7 @@ function Lab.new(scene)
     })
     self.collider = world:create(
         'Collider3D',
-        { name = 'RunnerCapsule', shape = 'Capsule', radius = 4, height = 24 },
+        { name = 'RunnerCapsule', shape = 'Capsule', size = { 8, 32, 8 } },
         self.body
     )
     self.body:update(0)
@@ -148,7 +148,7 @@ function Lab:respawn()
     self.body.physics:setVelocity({ 0, 0, 0 })
     self.abilities.dashTime = 0
     self.abilities.slideTime = 0
-    self.collider.height = 24
+    self.collider.size[2] = 32
     self.scene.character.height = 32
     self.rig.root.position[2] = -16
     self.rig.root.rotation[1] = 0

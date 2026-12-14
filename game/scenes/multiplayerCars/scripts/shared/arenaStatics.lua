@@ -140,7 +140,11 @@ local function statics()
                 position = { obstacle.x, base + 1, obstacle.z },
                 size = { diameter, diameter, diameter },
                 collider = function()
-                    return { name = 'Sphere', shape = 'Sphere', radius = obstacle.radius }
+                    return {
+                        name = 'Sphere',
+                        shape = 'Sphere',
+                        size = { diameter, diameter, diameter },
+                    }
                 end,
                 visual = { shape = 'Sphere', color = { 0.6, 0.35, 0.3 } },
             }

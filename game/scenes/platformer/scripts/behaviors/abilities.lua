@@ -54,7 +54,7 @@ function Abilities:slide()
     end
     self.slideTime = 0.65
     self.slideCooldown = 1.1
-    self.lab.collider.height = 8
+    self.lab.collider.size[2] = 16
     self.lab.scene.character.height = 16
     local body = self.lab.body.physics
     local p = self.lab.body.position
@@ -92,7 +92,7 @@ function Abilities:step(dt)
             if hit then
                 self.slideTime = 0.05
             else
-                self.lab.collider.height = 24
+                self.lab.collider.size[2] = 32
                 c.height = 32
                 c.body:teleport({ p[1], p[2] + 8, p[3] })
                 self.lab.rig.root.position[2] = -16

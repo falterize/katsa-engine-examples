@@ -10,7 +10,7 @@ function FlyingAudio.build(self, scene)
         { 0, 65, 80 },
         { 24, 24, 24 },
         { color = { 0.2, 0.85, 1 } },
-        { type = 'Kinematic', collider = { shape = 'Sphere', radius = 12 } }
+        { type = 'Kinematic', collider = { shape = 'Sphere', size = { 24, 24, 24 } } }
     )
     self.emitter = self.flying:attachment({ name = 'StereoEmitter', position = { 0, 8, 0 } })
     self.voice = scene.audio:play('assets/audio/music/demoMusic.wav', {

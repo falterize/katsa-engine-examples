@@ -83,8 +83,7 @@ function Walker.new(scene, options, others)
     body:addCollider({
         name = 'Capsule',
         shape = 'Capsule',
-        radius = radius,
-        height = height - 2 * radius,
+        size = { radius * 2, height, radius * 2 },
     })
     body:update(0)
     local asset = Models.load(Walker.MODEL, scene.resources)

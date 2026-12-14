@@ -35,7 +35,6 @@ Walker.settings = {
 
 function Walker.new(world, model, settings)
     settings = settings or Walker.settings
-    local cylinder = settings.standingHeight - 2 * settings.radius
     local body = world:create('Body3D', {
         name = 'Walker' .. tostring(model.playerId),
         position = { model.x, model.y + settings.standingHeight / 2, model.z },
@@ -53,8 +52,7 @@ function Walker.new(world, model, settings)
     local collider = world:create('Collider3D', {
         name = 'Capsule',
         shape = 'Capsule',
-        radius = settings.radius,
-        height = cylinder,
+        size = { settings.radius * 2, settings.standingHeight, settings.radius * 2 },
     }, body)
     body:update(0)
     local self = setmetatable({
@@ -286,11 +284,8 @@ function Walker:step(dt)
     local height = Math.approach(self.height, self.targetHeight, settings.heightSpeed * dt)
     if height ~= self.height then
         self.height = height
-        -- The engine's capsule height is the cylinder; a fully crouched 1 m capsule of radius
-        -- 0.5 is exactly a sphere.
-        local cylinder = height - 2 * settings.radius
-        self.collider.shape = cylinder <= 0 and 'Sphere' or 'Capsule'
-        self.collider.height = math.max(0.001, cylinder)
+        -- The capsule size is its total height; a capsule no taller than its width is a sphere.
+        self.collider.size[2] = height
         -- Keep the feet fixed while the top lowers.
         self.collider.position[2] = (height - settings.standingHeight) / 2
         self.node:update(0)
