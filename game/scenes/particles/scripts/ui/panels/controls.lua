@@ -22,7 +22,8 @@ function Controls.build(lab)
         node.text = lab.panel.visible and '− Particle controls' or '+ Particle controls'
     end)
     -- With ImGui the panel is a window and the collapse button is not needed.
-    scene:addControls(
+    ControlPanels.adopt(
+        scene,
         'Particle controls',
         lab.panel,
         function()

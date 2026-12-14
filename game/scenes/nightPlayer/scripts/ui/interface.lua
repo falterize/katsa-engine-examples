@@ -102,7 +102,7 @@ function Interface.create(self)
     self.toolbar.contentPadding = 8
     self.toolbar.size = { 0, math.min(340, ui.width - 24), 0.45, -24 }
     self.toolbarToggle =
-        scene:addControlPanel(self.toolbar, 'Lab controls')
+        ControlPanels.add(scene, self.toolbar, 'Lab controls')
 end
 
 return Interface

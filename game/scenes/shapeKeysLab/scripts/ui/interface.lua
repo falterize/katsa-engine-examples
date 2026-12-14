@@ -47,7 +47,7 @@ function Interface.create(self)
             self.wave = not self.wave
         end)
     end
-    self.scene:addControls('Shape keys', card)
+    ControlPanels.adopt(self.scene, 'Shape keys', card)
 end
 
 return Interface

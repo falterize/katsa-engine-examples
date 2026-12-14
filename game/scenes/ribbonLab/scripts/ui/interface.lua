@@ -49,7 +49,7 @@ function Interface.create(self)
         position = { 0, 12, 0, 112 },
         size = { 0, 312, 0, ROWS * ROW_HEIGHT + 4 },
     }, ui.content)
-    self.scene:addControlPanel(controls, 'Ribbon controls')
+    ControlPanels.add(self.scene, controls, 'Ribbon controls')
 
     local function slot(row, column)
         return { row = row, column = column }

@@ -12,7 +12,7 @@ function Interface.create(self)
         backgroundColor = Theme.panel,
     }, ui.content)
     ui:create('UICorner', { radius = { 0, Theme.corner } }, panel)
-    scene:addControlPanel(panel, 'Models / bones / playback')
+    ControlPanels.add(scene, panel, 'Models / bones / playback')
 
     local body =
         ui:create('ScrollFrame', {

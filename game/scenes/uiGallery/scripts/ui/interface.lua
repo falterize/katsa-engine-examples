@@ -12,7 +12,7 @@ function Interface.create(self)
         backgroundColor = { 0.035, 0.065, 0.12 },
     }, ui.content)
     self.root = root
-    self.scene:addControlPanel(root, 'UI Gallery', nil, { demo = true })
+    ControlPanels.add(self.scene, root, 'UI Gallery', nil, { demo = true })
 
     ui:create('UICorner', { radius = { 0, 18 } }, root)
     ui:create(

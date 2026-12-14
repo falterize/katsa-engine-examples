@@ -45,7 +45,7 @@ function Interface.create(state)
             label.text = ok and 'Rotation preference saved' or tostring(failure)
         end)
     end
-    state.scene:addControls('Starter game', controls)
+    ControlPanels.adopt(state.scene, 'Starter game', controls)
 end
 
 return Interface

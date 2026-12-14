@@ -268,7 +268,8 @@ function Interface.create(self)
     end)
     self:sync()
     -- With ImGui the control list is a window and the comparison takes the whole card.
-    scene:addControls(
+    ControlPanels.adopt(
+        scene,
         'Shader controls',
         self.controls,
         function()

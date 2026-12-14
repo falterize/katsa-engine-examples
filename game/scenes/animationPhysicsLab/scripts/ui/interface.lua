@@ -14,7 +14,7 @@ function Interface.create(self)
         visible = false,
         backgroundColor = Theme.panel,
     }, ui.content)
-    scene:addControlPanel(panel, 'Animation + physics')
+    ControlPanels.add(scene, panel, 'Animation + physics')
     local y = 8
 
     local function button(text, fn)

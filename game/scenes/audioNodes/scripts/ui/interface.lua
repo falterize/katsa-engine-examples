@@ -13,7 +13,7 @@ function Interface.create(self)
         anchorPoint = { 0.5, 0.5 },
         backgroundColor = { 1, 1, 1 },
     }, ui.content)
-    self.scene:addControlPanel(panel, 'Audio controls')
+    ControlPanels.add(self.scene, panel, 'Audio controls')
     self.panel = panel
     self.presetButtons = {}
     self.actionButtons = {}

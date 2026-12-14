@@ -12,7 +12,7 @@ function Interface.create(self)
         visible = false,
         backgroundColor = Theme.panel,
     }, ui.content)
-    scene:addControlPanel(panel, 'Maximum graphics')
+    ControlPanels.add(scene, panel, 'Maximum graphics')
     ui:create('Label', {
         position = { 0, 8, 0, 8 },
         size = { 1, -16, 0, 64 },

@@ -80,7 +80,7 @@ function Interface.create(state)
             status.text = text
         end
     end
-    scene:addControls('Animation tree', panel)
+    ControlPanels.adopt(scene, 'Animation tree', panel)
 end
 
 return Interface

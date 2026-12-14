@@ -25,7 +25,7 @@ function Interface.create(state)
         zIndex = 20,
     }, ui.content)
     state.controlsPanel = panel
-    scene:addControlPanel(panel, 'Runner 2D / controls')
+    ControlPanels.add(scene, panel, 'Runner 2D / controls')
     ui:create('Label', {
         position = { 0, 8, 0, 8 },
         size = { 1, -16, 0, 92 },

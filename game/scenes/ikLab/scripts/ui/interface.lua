@@ -51,7 +51,7 @@ function Interface.create(state)
             .. 'Select an InverseKinematics3D node in the editor to change its type.',
         fontSize = 13,
     }, panel)
-    scene:addControls('Inverse kinematics', panel)
+    ControlPanels.adopt(scene, 'Inverse kinematics', panel)
 end
 
 return Interface

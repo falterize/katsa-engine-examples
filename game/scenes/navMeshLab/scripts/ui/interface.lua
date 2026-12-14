@@ -45,7 +45,7 @@ function Interface.create(state)
             .. 'Orange arcs = jump links, magenta = the ladder.',
         fontSize = 13,
     }, panel)
-    scene:addControls('Navigation', panel)
+    ControlPanels.adopt(scene, 'Navigation', panel)
 end
 
 return Interface

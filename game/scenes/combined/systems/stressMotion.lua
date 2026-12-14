@@ -94,7 +94,7 @@ function Motion:buildUI()
     self.lightButton.press:connect(function()
         self:toggleLights()
     end)
-    self.scene:addControls('Stress motion', self.panel)
+    ControlPanels.adopt(self.scene, 'Stress motion', self.panel)
 end
 
 function Motion:resize()

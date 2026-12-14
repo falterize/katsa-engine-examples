@@ -23,7 +23,7 @@ function Interface.create(self)
             size = { 1, 0, 1, 0 },
             backgroundColor = { 0.035, 0.08, 0.14 },
         }, self.board)
-    self.scene:addControlPanel(panel, 'Spawn / reset', { 0, 6, 0, -42 })
+    ControlPanels.add(self.scene, panel, 'Spawn / reset', { 0, 6, 0, -42 })
 
     ui:create('UICorner', { radius = { 0, 16 } }, panel)
     ui:create(

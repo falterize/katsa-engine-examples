@@ -48,7 +48,7 @@ function Interface.create(lab)
     }, ui.content)
     lab.controlsPanel = panel
     ui:create('UICorner', { radius = { 0, Theme.corner } }, panel)
-    scene:addControlPanel(panel, 'Runner / systems')
+    ControlPanels.add(scene, panel, 'Runner / systems')
     ui:create('Label', {
         position = { 0, 8, 0, 8 },
         size = { 1, -16, 0, 54 },
