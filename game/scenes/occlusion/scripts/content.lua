@@ -55,7 +55,7 @@ function Lab.new(scene)
             end
         end
     end
-    local geometry = require('source.engine.graphics.geometry.primitives').mesh(vertices)
+    local geometry = Geometry.mesh(vertices)
     scene.resources:own(geometry.mesh)
     self.partialPanel = world:create('Mesh3D', {
         name = 'PartialOcclusionPanel',

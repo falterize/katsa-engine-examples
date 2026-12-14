@@ -66,7 +66,6 @@ local cache = setmetatable({}, { __mode = 'k' })
 
 -- The engine mesh for a shape, shared by every node of that shape in one World3D.
 function Shapes.geometry(world, name)
-    local Geometry = require('source.engine.graphics.geometry.primitives')
     cache[world] = cache[world] or {}
     local entry = cache[world][name]
     if not entry then

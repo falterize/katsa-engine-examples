@@ -1,4 +1,3 @@
-local Geometry = require('source.engine.graphics.geometry.primitives')
 local Level = require('./level')
 
 -- Level of detail on show (needs `plugins = { 'lod' }`): two rows of trees stand in front of the

@@ -1,5 +1,4 @@
 local ipairs = require('source.engine.math.array').ipairs
-local Theme = require('source.engine.ui.style.theme')
 
 local Interface = {}
 

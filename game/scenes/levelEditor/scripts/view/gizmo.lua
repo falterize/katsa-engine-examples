@@ -4,7 +4,6 @@
 -- Hit testing is geometric (core/gizmoMath), not mesh picking.
 local Assign = require('scene.scripts.core.assign')
 local Builder = require('./meshBuilder')
-local Geometry = require('source.engine.graphics.geometry.primitives')
 
 local Gizmo = {}
 Gizmo.__index = Gizmo

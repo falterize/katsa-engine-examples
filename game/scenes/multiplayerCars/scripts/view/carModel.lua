@@ -9,7 +9,6 @@
 --     then the part gets its own copy (copy-on-write) and returns to the shared geometry once
 --     it is repaired. Undented cars therefore draw as instances of one mesh per part and cost no
 --     vertex memory of their own. The interior, steering wheel and suspension never bend.
-local Geometry = require('source.engine.graphics.geometry.primitives')
 
 local CarModel = {}
 

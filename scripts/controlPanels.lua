@@ -25,7 +25,7 @@ function ControlPanels.add(scene, panel, title, position, options)
         maxTextSize = 15,
         zIndex = (panel.zIndex or 0) + 1,
         backgroundColor = { 0.09, 0.2, 0.29 },
-        radius = require('source.engine.ui.style.theme').corner,
+        radius = Theme.corner,
     }, parent)
     toggle.press:connect(function()
         expanded = not expanded

@@ -2,7 +2,6 @@
 -- node every frame. One mesh, no per-frame allocation except the transform tables.
 local Assign = require('../core.assign')
 local Affine = require('source.engine.math.affine')
-local Geometry = require('source.engine.graphics.geometry.primitives')
 
 local SelectionBox = {}
 SelectionBox.__index = SelectionBox

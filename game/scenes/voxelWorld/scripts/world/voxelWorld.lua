@@ -2,7 +2,6 @@
 -- Terrain generation and meshing run on an Actor (worker threads); this module only copies the
 -- results in, uploads finished meshes within a per-frame budget and answers block queries.
 local ffi = require('ffi')
-local Geometry = require('source.engine.graphics.geometry.primitives')
 
 local VoxelWorld = {}
 VoxelWorld.__index = VoxelWorld

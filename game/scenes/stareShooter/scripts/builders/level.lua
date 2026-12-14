@@ -1,4 +1,3 @@
-local Geometry = require('source.engine.graphics.geometry.primitives')
 
 local Level = {}
 

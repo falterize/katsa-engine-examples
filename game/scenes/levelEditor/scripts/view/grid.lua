@@ -1,7 +1,6 @@
 -- The ground grid: one mesh of thin double-sided quads on the XZ plane (minor lines, major
 -- lines every `major` cells, the X axis in red and the Z axis in blue). It follows the camera in
 -- whole major steps, so it looks endless; it is rebuilt only when the cell size changes.
-local Geometry = require('source.engine.graphics.geometry.primitives')
 
 local Grid = {}
 Grid.__index = Grid

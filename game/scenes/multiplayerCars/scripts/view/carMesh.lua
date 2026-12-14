@@ -2,7 +2,6 @@
 -- the car has a hood, a sloped windshield and a tapered tail instead of two boxes. Every surface
 -- is finely subdivided: the replicated dents push these vertices, so a hit really bends the panel.
 -- Vertices follow the engine format {x, y, z, u, v, nx, ny, nz}.
-local Geometry = require('source.engine.graphics.geometry.primitives')
 
 local Body = {}
 
