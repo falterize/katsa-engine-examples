@@ -3,7 +3,6 @@
 -- the show shrinks from); `Start` begins the choreography without any change of window mode.
 local Identities = require('scene.scripts.data.identities')
 local Interface = require('scene.scripts.ui.interface')
-local Timeline = require('scene.scripts.animation.timeline')
 local WindowShow = require('scene.scripts.behaviors.windowShow')
 local Backdrop = require('scene.scripts.builders.backdrop3D')
 local BounceWorld = require('scene.scripts.builders.bounceWorld')

@@ -2,7 +2,6 @@
 local Net = require('source.engine.net')
 local Plugins = require('source.engine.plugins')
 local CarEntity = require('scene.scripts.shared.carEntity')
-local PhysicsCar = require('scene.scripts.shared.physicsCar')
 local WalkerEntity = require('scene.scripts.shared.walkerEntity')
 
 local GameClient = {}

@@ -2,7 +2,6 @@
 -- fullscreen to a small borderless window, its title, icon and data flicker, it jumps and
 -- stretches, fades in and out, and finally the pointer is led onto the close button, which closes
 -- the application. Only public katsa.window / katsa.app / katsa.mouse calls are used.
-local Timeline = require('scene.scripts.animation.timeline')
 
 local WindowShow = {}
 

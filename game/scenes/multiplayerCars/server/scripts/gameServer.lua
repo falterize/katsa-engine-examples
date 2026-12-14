@@ -11,7 +11,6 @@ local CarEntity = require('scene.scripts.shared.carEntity')
 local Arena = require('scene.scripts.shared.arena')
 local Bot = require('./bot')
 local VoiceRelay = require('./voiceRelay')
-local PhysicsCar = require('scene.scripts.shared.physicsCar')
 local WalkerEntity = require('scene.scripts.shared.walkerEntity')
 
 local GameServer = {}

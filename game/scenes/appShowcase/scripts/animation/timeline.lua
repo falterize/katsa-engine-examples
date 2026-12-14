@@ -1,7 +1,7 @@
 -- A list of timed steps played one after another. A step is
 -- { duration = seconds, enter = fn(), update = fn(progress, time, dt), leave = fn() }; every
 -- function is optional. `progress` runs 0..1 and reaches exactly 1 before the step is left.
-local Timeline = {}
+local Timeline = { className = 'Timeline' }
 Timeline.__index = Timeline
 
 -- Eases in and out (zero speed at both ends), so a long change starts and ends unnoticed.

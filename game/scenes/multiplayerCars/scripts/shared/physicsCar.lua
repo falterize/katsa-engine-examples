@@ -8,7 +8,7 @@ local O = require('source.engine.physics.3d.valueTypes')
 local orientation = require('./orientation')
 local CarNode = require('./carNode')
 local CarHull = require('./carHull')
-local PhysicsCar = {}
+local PhysicsCar = { className = 'PhysicsCar' }
 PhysicsCar.__index = PhysicsCar
 
 -- How cars collide with each other (chosen when the game is hosted, see GameServer). A car is
