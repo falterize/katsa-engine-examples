@@ -1,5 +1,4 @@
 local ipairs = require('source.engine.math.array').ipairs
-local Models = require('source.engine.import.models')
 
 local Lab = {}
 Lab.__index = Lab
@@ -29,12 +28,11 @@ function Lab.new(scene)
         position = { 0, -3, 70 },
     })
     floor:addCollider({ name = 'Box', shape = 'Box', size = { 420, 6, 240 } })
-    self.model = Models.load('assets/models/characters/xbot.glb', scene.resources)
-    Models.instantiate(
-        scene.root:find({ className = 'World3D' }),
-        self.model,
+    local _, model = scene.root:find({ className = 'World3D' }):loadModel(
+        'assets/models/characters/xbot.glb',
         { name = 'XBot', position = { 35, 0, 50 }, scale = { 0.55, 0.55, 0.55 } }
     )
+    self.model = model
     self.animator = self.model.animator
     self.animator.debugEnabled = true
     require('scene.scripts.animation.proceduralClips').add(self.model)
@@ -66,12 +64,11 @@ function Lab.new(scene)
             brightness = 2,
         }, self.attachment)
     end
-    self.multi = Models.load('assets/models/examples/cubeTriangle.glb', scene.resources)
-    Models.instantiate(
-        scene.root:find({ className = 'World3D' }),
-        self.multi,
+    local _, multi = scene.root:find({ className = 'World3D' }):loadModel(
+        'assets/models/examples/cubeTriangle.glb',
         { name = 'CubeTriangle', position = { -65, 0, 55 } }
     )
+    self.multi = multi
     self.appearance = world3D:create('SurfaceAppearance3D', {
         name = 'CubeSurface',
         normalMap = 'assets/textures/materials/normal.png',

@@ -1,4 +1,3 @@
-local Models = require('source.engine.import.models')
 local Blend = require('source.engine.import.formats.blend')
 
 -- Shows assets/models/Destare.blend (a .blend imported directly) a few steps from the spawn point.
@@ -16,12 +15,13 @@ function Builder.create(scene)
         return nil
     end
     local ok, result = pcall(function()
-        local model = Models.load(Builder.PATH, scene.resources)
-        return Models.instantiate(scene.root:find({ className = 'World3D' }), model, {
+        local world = scene.root:find({ className = 'World3D' })
+        local _, _, objects = world:loadModel(Builder.PATH, {
             name = 'Destare',
             position = { 3, 0, -3 },
             rotation = { 0, 180, 0 },
         })
+        return objects
     end)
     if not ok then
         katsa.log.warn('Destare.blend was not loaded: ' .. tostring(result):match('[^\n]+'))

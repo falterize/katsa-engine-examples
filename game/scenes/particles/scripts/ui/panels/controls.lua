@@ -22,8 +22,7 @@ function Controls.build(lab)
         node.text = lab.panel.visible and '− Particle controls' or '+ Particle controls'
     end)
     -- With ImGui the panel is a window and the collapse button is not needed.
-    require('source.engine.ui.widgets.collapsible').adopt(
-        scene,
+    scene:addControls(
         'Particle controls',
         lab.panel,
         function()

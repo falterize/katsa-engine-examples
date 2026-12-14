@@ -1,5 +1,4 @@
 local ipairs = require('source.engine.math.array').ipairs
-local Models = require('source.engine.import.models')
 local Theme = require('source.engine.ui.style.theme')
 
 local Interface = {}
@@ -13,11 +12,8 @@ function Interface.create(self)
         backgroundColor = Theme.panel,
     }, ui.content)
     ui:create('UICorner', { radius = { 0, Theme.corner } }, panel)
-    require('source.engine.ui.widgets.collapsible').create(
-        scene,
-        panel,
-        'Models / bones / playback'
-    )
+    scene:addControlPanel(panel, 'Models / bones / playback')
+
     local body =
         ui:create('ScrollFrame', {
             size = { 1, 0, 1, 0 },

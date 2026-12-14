@@ -63,7 +63,7 @@ function Interface.create(state)
         size = { 0, 190, 0, 56 + (#BRUSHES + 4) * 40 },
         backgroundColor = Theme.panel,
     }, ui.content)
-    require('source.engine.ui.widgets.collapsible').create(state.scene, panel, 'TileMap / palette')
+    state.scene:addControlPanel(panel, 'TileMap / palette')
     local y = 8
     local function button(text, press)
         do

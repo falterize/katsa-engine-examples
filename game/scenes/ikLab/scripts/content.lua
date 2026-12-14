@@ -1,4 +1,3 @@
-local Models = require('source.engine.import.models')
 
 -- The XBot faces the camera and both hands follow a ball that floats in front of its chest. The
 -- elbows bend toward hint markers beside and behind the body. Four InverseKinematics3D nodes do
@@ -35,13 +34,13 @@ function Lab.new(scene)
         brightness = 1,
     })
     world.environment.shadows.enabled = true
-    self.model = Models.load('assets/models/characters/xbot.glb', scene.resources)
-    local _, root = Models.instantiate(world, self.model, {
+    local root, model = world:loadModel('assets/models/characters/xbot.glb', {
         name = 'IKBot',
         position = { 0, 0, 0 },
         rotation = { 0, 180, 0 },
         scale = { 0.55, 0.55, 0.55 },
     })
+    self.model = model
     self.root = root
     self.model.animator.debugEnabled = true
     -- Measure the rig once (rest pose) to place the ball, hints and camera.

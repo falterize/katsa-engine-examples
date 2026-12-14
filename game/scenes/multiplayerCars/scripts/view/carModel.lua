@@ -9,7 +9,6 @@
 --     then the part gets its own copy (copy-on-write) and returns to the shared geometry once
 --     it is repaired. Undented cars therefore draw as instances of one mesh per part and cost no
 --     vertex memory of their own. The interior, steering wheel and suspension never bend.
-local Models = require('source.engine.import.models')
 local Geometry = require('source.engine.graphics.geometry.primitives')
 
 local CarModel = {}
@@ -237,7 +236,7 @@ end
 -- paint = { Mesh3D ... } } where a dentable part is { name, object, geometry, rest, box }.
 function CarModel.create(scene, root, netId, color)
     local world = scene.root:find({ className = 'World3D' })
-    local asset = Models.load(CarModel.PATH, scene.resources)
+    local asset = scene.resources:loadModel(CarModel.PATH)
     local result = { wheels = {}, parts = {}, paint = {}, wheelGeometry = {} }
     local pivots = {}
     for _, part in ipairs(asset.parts) do

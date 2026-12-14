@@ -1,6 +1,5 @@
 -- The visible side of a walker: the StareShooter character, animated from the replicated pose,
 -- blends and jump counter (the same weighting as the source scene's animation controller).
-local Models = require('source.engine.import.models')
 local Math = require('./math')
 local WalkerEntity = require('../shared.walkerEntity')
 local Rider = require('../view.rider')
@@ -26,8 +25,7 @@ function WalkerView.new(scene, netId, model)
     self.pivot = world:create('Node3D', { name = 'WalkerPivot' .. netId }, self.root)
     self.rider = Rider.new(world, self.root, self.pivot)
     self.status = HeadStatus.new(world, self.root, 'HeadStatus' .. netId)
-    local asset = Models.load('scene://models/character.glb', scene.resources)
-    Models.instantiate(world, asset, {
+    local _, asset = world:loadModel('scene://models/character.glb', {
         name = 'WalkerModel' .. netId,
         rotation = { 0, 180, 0 }, -- the glTF character faces -z
         scale = { 0.65, 0.65, 0.65 },

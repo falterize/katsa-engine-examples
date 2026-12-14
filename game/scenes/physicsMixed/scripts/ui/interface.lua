@@ -30,7 +30,7 @@ function Interface.create(state)
         zIndex = 20,
     }, ui.content)
     state.controlsPanel = panel
-    require('source.engine.ui.widgets.collapsible').create(scene, panel, 'Physics / controls')
+    scene:addControlPanel(panel, 'Physics / controls')
     local y = 8
     local function button(text, callback)
         do

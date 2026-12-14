@@ -45,7 +45,7 @@ function Interface.create(state)
             label.text = ok and 'Rotation preference saved' or tostring(failure)
         end)
     end
-    require('source.engine.ui.widgets.collapsible').adopt(state.scene, 'Starter game', controls)
+    state.scene:addControls('Starter game', controls)
 end
 
 return Interface

@@ -14,7 +14,7 @@ function Interface.create(state)
         size = { 0, 520, 0, 360 },
         backgroundColor = Theme.panel,
     }, ui.content)
-    require('source.engine.ui.widgets.collapsible').create(state.scene, panel, 'Localization')
+    state.scene:addControlPanel(panel, 'Localization')
     ui:create('Label', {
         position = { 0, 16, 0, 12 },
         size = { 1, -32, 0, 40 },

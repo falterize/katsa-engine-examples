@@ -130,7 +130,7 @@ function Interface.create(self)
         position = { 0, 12, 0, 112 },
         size = { 0, 260, 0, 246 },
     }, ui.content)
-    require('source.engine.ui.widgets.collapsible').create(self.scene, controls, 'Surface controls')
+    self.scene:addControlPanel(controls, 'Surface controls')
     do
         local node = ui:labelButton({
             position = { 0, 4, 0, 4 },

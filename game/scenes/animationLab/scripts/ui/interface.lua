@@ -13,7 +13,7 @@ function Interface.create(self)
         backgroundColor = Theme.panel,
     }, ui.content)
     ui:create('UICorner', { radius = { 0, Theme.corner } }, self.panel)
-    require('source.engine.ui.widgets.collapsible').create(self.scene, self.panel, 'Ramp / Tween')
+    self.scene:addControlPanel(self.panel, 'Ramp / Tween')
     local list = ui:create('ScrollFrame', {
         position = { 0, 8, 0, 8 },
         size = { 1, -16, 1, -16 },

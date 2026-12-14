@@ -12,7 +12,7 @@ function Interface.create(self)
         visible = false,
         backgroundColor = Theme.panel,
     }, ui.content)
-    require('source.engine.ui.widgets.collapsible').create(scene, panel, 'Maximum graphics')
+    scene:addControlPanel(panel, 'Maximum graphics')
     ui:create('Label', {
         position = { 0, 8, 0, 8 },
         size = { 1, -16, 0, 64 },

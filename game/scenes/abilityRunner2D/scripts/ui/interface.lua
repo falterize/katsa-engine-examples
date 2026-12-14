@@ -25,7 +25,7 @@ function Interface.create(state)
         zIndex = 20,
     }, ui.content)
     state.controlsPanel = panel
-    require('source.engine.ui.widgets.collapsible').create(scene, panel, 'Runner 2D / controls')
+    scene:addControlPanel(panel, 'Runner 2D / controls')
     ui:create('Label', {
         position = { 0, 8, 0, 8 },
         size = { 1, -16, 0, 92 },

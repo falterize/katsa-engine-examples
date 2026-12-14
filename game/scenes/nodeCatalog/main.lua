@@ -1,5 +1,3 @@
-local Cleanup = require('source.engine.core.util.cleanup')
-
 local Scene = {}
 local systemSettings = {}
 

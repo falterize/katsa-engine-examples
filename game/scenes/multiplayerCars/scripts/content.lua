@@ -197,7 +197,7 @@ function Session.new(scene)
     profiler:markLoad('Cars: chat and player list')
     -- The first import of the character decodes the GLB and writes its cache (nearly a second on a
     -- first run); doing it while the scene loads keeps Host / Join from freezing.
-    require('source.engine.import.models').load('scene://models/character.glb', scene.resources)
+    scene.resources:loadModel('scene://models/character.glb')
     profiler:markLoad('Cars: character model warm-up')
     local ok, browser = pcall(Net.browse)
     self.browser = ok and browser or nil

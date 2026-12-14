@@ -1,4 +1,3 @@
-local Models = require('source.engine.import.models')
 
 -- One AnimationTree on the shooter character. Its graph is a set of AnimationGraphNode nodes
 -- (`game/characters/heroTree.lua`); the buttons only set parameters, the graph decides weights, fades and
@@ -27,8 +26,8 @@ function Lab.new(scene, context)
         color = { 255, 238, 210 },
         brightness = 1,
     })
-    self.model = Models.load(CHARACTER, scene.resources)
-    local _, root = Models.instantiate(world, self.model, { name = 'Hero', rotation = { 0, 0, 0 } })
+    local root, model = world:loadModel(CHARACTER, { name = 'Hero', rotation = { 0, 0, 0 } })
+    self.model = model
     for _, clip in ipairs(self.model.animations) do
         if clip.name == 'Player_Jump' then
             self.jumpLength = clip.duration

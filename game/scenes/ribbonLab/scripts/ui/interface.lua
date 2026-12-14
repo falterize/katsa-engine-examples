@@ -1,4 +1,3 @@
-local Collapsible = require('source.engine.ui.widgets.collapsible')
 
 -- Control panel of the ribbon lab: every button cycles one property of one ribbon through a short
 -- list of values, so the same panel works with a mouse and with touch.
@@ -50,7 +49,7 @@ function Interface.create(self)
         position = { 0, 12, 0, 112 },
         size = { 0, 312, 0, ROWS * ROW_HEIGHT + 4 },
     }, ui.content)
-    Collapsible.create(self.scene, controls, 'Ribbon controls')
+    self.scene:addControlPanel(controls, 'Ribbon controls')
 
     local function slot(row, column)
         return { row = row, column = column }

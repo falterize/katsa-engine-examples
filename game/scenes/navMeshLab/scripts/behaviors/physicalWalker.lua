@@ -1,7 +1,6 @@
 local Animation = require('game.characters.animation')
 local Controller = require('game.characters.controller')
 local Math = require('game.characters.math')
-local Models = require('source.engine.import.models')
 
 -- A walker with a real physical body driven like a player: the StareShooter character model and
 -- controller (`game/characters`: capsule movement, state machine, animation blending). A
@@ -86,8 +85,7 @@ function Walker.new(scene, options, others)
         size = { radius * 2, height, radius * 2 },
     })
     body:update(0)
-    local asset = Models.load(Walker.MODEL, scene.resources)
-    Models.instantiate(world, asset, {
+    local _, asset = world:loadModel(Walker.MODEL, {
         name = options.name .. 'Visual',
         position = { 0, -height / 2, 0 },
         rotation = { 0, 180, 0 },

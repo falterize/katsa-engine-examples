@@ -1,13 +1,12 @@
 local ipairs = require('source.engine.math.array').ipairs
 local UI = require('source.engine.ui')
-local Models = require('source.engine.import.models')
 local object = require('./object')
 local Level = require('source.engine.physics.3d.collisionLevel')
 
 local CollisionModels = {}
 
 function CollisionModels.build(self, scene)
-    local model = Models.load('assets/models/examples/pyramid.obj', scene.resources)
+    local model = scene.resources:loadModel('assets/models/examples/pyramid.obj')
     for i, level in ipairs(Level.names) do
         local label = level:gsub(' ', '')
         local mesh = object.create(
@@ -71,10 +70,8 @@ function CollisionModels.build(self, scene)
             backgroundTransparency = 0.08,
         }, board.ui.content)
     end
-    local converted = Models.load('assets/models/examples/converted.glb', scene.resources)
-    local parts = Models.instantiate(
-        scene.root:find({ className = 'World3D' }),
-        converted,
+    local _, converted, parts = scene.root:find({ className = 'World3D' }):loadModel(
+        'assets/models/examples/converted.glb',
         { name = 'PhysicalGLB', position = { 0, 90, 180 }, size = { 20, 20, 20 } }
     )
     local Affine = require('source.engine.math.affine')

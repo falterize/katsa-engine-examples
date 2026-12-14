@@ -268,8 +268,7 @@ function Interface.create(self)
     end)
     self:sync()
     -- With ImGui the control list is a window and the comparison takes the whole card.
-    require('source.engine.ui.widgets.collapsible').adopt(
-        scene,
+    scene:addControls(
         'Shader controls',
         self.controls,
         function()

@@ -45,16 +45,13 @@ function Lab.new(scene)
         shaderPath = 'scene://shaders/tint3D.glsl',
         uniforms = { tintEffect = { 1, 1, 1 } },
     }, self.body)
-    self.rig = require('source.engine.import.models').load(
-        'assets/models/characters/xbot.glb',
-        scene.resources
-    )
-    require('source.engine.import.models').instantiate(world, self.rig, {
+    local _, rig = world:loadModel('assets/models/characters/xbot.glb', {
         name = 'RunnerRig',
         parent = self.avatarEffect,
         position = { 0, -16, 0 },
         scale = { 0.16, 0.16, 0.16 },
     })
+    self.rig = rig
     require('scene.scripts.animation.proceduralClips').add(self.rig)
     local sourceClips = {}
     for _, clip in ipairs(self.rig.animations) do

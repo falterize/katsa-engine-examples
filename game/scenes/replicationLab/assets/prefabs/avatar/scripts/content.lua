@@ -1,4 +1,3 @@
-local Models = require('source.engine.import.models')
 local HeroTree = require('game.characters.heroTree')
 
 local CHARACTER = 'assets/models/characters/player.glb'
@@ -8,7 +7,7 @@ local Content = {}
 
 function Content.build(scene)
     local world = scene.root:find({ className = 'World3D' })
-    local _, root = Models.instantiate(world, Models.load(CHARACTER, scene.resources), {
+    local root = world:loadModel(CHARACTER, {
         name = 'Character',
         scale = { 0.65, 0.65, 0.65 },
     })

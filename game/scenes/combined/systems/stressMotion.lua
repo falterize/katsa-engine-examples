@@ -94,7 +94,7 @@ function Motion:buildUI()
     self.lightButton.press:connect(function()
         self:toggleLights()
     end)
-    require('source.engine.ui.widgets.collapsible').adopt(self.scene, 'Stress motion', self.panel)
+    self.scene:addControls('Stress motion', self.panel)
 end
 
 function Motion:resize()

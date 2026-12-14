@@ -1,6 +1,5 @@
 local ipairs = require('source.engine.math.array').ipairs
 -- The physics body, collider and visual model of a walking character (capsule, no rotation).
-local Models = require('source.engine.import.models')
 local Player = require('game.characters.controller')
 
 local Builder = {}
@@ -30,8 +29,7 @@ function Builder.create(scene)
     if not registry.bits.Outlined then
         registry:add('Outlined')
     end
-    local model = Models.load('assets/models/characters/player.glb', scene.resources)
-    Models.instantiate(scene.root:find({ className = 'World3D' }), model, {
+    local _, model = world3D:loadModel('assets/models/characters/player.glb', {
         name = 'CharacterVisual',
         position = { 0, -1, 0 },
         rotation = { 0, 180, 0 },

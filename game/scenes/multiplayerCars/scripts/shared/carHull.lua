@@ -4,7 +4,6 @@
 -- The rest hulls are computed once per process from the body panels of the model (cached by the
 -- decomposition module); a dent only moves their vertices, so rebuilding after a crash costs a
 -- few hundred offsetAt calls and no new decomposition.
-local Models = require('source.engine.import.models')
 local Decomposition = require('source.engine.physics.3d.decomposition')
 local Hull = require('source.engine.physics.3d.decomposition.hull')
 
@@ -22,7 +21,7 @@ function CarHull.rest(resources)
     if restHulls then
         return restHulls
     end
-    local asset = Models.load(CarHull.PATH, resources)
+    local asset = resources:loadModel(CarHull.PATH)
     local soup = {}
     for _, part in ipairs(asset.parts) do
         if PANELS[part.node.name] then

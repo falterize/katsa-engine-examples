@@ -45,12 +45,8 @@ function Interface.create(self)
         backgroundColor = { 0.04, 0.08, 0.14 },
         backgroundTransparency = 0.08,
     }, ui.content)
-    require('source.engine.ui.widgets.collapsible').create(
-        scene,
-        panel,
-        'Node properties',
-        { 1, -192, 0, 66 }
-    )
+    scene:addControlPanel(panel, 'Node properties', { 1, -192, 0, 66 })
+
     ui:create('UICorner', { radius = { 0, 14 } }, panel)
     for i = 1, 10 do
         local row = ui:labelButton({
@@ -71,7 +67,7 @@ function Interface.create(self)
     self.toolbar.contentPadding = 8
     self.toolbar.size = { 0, math.min(340, ui.width - 24), 0.45, -24 }
     self.toolbarToggle =
-        require('source.engine.ui.widgets.collapsible').create(scene, self.toolbar, 'Lab controls')
+        scene:addControlPanel(self.toolbar, 'Lab controls')
 end
 
 return Interface

@@ -40,7 +40,7 @@ function Interface.create(self)
         textColor = { 0.6, 0.9, 0.7 },
         align = 'Left',
     }, card)
-    require('source.engine.ui.widgets.collapsible').adopt(self.scene, 'Actor', card)
+    self.scene:addControls('Actor', card)
 end
 
 return Interface

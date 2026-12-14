@@ -14,7 +14,7 @@ function Interface.create(self)
         visible = false,
         backgroundColor = Theme.panel,
     }, ui.content)
-    require('source.engine.ui.widgets.collapsible').create(scene, panel, 'Animation + physics')
+    scene:addControlPanel(panel, 'Animation + physics')
     local y = 8
 
     local function button(text, fn)

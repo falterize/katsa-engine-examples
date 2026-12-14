@@ -1,4 +1,3 @@
-local Models = require('source.engine.import.models')
 
 -- Shape keys (Blender) arrive as glTF morph targets. assets/models/blob.glb is produced by
 -- tools/import/makeShapeKeyDemo.py (the same script writes a .blend when run inside Blender).
@@ -26,13 +25,11 @@ function Lab.new(scene)
         size = { 30, 0, 30 },
         color = { 0.2, 0.22, 0.28 },
     })
-    local model = Models.load('scene://models/blob.glb', scene.resources)
-    self.model = model
-    local objects = Models.instantiate(
-        world,
-        model,
+    local _, model, objects = world:loadModel(
+        'scene://models/blob.glb',
         { name = 'Blob', position = { 0, 0, 0 }, size = { 2, 2, 2 } }
     )
+    self.model = model
     for _, object in ipairs(objects) do
         if object.getBlendShapeCount and object:getBlendShapeCount() > 0 then
             self.mesh = object

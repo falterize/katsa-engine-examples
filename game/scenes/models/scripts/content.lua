@@ -1,6 +1,5 @@
 local unpack = require('source.engine.math.array').unpack
 local ipairs = require('source.engine.math.array').ipairs
-local Models = require('source.engine.import.models')
 
 local Scene = {}
 Scene.__index = Scene
@@ -18,26 +17,21 @@ function Scene.new(scene)
         size = { 200, 0, 200 },
         surfaceAppearance = { colorMap = 'dirt' },
     })
-    local obj = Models.load('assets/models/examples/pyramid.obj', scene.resources)
-    Models.instantiate(
-        scene.root:find({ className = 'World3D' }),
-        obj,
+    scene.root:find({ className = 'World3D' }):loadModel(
+        'assets/models/examples/pyramid.obj',
         { name = 'OBJ', position = { -28, -10, 35 }, size = { 20, 20, 20 } }
     )
-    scene.model = Models.load('scene://models/animated.glb', scene.resources)
-    Models.instantiate(
-        scene.root:find({ className = 'World3D' }),
-        scene.model,
+    local _, model = scene.root:find({ className = 'World3D' }):loadModel(
+        'scene://models/animated.glb',
         { name = 'GLB', position = { 25, 0, 35 }, size = { 18, 18, 18 } }
     )
+    scene.model = model
     local track = (scene.model.animator or scene.model.controller):load(1)
     track.looped = true
     track:play()
     scene.modelTrack = track
-    local converted = Models.load('assets/models/examples/converted.glb', scene.resources)
-    Models.instantiate(
-        scene.root:find({ className = 'World3D' }),
-        converted,
+    scene.root:find({ className = 'World3D' }):loadModel(
+        'assets/models/examples/converted.glb',
         { name = 'FBX', position = { 0, 0, 85 }, size = { 10, 10, 10 } }
     )
     world3D:create('PointLight3D', {
