@@ -35,7 +35,7 @@ function Menu.create(scene, callbacks)
             maxTextSize = 14,
             backgroundColor = BUTTON,
         }, self.panel)
-        self.collisionToggle:connect('press', function()
+        self.collisionToggle.press:connect(function()
             local order = PhysicsCar.COLLISIONS
             for index, mode in ipairs(order) do
                 if mode == self.collisions then
@@ -56,7 +56,7 @@ function Menu.create(scene, callbacks)
             maxTextSize = 14,
             backgroundColor = BUTTON,
         }, self.panel)
-        self.windowToggle:connect('press', function()
+        self.windowToggle.press:connect(function()
             self.separate = not self.separate
             self.windowToggle.text = 'Server window: ' .. (self.separate and 'ON' or 'OFF')
         end)
@@ -100,7 +100,7 @@ function Menu.create(scene, callbacks)
             maxTextSize = 17,
             backgroundColor = { 0.12, 0.35, 0.22 },
         }, self.panel)
-        node:connect('press', function()
+        node.press:connect(function()
             callbacks.host(self.name.text, {
                 separate = self.separate,
                 console = self.separate,
@@ -152,7 +152,7 @@ function Menu.create(scene, callbacks)
             maxTextSize = 17,
             backgroundColor = BUTTON,
         }, self.panel)
-        node:connect('press', function()
+        node.press:connect(function()
             local host, port = self.address.text:match('^%s*([^:%s]+):?(%d*)%s*$')
             if host then
                 callbacks.join(host, tonumber(port) or 7777, self.name.text)
@@ -213,7 +213,7 @@ function Menu:setServers(servers)
             maxTextSize = 15,
             backgroundColor = BUTTON,
         }, self.list)
-        self.rows[index]:connect('press', function()
+        self.rows[index].press:connect(function()
             self.callbacks.join(server.address, server.port, self.name.text)
         end)
     end
@@ -310,7 +310,7 @@ function Hud.create(scene, callbacks)
         backgroundColor = { 0.085, 0.135, 0.19 },
     }, self.root)
     if callbacks.sit then
-        self.sitButton:connect('press', callbacks.sit)
+        self.sitButton.press:connect(callbacks.sit)
     end
     self.adButton = button(ui, {
         position = { 1, -16, 0, 158 },
@@ -323,7 +323,7 @@ function Hud.create(scene, callbacks)
         backgroundColor = { 0.35, 0.2, 0.55 },
     }, self.root)
     if callbacks.ad then
-        self.adButton:connect('press', callbacks.ad)
+        self.adButton.press:connect(callbacks.ad)
     end
     do
         local node = button(ui, {
@@ -337,7 +337,7 @@ function Hud.create(scene, callbacks)
             backgroundColor = { 0.4, 0.15, 0.15 },
         }, self.root)
         if callbacks.leave then
-            node:connect('press', callbacks.leave)
+            node.press:connect(callbacks.leave)
         end
     end
     -- Touch jump for the on-foot player; hidden while riding.
@@ -352,7 +352,7 @@ function Hud.create(scene, callbacks)
         backgroundColor = { 0.12, 0.3, 0.45 },
     }, self.root)
     if callbacks.jump then
-        self.jumpButton:connect('press', callbacks.jump)
+        self.jumpButton.press:connect(callbacks.jump)
     end
     -- Hold-to-drift for phones: handbrake and brake while the finger stays on it, in a car only.
     self.driftButton = button(ui, {
@@ -366,13 +366,13 @@ function Hud.create(scene, callbacks)
         backgroundColor = { 0.45, 0.25, 0.1 },
     }, self.root)
     if callbacks.driftDown then
-        self.driftButton:connect('press', callbacks.driftDown)
+        self.driftButton.press:connect(callbacks.driftDown)
     end
     if callbacks.driftUp then
-        self.driftButton:connect('release', callbacks.driftUp)
+        self.driftButton.release:connect(callbacks.driftUp)
     end
     if callbacks.driftUp then
-        self.driftButton:connect('cancel', callbacks.driftUp)
+        self.driftButton.cancel:connect(callbacks.driftUp)
     end
     self.driftButton.visible = false
     -- Toggle buttons: tap once to keep running / crouching, tap again to stop.
@@ -387,7 +387,7 @@ function Hud.create(scene, callbacks)
         backgroundColor = HUD_OFF,
     }, self.root)
     if callbacks.run then
-        self.runButton:connect('press', callbacks.run)
+        self.runButton.press:connect(callbacks.run)
     end
     self.crouchButton = button(ui, {
         position = { 1, -176, 1, -150 },
@@ -400,7 +400,7 @@ function Hud.create(scene, callbacks)
         backgroundColor = HUD_OFF,
     }, self.root)
     if callbacks.crouch then
-        self.crouchButton:connect('press', callbacks.crouch)
+        self.crouchButton.press:connect(callbacks.crouch)
     end
     self.zoomIn = button(ui, {
         position = { 0.5, 6, 1, -72 },
@@ -411,7 +411,7 @@ function Hud.create(scene, callbacks)
         maxTextSize = 28,
         backgroundColor = HUD_OFF,
     }, self.root)
-    self.zoomIn:connect('press', function()
+    self.zoomIn.press:connect(function()
         callbacks.zoom(2)
     end)
     self.zoomOut = button(ui, {
@@ -423,7 +423,7 @@ function Hud.create(scene, callbacks)
         maxTextSize = 28,
         backgroundColor = HUD_OFF,
     }, self.root)
-    self.zoomOut:connect('press', function()
+    self.zoomOut.press:connect(function()
         callbacks.zoom(-2)
     end)
     -- Gives the cursor back (Tab does the same): the camera follows the mouse until then.
@@ -438,7 +438,7 @@ function Hud.create(scene, callbacks)
         backgroundColor = { 0.08, 0.16, 0.25 },
     }, self.root)
     if callbacks.menu then
-        self.menuButton:connect('press', callbacks.menu)
+        self.menuButton.press:connect(callbacks.menu)
     end
     -- Opens the chat box (Enter does the same).
     self.chatButton = button(ui, {
@@ -452,7 +452,7 @@ function Hud.create(scene, callbacks)
         backgroundColor = { 0.08, 0.16, 0.25 },
     }, self.root)
     if callbacks.chat then
-        self.chatButton:connect('press', callbacks.chat)
+        self.chatButton.press:connect(callbacks.chat)
     end
     self.message = ui:create('Label', {
         position = { 0.5, 0, 0, 120 },

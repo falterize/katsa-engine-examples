@@ -98,7 +98,7 @@ function Interface.create(self)
                 fontSize = 12,
                 backgroundColor = { 0.12, 0.3, 0.42 },
             }, overlay.content)
-            node:connect('press', function()
+            node.press:connect(function()
                 root.currentCamera = root.currentCamera == camera and second or camera
             end)
         end
@@ -110,7 +110,7 @@ function Interface.create(self)
                 fontSize = 12,
                 backgroundColor = { 0.34, 0.16, 0.08 },
             }, overlay.content)
-            node:connect('press', function()
+            node.press:connect(function()
                 emitter:emit(50)
                 label.text = 'Burst in World ' .. i
             end)

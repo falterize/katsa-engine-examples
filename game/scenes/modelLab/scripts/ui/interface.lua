@@ -37,7 +37,7 @@ function Interface.create(self)
                 radius = Theme.corner,
             }, body)
             if callback then
-                node:connect('press', callback)
+                node.press:connect(callback)
             end
         end
         y = y + 38
@@ -47,7 +47,7 @@ function Interface.create(self)
             self.track = self.animator:transition('Demo ' .. name, 0.25)
             if not self._markerTracks[self.track] then
                 self._markerTracks[self.track] = true
-                self.track:connect('marker', function()
+                self.track.marker:connect(function()
                     self.markerCount = self.markerCount + 1
                 end)
             end

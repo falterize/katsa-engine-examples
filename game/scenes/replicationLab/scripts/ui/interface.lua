@@ -30,7 +30,7 @@ function Interface.create(state)
             zIndex = 100100,
             backgroundColor = { 0.08, 0.16, 0.25 },
         }, ui.content)
-        scene.input.menuButton:connect('press', function()
+        scene.input.menuButton.press:connect(function()
             scene.input:toggleMenu()
         end)
     end

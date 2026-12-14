@@ -36,7 +36,7 @@ function Scene:load()
             size = { 1, -32, 0, 38 },
             text = 'Back to scenes',
         }, self.panel)
-        node:connect('press', function()
+        node.press:connect(function()
             self.manager:switch(require('game.runtime.menu').new)
         end)
     end
@@ -65,7 +65,7 @@ function Scene:load()
             text = name,
             fontSize = 13,
         }, self.panel)
-        self.tabButtons[name]:connect('press', function()
+        self.tabButtons[name].press:connect(function()
             self.tab = name
             self:refill()
         end)
@@ -108,7 +108,7 @@ function Scene:refill()
                     fontSize = 16,
                     align = 'Left',
                 }, self.list)
-                node:connect('press', function()
+                node.press:connect(function()
                     self.manager:switch(require('game.runtime.application').new, entry.zone, entry.name)
                 end)
             end

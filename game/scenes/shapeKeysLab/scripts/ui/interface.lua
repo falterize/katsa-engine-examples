@@ -28,7 +28,7 @@ function Interface.create(self)
             max = 1,
             value = 0,
         }, card)
-        self.sliders[name]:connect('changed', function(value)
+        self.sliders[name].changed:connect(function(value)
             if not self.wave then
                 self:setShape(name, value)
             end
@@ -43,7 +43,7 @@ function Interface.create(self)
             maxTextSize = 16,
             backgroundColor = { 0.1, 0.3, 0.2 },
         }, card)
-        node:connect('press', function()
+        node.press:connect(function()
             self.wave = not self.wave
         end)
     end

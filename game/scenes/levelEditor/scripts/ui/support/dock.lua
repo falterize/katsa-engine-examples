@@ -14,7 +14,7 @@ function Dock.new(state, ui, frames, sizes)
     self.preferred = { left = sizes.left, right = sizes.right, bottom = sizes.bottom }
     self.key = nil
     for name in pairs({ splitLeft = true, splitRight = true, splitBottom = true }) do
-        frames[name]:connect('press', function()
+        frames[name].press:connect(function()
             local x, y = Pointer.getX(), Pointer.getY()
             self.drag = {
                 name = name,

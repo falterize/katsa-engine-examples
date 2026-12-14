@@ -30,7 +30,7 @@ function Interface.create(self)
             maxTextSize = 14,
             radius = Theme.corner,
         }, panel)
-        node:connect('press', function()
+        node.press:connect(function()
             self.emitter.castShadow = not self.emitter.castShadow
             self.emitter.receiveShadow = self.emitter.castShadow
             self.dust.castShadow = self.emitter.castShadow
@@ -46,7 +46,7 @@ function Interface.create(self)
             maxTextSize = 14,
             radius = Theme.corner,
         }, panel)
-        node:connect('press', function()
+        node.press:connect(function()
             local r = scene.root:find({ className = 'World3D' }).environment.render
             r.renderDensity = r.renderDensity == 3 and 1 or 3
             r.msaa = r.renderDensity == 3 and 8 or 0
@@ -97,7 +97,7 @@ function Interface.create(self)
                 maxTextSize = 14,
                 radius = Theme.corner,
             }, panel)
-            node:connect('press', function()
+            node.press:connect(function()
                 local section = effect[2](scene.root:find({ className = 'World3D' }).environment)
                 local key = effect[3] or 'enabled'
                 section[key] = not section[key]
@@ -114,7 +114,7 @@ function Interface.create(self)
             maxTextSize = 14,
             radius = Theme.corner,
         }, panel)
-        node:connect('press', function()
+        node.press:connect(function()
             local r = scene.root:find({ className = 'World3D' }).environment.render
             r.screenSpaceAA = r.screenSpaceAA == 'FXAA' and 'Disabled' or 'FXAA'
         end)

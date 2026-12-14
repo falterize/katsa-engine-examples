@@ -100,7 +100,7 @@ function Popup:fill(filter)
                 Icons.add(ui, row, entry.icon, 6, (ITEM - 16) / 2)
             end
             if enabled then
-                row:connect('press', function()
+                row.press:connect(function()
                     self:run(entry)
                 end)
             end
@@ -153,10 +153,10 @@ function Popup:show(items, x, y, opts)
             text = '',
             placeholderText = 'Search...',
         }, self.window, 'field')
-        self.search:connect('textChanged', function(_, text)
+        self.search.textChanged:connect(function(_, text)
             self:fill((text or ''):lower())
         end)
-        self.search:connect('submitted', function()
+        self.search.submitted:connect(function()
             for _, entry in ipairs(self.visible or {}) do
                 if entry.run and entry.enabled ~= false then
                     self:run(entry)

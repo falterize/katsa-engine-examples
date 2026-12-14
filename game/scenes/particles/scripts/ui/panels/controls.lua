@@ -17,7 +17,7 @@ function Controls.build(lab)
         text = '− Particle controls',
         fontSize = 14,
     }, ui.content)
-    lab.collapse:connect('press', function(node)
+    lab.collapse.press:connect(function(node)
         lab.panel.visible = not lab.panel.visible
         node.text = lab.panel.visible and '− Particle controls' or '+ Particle controls'
     end)
@@ -57,7 +57,7 @@ function Controls.build(lab)
             fontSize = 12,
             backgroundColor = { 0.07, 0.14, 0.2 },
         }, body)
-        lab.tabs[i]:connect('press', function()
+        lab.tabs[i].press:connect(function()
             lab.selected = i
             lab.emitter = e
             lab.syncControls = true
@@ -75,7 +75,7 @@ function Controls.build(lab)
             fontSize = 12,
             backgroundColor = { 0.07, 0.14, 0.2 },
         }, body)
-        b:connect('press', function()
+        b.press:connect(function()
             fn()
             lab.syncControls = true
         end)
@@ -102,7 +102,7 @@ function Controls.build(lab)
             max = max,
             value = get(),
         }, body)
-        s:connect('changed', function(value)
+        s.changed:connect(function(value)
             set(value)
             lab.syncControls = true
         end)

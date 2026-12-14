@@ -40,7 +40,7 @@ function Interface.create(state)
             size = { 1, -16, 0, 36 },
             text = 'Respawn checkpoint',
         }, panel)
-        node:connect('press', function()
+        node.press:connect(function()
             state.controller:request('respawn')
         end)
     end
@@ -50,7 +50,7 @@ function Interface.create(state)
             size = { 1, -16, 0, 36 },
             text = 'Physics debug ON/OFF',
         }, panel)
-        node:connect('press', function()
+        node.press:connect(function()
             state.physics.debug.enabled = not state.physics.debug.enabled
         end)
     end
@@ -60,7 +60,7 @@ function Interface.create(state)
             size = { 1, -16, 0, 36 },
             text = 'Player visual layer ON/OFF',
         }, panel)
-        node:connect('press', function()
+        node.press:connect(function()
             local groups = scene.root:find({ className = 'World3D' }).layerGroups
             groups:set(
                 ui.currentCamera.layerGroup,
@@ -81,7 +81,7 @@ function Interface.create(state)
                 radius = Theme.corner,
                 zIndex = 20,
             }, ui.content)
-            node:connect('press', function()
+            node.press:connect(function()
                 state.controller:request(action:lower())
             end)
         end
@@ -102,14 +102,14 @@ function Interface.create(state)
                 radius = Theme.corner,
                 zIndex = 20,
             }, ui.content)
-            node:connect('press', function(_, _, _, id)
+            node.press:connect(function(_, _, _, id)
                 held[id or 'mouse'] = true
             end)
             if release then
-                node:connect('release', release)
+                node.release:connect(release)
             end
             if release then
-                node:connect('cancel', release)
+                node.cancel:connect(release)
             end
         end
     end

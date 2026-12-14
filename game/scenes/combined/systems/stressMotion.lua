@@ -81,7 +81,7 @@ function Motion:buildUI()
         textScaled = true,
         maxTextSize = 15,
     }, self.panel)
-    self.cubeButton:connect('press', function()
+    self.cubeButton.press:connect(function()
         self:toggleCube()
     end)
     self.lightButton = ui:labelButton({
@@ -91,7 +91,7 @@ function Motion:buildUI()
         textScaled = true,
         maxTextSize = 15,
     }, self.panel)
-    self.lightButton:connect('press', function()
+    self.lightButton.press:connect(function()
         self:toggleLights()
     end)
     require('source.engine.ui.widgets.collapsible').adopt(self.scene, 'Stress motion', self.panel)

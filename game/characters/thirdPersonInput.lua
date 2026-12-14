@@ -140,18 +140,18 @@ function Input:buildTouchButtons()
     local off, on = { 0.12, 0.3, 0.45 }, { 0.2, 0.55, 0.3 }
     local held = self.touchHeld
     local function hold(node, key)
-        node:connect('press', function()
+        node.press:connect(function()
             held[key] = true
         end)
-        node:connect('release', function()
+        node.release:connect(function()
             held[key] = false
         end)
-        node:connect('cancel', function()
+        node.cancel:connect(function()
             held[key] = false
         end)
     end
     local function toggle(node, key, label)
-        node:connect('press', function()
+        node.press:connect(function()
             held[key] = not held[key]
             node.text = label .. (held[key] and ': ON' or ': OFF')
             node.backgroundColor = held[key] and on or off

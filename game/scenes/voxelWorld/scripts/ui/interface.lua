@@ -111,7 +111,7 @@ local function picker(state, ui)
             backgroundColor = { 0.2, 0.2, 0.22 },
         }, panel)
         icon(ui, button, block.icon, SLOT - 14)
-        button:connect('press', function()
+        button.press:connect(function()
             hotbar:set(index)
         end)
     end

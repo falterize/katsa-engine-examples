@@ -51,7 +51,7 @@ function Interface.create(state)
             size = { 0.5, -24, 0, 36 },
             textKey = 'lab.more',
         }, panel)
-        node:connect('press', function()
+        node.press:connect(function()
             state.items = state.items + 1
             state.params.count = state.items
         end)
@@ -62,7 +62,7 @@ function Interface.create(state)
             size = { 0.5, -24, 0, 36 },
             textKey = 'lab.less',
         }, panel)
-        node:connect('press', function()
+        node.press:connect(function()
             state.items = math.max(0, state.items - 1)
             state.params.count = state.items
         end)
@@ -82,7 +82,7 @@ function Interface.create(state)
                 size = { 0, 150, 0, 36 },
                 text = service:getMeta(code).name or code,
             }, panel)
-            node:connect('press', function()
+            node.press:connect(function()
                 service:setLocale(code)
             end)
         end

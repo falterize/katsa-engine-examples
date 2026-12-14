@@ -255,7 +255,7 @@ function Controller:update(input, dt)
                         )
                     or {}
                 for _, detector in ipairs(detectors) do
-                    detector:click('action:Interact')
+                    detector:tap('action:Interact')
                 end
             end
         end

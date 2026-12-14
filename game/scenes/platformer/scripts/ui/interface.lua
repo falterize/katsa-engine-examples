@@ -32,7 +32,7 @@ function Interface.create(lab)
                 radius = Theme.corner,
                 zIndex = 20,
             }, ui.content)
-            node:connect('press', function()
+            node.press:connect(function()
                 scene.input:trigger(action)
             end)
         end
@@ -67,7 +67,7 @@ function Interface.create(lab)
             backgroundColor = Theme.button,
             radius = Theme.corner,
         }, panel)
-        node:connect('press', function()
+        node.press:connect(function()
             lab.materialProgress = 1 - lab.materialProgress
             local Tween = require('source.engine.animation.values.tween')
             if lab.mixA then
@@ -97,7 +97,7 @@ function Interface.create(lab)
             backgroundColor = Theme.button,
             radius = Theme.corner,
         }, panel)
-        node:connect('press', function()
+        node.press:connect(function()
             local s = scene.root:find({ className = 'World3D' }).environment.shadows
             s.mode = s.mode == 'Standard' and 'Realistic' or 'Standard'
         end)
@@ -111,7 +111,7 @@ function Interface.create(lab)
             backgroundColor = Theme.button,
             radius = Theme.corner,
         }, panel)
-        node:connect('press', function()
+        node.press:connect(function()
             lab:respawn()
         end)
     end

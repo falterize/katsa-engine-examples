@@ -28,7 +28,7 @@ function Interface.create(self)
                 radius = Theme.corner,
             }, panel)
             if fn then
-                node:connect('press', fn)
+                node.press:connect(fn)
             end
         end
         y = y + 40
@@ -77,7 +77,7 @@ function Interface.create(self)
             max = 3,
             value = 1,
         }, panel)
-        node:connect('changed', function(value)
+        node.changed:connect(function(value)
             for _, track in pairs(self.tracks) do
                 track.speed = value
             end

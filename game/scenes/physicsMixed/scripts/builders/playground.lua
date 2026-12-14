@@ -69,7 +69,7 @@ function Playground.create(state)
     triggerVisual.backgroundColor = { 1, 180 / 255, 70 / 255 }
     triggerVisual.backgroundTransparency = 0.65
     state.triggerCount = 0
-    sensor:connect('triggerEnter', function()
+    sensor.triggerEnter:connect(function()
         state.triggerCount = state.triggerCount + 1
         if state.triggerLabel then
             state.triggerLabel.text = 'Trigger entries: ' .. state.triggerCount

@@ -164,7 +164,7 @@ function Settings:toggleRow(y, label, get, set)
             textScaled = true,
             maxTextSize = 13,
         }, self.scroll, 'tool', get() and 'on' or nil)
-        button:connect('press', function()
+        button.press:connect(function()
             set(not get())
             self.state:savePrefs()
             self.dirty = true
@@ -185,7 +185,7 @@ function Settings:buildAppearance()
                 textScaled = true,
                 maxTextSize = 13,
             }, self.scroll, 'tool', state.prefs.theme == name and 'on' or nil))
-            button:connect('press', function()
+            button.press:connect(function()
                 self:setTheme(name)
             end)
         end
@@ -413,7 +413,7 @@ function Settings:buildShortcuts()
             local rebind =
                 self:add(Kit.labelButton(self.ui, self.scroll, 'Rebind', 70, ROW - 6, nil, 'tool'))
             rebind.position = { 1, -156, 0, y }
-            rebind:connect('press', function()
+            rebind.press:connect(function()
                 if not self.listening then
                     self:listen(name, rebind)
                 end

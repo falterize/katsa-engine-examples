@@ -171,7 +171,7 @@ function Interface.create(self)
             backgroundColor = Theme.button,
             radius = Theme.corner,
         }, self.controls)
-        node:connect('press', function()
+        node.press:connect(function()
             callback()
             self:sync()
         end)
@@ -206,7 +206,7 @@ function Interface.create(self)
             max = max,
             value = value,
         }, self.controls)
-        node:connect('changed', function(v)
+        node.changed:connect(function(v)
             callback(v)
             self:sync()
         end)

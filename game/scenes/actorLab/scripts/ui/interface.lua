@@ -10,7 +10,7 @@ local function button(ui, parent, y, text, color, onPress)
         backgroundColor = color,
     }, parent)
     if onPress then
-        node:connect('press', onPress)
+        node.press:connect(onPress)
     end
     return node
 end

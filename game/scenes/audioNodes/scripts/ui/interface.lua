@@ -78,7 +78,7 @@ function Interface.create(self)
             backgroundColor = { 0.12, 0.25, 0.34 },
             backgroundTransparency = 0,
         }, body)
-        button:connect('press', function()
+        button.press:connect(function()
             self:choose(unpack(preset))
         end)
         button._audioControl = true
@@ -103,7 +103,7 @@ function Interface.create(self)
             backgroundTransparency = 0,
         }, body)
         if callback then
-            node:connect('press', callback)
+            node.press:connect(callback)
         end
         node._audioControl = true
         self.actionButtons[#self.actionButtons + 1] = node
@@ -147,7 +147,7 @@ function Interface.create(self)
             max = 1,
             value = 0.8,
         }, body)
-        node:connect('changed', function(value)
+        node.changed:connect(function(value)
             self.group.volume = value
         end)
     end
@@ -168,7 +168,7 @@ function Interface.create(self)
             max = 2,
             value = 1,
         }, body)
-        node:connect('changed', function(value)
+        node.changed:connect(function(value)
             self.sound.playbackSpeed = value
         end)
     end

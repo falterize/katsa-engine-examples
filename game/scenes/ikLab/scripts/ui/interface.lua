@@ -17,7 +17,7 @@ function Interface.create(state)
         size = { 1, -16, 0, 32 },
         text = 'Arm solver: ' .. Content.armTypes[1],
     }, panel)
-    solver:connect('press', function()
+    solver.press:connect(function()
         local index = state.armType % #Content.armTypes + 1
         state:setArmType(index)
         solver.text = 'Arm solver: ' .. Content.armTypes[index]
@@ -28,7 +28,7 @@ function Interface.create(state)
         size = { 1, -16, 0, 32 },
         text = 'IK influence: 100%',
     }, panel)
-    influence:connect('press', function()
+    influence.press:connect(function()
         index = index % #levels + 1
         state:setInfluence(levels[index])
         influence.text = ('IK influence: %d%%'):format(levels[index] * 100)
@@ -39,7 +39,7 @@ function Interface.create(state)
         size = { 1, -16, 0, 32 },
         text = 'IK debug: on',
     }, panel)
-    toggle:connect('press', function()
+    toggle.press:connect(function()
         debug = not debug
         state:setDebug(debug)
         toggle.text = 'IK debug: ' .. (debug and 'on' or 'off')

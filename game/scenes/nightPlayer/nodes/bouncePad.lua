@@ -1,5 +1,6 @@
 local BouncePad = {
     base = 'Body3D',
+    signals = { 'launched' },
     properties = {
         launchSpeed = { hint = 'Upward launch speed in world units per second.', min = 0 },
     },
@@ -20,7 +21,7 @@ end
 function BouncePad:bindPhysics(player)
     self:create('Collider3D', { shape = 'Box', size = self.size })
     self:create('Mesh3D', { name = 'PadMesh', size = self.size, color = { 0.2, 0.85, 0.4 } })
-    self:connect('contactBegin', function(other)
+    self.contactBegin:connect(function(other)
         if self.enabled and other and other == player then
             self.pendingLaunch = other
         end
@@ -44,7 +45,7 @@ function BouncePad:update(dt)
     local velocity = body:getVelocity(self._launchVelocity)
     velocity[2] = self.launchSpeed
     body:setVelocity(velocity)
-    self:emit('launched', body.node)
+    self.launched:emit(body.node)
 end
 
 function BouncePad.register(world)

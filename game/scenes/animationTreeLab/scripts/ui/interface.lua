@@ -17,7 +17,7 @@ function Interface.create(state)
         size = { 1, -16, 0, 32 },
         text = 'Speed: 0.00',
     }, panel)
-    speedButton:connect('press', function()
+    speedButton.press:connect(function()
         speed = speed >= 1 and 0 or speed + 0.25
         state:setSpeed(speed)
         speedButton.text = ('Speed: %.2f'):format(speed)
@@ -28,7 +28,7 @@ function Interface.create(state)
             size = { 1, -16, 0, 32 },
             text = 'Stance: toggle',
         }, panel)
-        node:connect('press', function()
+        node.press:connect(function()
             state:toggleCrouch()
         end)
     end
@@ -38,7 +38,7 @@ function Interface.create(state)
             size = { 1, -16, 0, 32 },
             text = 'Jump',
         }, panel)
-        node:connect('press', function()
+        node.press:connect(function()
             state:jump()
         end)
     end
@@ -48,7 +48,7 @@ function Interface.create(state)
             size = { 1, -16, 0, 32 },
             text = 'Squat: 0.0',
         }, panel)
-        node:connect('press', function()
+        node.press:connect(function()
             node.text = ('Squat: %.1f'):format(state:cycleSquat())
         end)
     end
@@ -58,7 +58,7 @@ function Interface.create(state)
             size = { 1, -16, 0, 32 },
             text = 'Wave arms (OneShot)',
         }, panel)
-        node:connect('press', function()
+        node.press:connect(function()
             state:wave()
         end)
     end

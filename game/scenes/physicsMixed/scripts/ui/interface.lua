@@ -43,7 +43,7 @@ function Interface.create(state)
                 maxTextSize = 15,
             }, panel)
             if callback then
-                node:connect('press', callback)
+                node.press:connect(callback)
             end
         end
         y = y + 42

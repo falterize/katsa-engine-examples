@@ -35,7 +35,7 @@ function Interface.create(state)
     state.map:fillTerrain(8, 9, 12, 10, 'ground', 'Ground', ui)
     state.map:setCell(10, 8, 20, 'Decor')
     local painting
-    state.map:connect('cellPointer', function(phase, x, y)
+    state.map.cellPointer:connect(function(phase, x, y)
         if phase == 'press' then
             painting = true
         elseif phase == 'release' then
@@ -73,7 +73,7 @@ function Interface.create(state)
                 text = text,
             }, panel)
             if press then
-                node:connect('press', press)
+                node.press:connect(press)
             end
         end
         y = y + 40

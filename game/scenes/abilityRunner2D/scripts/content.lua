@@ -52,7 +52,7 @@ function Content.create(scene)
     state.effects = scene.package:require('scripts.effects.particles')
     state.effects.create(state)
     state.controller = scene.package:require('scripts.behaviors.player').new(state)
-    state.player:connect('triggerEnter', function(other)
+    state.player.triggerEnter:connect(function(other)
         if other.runnerCheckpoint then
             state.controller:checkpoint(other.runnerCheckpoint)
         elseif other.runnerKillZone then

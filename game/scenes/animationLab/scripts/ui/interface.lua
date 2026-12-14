@@ -33,7 +33,7 @@ function Interface.create(self)
                 radius = Theme.corner,
             }, list)
             if callback then
-                node:connect('press', callback)
+                node.press:connect(callback)
             end
         end
         y = y + 42
@@ -90,7 +90,7 @@ function Interface.create(self)
         fontSize = 12,
     }, list)
     for _, event in ipairs({ 'started', 'completed', 'stopped', 'resumed' }) do
-        self.ramp:connect(event, function()
+        self.ramp[event]:connect(function()
             self.status.text = 'Ramp event: ' .. event
         end)
     end

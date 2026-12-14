@@ -37,7 +37,7 @@ function Prompt.create(state, ui)
         maxTextSize = 14,
         text = '',
     }, self.window, 'field')
-    self.field:connect('submitted', function(_, text)
+    self.field.submitted:connect(function(_, text)
         self:accept(text)
     end)
     local ok = Kit.labelButton(ui, self.window, 'OK', 90, 26, function()

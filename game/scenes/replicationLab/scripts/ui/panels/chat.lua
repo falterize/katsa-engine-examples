@@ -34,12 +34,12 @@ function Chat.create(ui, callbacks)
         backgroundColor = { 0.085, 0.135, 0.19 },
         visible = false,
     }, ui.content)
-    self.input:connect('submitted', function(_, text)
+    self.input.submitted:connect(function(_, text)
         if text ~= '' then
             callbacks.send(text)
         end
     end)
-    self.input:connect('focusLost', function()
+    self.input.focusLost:connect(function()
         self.input.text = ''
         self.input.visible = false
         self.typing = false

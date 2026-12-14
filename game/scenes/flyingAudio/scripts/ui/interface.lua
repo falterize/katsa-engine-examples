@@ -20,7 +20,7 @@ function Interface.create(self)
             backgroundColor = { 0.085, 0.135, 0.19 },
         }, self.toolbar)
         if callback then
-            node:connect('press', callback)
+            node.press:connect(callback)
         end
         row = row + 1
         self.toolbar.canvasSize[4] = row * 52 + 12

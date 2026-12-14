@@ -48,7 +48,7 @@ function Spatial.create(state)
     end
     collider:setPoints(points, indices)
     -- Independent dimensions exchange gameplay events, never native collision contacts.
-    state.ball:connect('triggerEnter', function()
+    state.ball.triggerEnter:connect(function()
         for _, body in ipairs(physics.bodies) do
             if body.type == 'Dynamic' then
                 body:applyImpulse({ 0, 8, 0 })

@@ -100,7 +100,7 @@ function Social.create(scene, callbacks)
         maxTextSize = 13,
         backgroundColor = { 0.15, 0.22, 0.3 },
     }, self.players)
-    self.mic:connect('press', function()
+    self.mic.press:connect(function()
         callbacks.cycleMicrophone()
     end)
     -- Webcam row: switch on/off, and pick the next camera.
@@ -113,7 +113,7 @@ function Social.create(scene, callbacks)
         maxTextSize = 13,
         backgroundColor = { 0.15, 0.22, 0.3 },
     }, self.players)
-    self.webcam:connect('press', function()
+    self.webcam.press:connect(function()
         callbacks.toggleWebcam()
     end)
     self.webcamNext = ui:labelButton({
@@ -125,7 +125,7 @@ function Social.create(scene, callbacks)
         maxTextSize = 13,
         backgroundColor = { 0.15, 0.22, 0.3 },
     }, self.players)
-    self.webcamNext:connect('press', function()
+    self.webcamNext.press:connect(function()
         callbacks.cycleWebcam()
     end)
     self.webcam.text = 'Webcam: off (click to show it over your head)'
@@ -158,7 +158,7 @@ function Social.create(scene, callbacks)
                 maxTextSize = 14,
                 backgroundColor = index > 2 and { 0.5, 0.2, 0.15 } or { 0.1, 0.32, 0.45 },
             }, self.hostTools)
-            node:connect('press', function()
+            node.press:connect(function()
                 callbacks.hostCommand(tool[2])
             end)
         end
@@ -178,7 +178,7 @@ function Social.create(scene, callbacks)
         maxTextSize = 13,
         backgroundColor = { 0.2, 0.25, 0.3 },
     }, self.net)
-    self.netClient:connect('press', function()
+    self.netClient.press:connect(function()
         callbacks.cycleClientNet()
     end)
     self.netServer = ui:labelButton({
@@ -190,7 +190,7 @@ function Social.create(scene, callbacks)
         maxTextSize = 13,
         backgroundColor = { 0.2, 0.25, 0.3 },
     }, self.net)
-    self.netServer:connect('press', function()
+    self.netServer.press:connect(function()
         callbacks.cycleServerNet()
     end)
     return self
@@ -377,7 +377,7 @@ function Social:setPlayers(players, hostId, myId)
                     maxTextSize = 15,
                     backgroundColor = { 0.5, 0.15, 0.15 },
                 }, self.list)
-                node:connect('press', function()
+                node.press:connect(function()
                     self.callbacks.kick(player.id)
                 end)
             end

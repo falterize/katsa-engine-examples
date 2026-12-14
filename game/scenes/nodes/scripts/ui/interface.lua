@@ -22,7 +22,7 @@ function Interface.create(self)
             backgroundColor = { 0.085, 0.135, 0.19 },
         }, self.toolbar)
         if callback then
-            node:connect('press', callback)
+            node.press:connect(callback)
         end
         row = row + 1
         self.toolbar.canvasSize[4] = row * 52 + 12
@@ -62,7 +62,7 @@ function Interface.create(self)
             backgroundColor = { 0.1, 0.25, 0.35 },
             backgroundTransparency = 0,
         }, panel)
-        row:connect('press', function(n)
+        row.press:connect(function(n)
             n.text = 'Pressed ' .. i
         end)
         ui:create('UICorner', { radius = { 0, 12 } }, row)

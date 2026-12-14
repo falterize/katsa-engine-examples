@@ -114,7 +114,7 @@ function Menu:load()
                     backgroundColor = { 0.075, 0.15, 0.23 },
                     radius = 8,
                 }, list)
-                button:connect('press', function()
+                button.press:connect(function()
                     self:choose(entry.title, entry.id)
                 end)
                 -- Title above, tags below; labels do not take input, the button stays pressable.
@@ -181,7 +181,7 @@ function Menu:load()
             fontSize = 16,
             backgroundColor = { 0.35, 0.18, 0.12 },
         }, chooser)
-        node:connect('press', function()
+        node.press:connect(function()
             self.selectedTags = {}
             refreshChips()
             rebuild()
@@ -196,7 +196,7 @@ function Menu:load()
             align = 'Left',
             padding = 10,
         }, chooser)
-        chip:connect('press', function()
+        chip.press:connect(function()
             if self.selectedTags[item.tag] then
                 self.selectedTags[item.tag] = nil
             else
@@ -215,7 +215,7 @@ function Menu:load()
         refreshChips()
         rebuild()
     end
-    tagButton:connect('press', function()
+    tagButton.press:connect(function()
         chooser.visible = not chooser.visible
     end)
 

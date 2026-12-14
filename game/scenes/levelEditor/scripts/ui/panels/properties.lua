@@ -35,7 +35,7 @@ function Panel.create(state, ui, frame)
         placeholderText = 'Name',
         visible = false,
     }, frame, 'field')
-    self.name:connect('submitted', function(_, text)
+    self.name.submitted:connect(function(_, text)
         local node = state.selection:primary()
         if node and state.ops:rename(node, text) then
             self.dirty = true
@@ -157,7 +157,7 @@ function Panel:rebuild()
                     textScaled = true,
                     maxTextSize = 13,
                 }, self.scroll, 'tool', row.value and 'on' or nil))
-                button:connect('press', function()
+                button.press:connect(function()
                     self:commit(key, nil, not row.value)
                 end)
             elseif row.options and editable then
@@ -169,7 +169,7 @@ function Panel:rebuild()
                     textScaled = true,
                     maxTextSize = 13,
                 }, self.scroll, 'tool'))
-                button:connect('press', function()
+                button.press:connect(function()
                     -- A scrolling list (searchable when long) instead of cycling by clicks.
                     local items = {}
                     for _, option in ipairs(row.options) do
@@ -201,7 +201,7 @@ function Panel:rebuild()
                         text = '',
                         backgroundColor = { c[1] / scale, c[2] / scale, c[3] / scale },
                     }, self.scroll, 'swatch'))
-                    button:connect('press', function()
+                    button.press:connect(function()
                         local x, py = button:getAbsolutePosition()
                         state.panels.colorPicker:show(row, math.max(2, x - 190), py)
                     end)
@@ -220,7 +220,7 @@ function Panel:rebuild()
                         maxTextSize = 12,
                         text = format(row.value[index]),
                     }, self.scroll, 'field'))
-                    box:connect('submitted', function(_, text)
+                    box.submitted:connect(function(_, text)
                         self:commit(key, index, text)
                     end)
                 end
@@ -233,7 +233,7 @@ function Panel:rebuild()
                     maxTextSize = 13,
                     text = format(row.value),
                 }, self.scroll, 'field'))
-                box:connect('submitted', function(_, text)
+                box.submitted:connect(function(_, text)
                     if row.set then
                         row.set(text)
                     else
@@ -298,7 +298,7 @@ function Panel:rebuild()
             textScaled = true,
             maxTextSize = 13,
         }, self.scroll, 'tab'))
-        header:connect('press', function()
+        header.press:connect(function()
             self.open[group.name] = not open
             self.dirty = true
         end)

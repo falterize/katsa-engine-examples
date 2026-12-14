@@ -21,7 +21,7 @@ function Scrolling.create(ui, parent)
         textScaled = true,
         maxTextSize = 18,
     }, parent)
-    button:connect('press', function()
+    button.press:connect(function()
         index = index % #directions + 1
         frame.scrollingDirection = directions[index]
         button.text = 'Scroll: ' .. directions[index] .. ' / click to cycle'

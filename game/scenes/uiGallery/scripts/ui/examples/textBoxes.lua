@@ -74,7 +74,7 @@ function Examples.create(state, left)
             textScaled = true,
             maxTextSize = 17,
         }, ui.content)
-        node:connect('press', function(button)
+        node.press:connect(function(button)
             local show = not board.visible
             board.visible, mesh.visible, state.root.visible = show, show, not show
             button.text = show and 'Return to UI Gallery' or 'Test world TextBoxes'

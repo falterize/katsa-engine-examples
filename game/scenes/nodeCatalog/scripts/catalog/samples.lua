@@ -326,7 +326,7 @@ function Catalog.prepare(scene, name)
             text = 'Select sample',
             fontSize = 14,
         }, root)
-        node:connect('press', function()
+        node.press:connect(function()
             if node.destroyed then
                 label.text = 'Sample was destroyed; reopen this lab to recreate it'
                 return
@@ -344,13 +344,14 @@ function Catalog.prepare(scene, name)
             text = 'Node catalog',
             fontSize = 14,
         }, root)
-        node:connect('press', function()
+        node.press:connect(function()
             scene.manager:switch(require('game.runtime.nodeCatalog').new)
         end)
     end
     if name == 'Node' then
         local count = 0
-        node:connect('sample', function()
+        local sample = Signal.new()
+        sample:connect(function()
             count = count + 1
             label.text = 'Node sample event count: ' .. count
         end)
@@ -360,8 +361,8 @@ function Catalog.prepare(scene, name)
                 size = { 1, -16, 0, 38 },
                 text = 'Emit event',
             }, root)
-            node:connect('press', function()
-                node:emit('sample')
+            node.press:connect(function()
+                sample:emit()
             end)
         end
         root.canvasSize[4] = 148

@@ -31,7 +31,7 @@ local function cycle(ui, parent, slot, text, node, key, values, apply)
         maxTextSize = 14,
         backgroundColor = { 0.1, 0.25, 0.35 },
     }, parent)
-    button:connect('press', function()
+    button.press:connect(function()
         index = index % #values + 1
         node[key] = values[index]
         button.text = label(text, values[index])
@@ -81,7 +81,7 @@ function Interface.create(self)
             maxTextSize = 14,
             backgroundColor = { 0.35, 0.18, 0.12 },
         }, controls)
-        node:connect('press', function()
+        node.press:connect(function()
             self.single:clear()
             self.dual:clear()
         end)

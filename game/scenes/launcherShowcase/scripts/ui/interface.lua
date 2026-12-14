@@ -32,7 +32,7 @@ local function toolButton(ui, parent, x, label, icon, onPress)
         verticalAlign = 'Bottom',
     }, parent, 'tool')
     if onPress then
-        button:connect('press', onPress)
+        button.press:connect(onPress)
     end
     make(ui, 'ImageRect', {
         position = { 0.5, 0, 0, 4 },
@@ -83,7 +83,7 @@ function Interface.create(state)
     toolButton(ui, toolbar, x + 432, 'Update', 'update', function() end)
     local themeButton = toolButton(ui, toolbar, 0, 'Theme: dark', 'gear', nil)
     themeButton.position = { 1, -330, 0, 4 }
-    themeButton:connect('press', function()
+    themeButton.press:connect(function()
         local next = styler:getTheme() == 'dark' and 'light' or 'dark'
         stylerNode:setTheme(next)
         themeButton.text = 'Theme: ' .. next
@@ -233,7 +233,7 @@ function Interface.create(state)
         styler:apply(root)
     end
     for _, entry in ipairs(rows) do
-        entry.row:connect('press', function()
+        entry.row.press:connect(function()
             select(entry.index)
         end)
     end

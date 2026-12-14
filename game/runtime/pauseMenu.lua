@@ -102,7 +102,7 @@ function PauseMenu:build()
             fontSize = 19,
             backgroundColor = { 0.1, 0.32, 0.45 },
         }, panel)
-        node:connect('press', function()
+        node.press:connect(function()
             self:close()
         end)
     end
@@ -114,7 +114,7 @@ function PauseMenu:build()
             fontSize = 19,
             backgroundColor = { 0.085, 0.135, 0.19 },
         }, panel)
-        node:connect('press', function()
+        node.press:connect(function()
             self.scene.manager:switch(require('game.runtime.menu').new)
         end)
     end

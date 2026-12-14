@@ -28,14 +28,14 @@ function FreeCamera:presentation()
             fontSize = 24,
         }, scene._ui.content)
         local field = i == 1 and 'up' or 'down'
-        node:connect('press', function()
+        node.press:connect(function()
             scene.input[field] = 1
         end)
         local function releaseButton()
             scene.input[field] = 0
         end
-        node:connect('release', releaseButton)
-        node:connect('cancel', releaseButton)
+        node.release:connect(releaseButton)
+        node.cancel:connect(releaseButton)
         node._cameraControlEligible = node.visible
         node.visible = node.visible and scene.root:find({ className = 'World3D' }).currentCamera ~= nil
         self.buttons[#self.buttons + 1] = node

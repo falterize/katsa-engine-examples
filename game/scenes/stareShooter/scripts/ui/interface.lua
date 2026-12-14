@@ -13,7 +13,7 @@ local function cornerButton(ui, name, text, lift, onPress)
         zIndex = 100100,
         backgroundColor = { 0.08, 0.16, 0.25 },
     }, ui.content)
-    button:connect('press', onPress)
+    button.press:connect(onPress)
     return button
 end
 
@@ -44,7 +44,7 @@ function Interface.lodPanel(state, ui)
         max = demo.maxReach,
         value = demo.reach,
     }, panel)
-    slider:connect('changed', function(value)
+    slider.changed:connect(function(value)
         demo:setReach(value)
         show()
     end)

@@ -9,7 +9,7 @@ end
 function SceneButton:bindPhysics(player, manager, factory, zone)
     self:create('Collider3D', { shape = 'Box', size = self.size })
     self:create('Mesh3D', { name = 'ButtonMesh', size = self.size, color = { 0.95, 0.3, 0.2 } })
-    self:connect('contactBegin', function(other)
+    self.contactBegin:connect(function(other)
         if not self.activated and other and other == player then
             self.activated = true
             manager:requestSwitch(factory, zone)

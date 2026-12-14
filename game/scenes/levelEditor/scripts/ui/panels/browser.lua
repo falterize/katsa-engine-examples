@@ -185,10 +185,10 @@ function Browser:row(y, label, onPress, selected, thumb, onMenu, onRelease)
         maxTextSize = 13,
     }, self.scroll, 'row', selected and 'selected' or nil))
     if onPress then
-        button:connect('press', onPress)
+        button.press:connect(onPress)
     end
     if onRelease then
-        button:connect('release', onRelease)
+        button.release:connect(onRelease)
     end
     return y + 22
 end

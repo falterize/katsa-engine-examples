@@ -96,7 +96,7 @@ function BillboardDemo.build(scene)
             text = 'CHANGE SIZE',
             fontSize = 17,
         }, button.ui.content)
-        node:connect('press', function()
+        node.press:connect(function()
             clicks = clicks + 1
             button.subtitle.text = 'Clicks: ' .. clicks
             button.dirty = true

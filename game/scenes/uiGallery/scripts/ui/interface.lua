@@ -77,7 +77,7 @@ function Interface.create(self)
         text = 'Click / tap: 0',
         backgroundColor = { 0.1, 0.32, 0.45 },
     }, left)
-    self.button:connect('press', function()
+    self.button.press:connect(function()
         self.presses = self.presses + 1
         self.button.text = 'Click / tap: ' .. self.presses
     end)
@@ -95,7 +95,7 @@ function Interface.create(self)
             size = { 1, -24, 0, 40 },
             value = 0.5,
         }, left)
-        node:connect('changed', function(v)
+        node.changed:connect(function(v)
             self.value.text = string.format('Slider: %.0f%%', v * 100)
         end)
     end
@@ -122,7 +122,7 @@ function Interface.create(self)
             textScaled = true,
             maxTextSize = 16,
         }, left)
-        node:connect('press', function()
+        node.press:connect(function()
             self.fitIndex = self.fitIndex % 4 + 1
             self.fitImage.imageMode = self.fitIndex == 4 and 'Tiles' or 'Decal'
             self.fitImage.fitMode = self.fitIndex == 4 and 'Stretch' or modes[self.fitIndex]
@@ -148,7 +148,7 @@ function Interface.create(self)
             textScaled = true,
             maxTextSize = 16,
         }, left)
-        node:connect('press', function()
+        node.press:connect(function()
             self.outlineOnly = not self.outlineOnly
             for _, node in ipairs(gradient.children) do
                 if node:isA('Ramp') and node.target == 'Text' then

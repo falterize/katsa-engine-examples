@@ -43,7 +43,7 @@ function Interface.create(self)
             maxTextSize = 30,
             backgroundColor = { 0.2, 0.45, 0.6 },
         }, frame)
-        b:connect('press', function()
+        b.press:connect(function()
             self.clicks = self.clicks + 1
         end)
         ui:create('UICorner', { radius = { 0, 14 } }, b)
@@ -73,7 +73,7 @@ function Interface.create(self)
         maxTextSize = 22,
         backgroundColor = { 0.1, 0.32, 0.4 },
     }, board)
-    self.attachmentButton:connect('press', function()
+    self.attachmentButton.press:connect(function()
         self.attachmentClicks = self.attachmentClicks + 1
         self.attachmentButton.text = 'Clicks: ' .. self.attachmentClicks
     end)
@@ -86,7 +86,7 @@ function Interface.create(self)
             maxTextSize = 20,
             backgroundColor = { 0.13, 0.2, 0.32 },
         }, board)
-        node:connect('press', function()
+        node.press:connect(function()
             self.offsetMode = self.offsetMode == 'Support' and 'World3D' or 'Support'
             board.offset = self.offsetMode == 'Support' and { 0, 18, 0 } or { 0, 0, 0 }
             board.offsetWorldSpace = self.offsetMode == 'World3D' and { 0, 18, 0 } or { 0, 0, 0 }
@@ -140,7 +140,7 @@ function Interface.create(self)
             maxTextSize = 18,
             backgroundColor = { 0.1, 0.25, 0.35 },
         }, controls)
-        node:connect('press', function()
+        node.press:connect(function()
             local factor = self.litter.size[1] == 0.75 and 0.4 or 0.75
             self.litter.size = { factor, 0, factor, 0 }
         end)
@@ -154,7 +154,7 @@ function Interface.create(self)
             maxTextSize = 16,
             backgroundColor = { 0.1, 0.25, 0.35 },
         }, controls)
-        node:connect('press', function()
+        node.press:connect(function()
             self.extentFixed = not self.extentFixed
             board.extentsOffset = self.extentFixed and { 0, 0, 0 } or { 0, 1, 0 }
             board.extentsOffsetWorldSpace = self.extentFixed and { 0, 1, 0 } or { 0, 0, 0 }
@@ -177,7 +177,7 @@ function Interface.create(self)
         corner.clip = true
         self.videos[#self.videos + 1] = corner
         -- Button2D makes the picture clickable without a Button node: tap it to pause or resume.
-        ui:create('Button2D', {}, corner):connect('click', function()
+        ui:create('Button2D', {}, corner).click:connect(function()
             corner.playing = not corner.playing
         end)
     end
@@ -190,7 +190,7 @@ function Interface.create(self)
             maxTextSize = 16,
             backgroundColor = { 0.1, 0.25, 0.35 },
         }, controls)
-        node:connect('press', function()
+        node.press:connect(function()
             local playing = not self.videos[1].playing
             for _, video in ipairs(self.videos) do
                 video.playing = playing
@@ -206,7 +206,7 @@ function Interface.create(self)
             maxTextSize = 16,
             backgroundColor = { 0.1, 0.25, 0.35 },
         }, controls)
-        node:connect('press', function()
+        node.press:connect(function()
             self.tvVideo.volume = self.tvVideo.volume > 0 and 0 or 0.6
             for _, video in ipairs(self.videos) do
                 video.time = 0
@@ -222,7 +222,7 @@ function Interface.create(self)
             maxTextSize = 16,
             backgroundColor = { 0.1, 0.25, 0.35 },
         }, controls)
-        node:connect('press', function()
+        node.press:connect(function()
             board.rotation = board.rotation[1] == 0 and { 12, 20, 8 } or { 0, 0, 0 }
         end)
     end

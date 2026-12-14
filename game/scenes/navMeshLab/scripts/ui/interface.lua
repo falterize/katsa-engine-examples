@@ -17,7 +17,7 @@ function Interface.create(state)
         size = { 1, -16, 0, 32 },
         text = 'Pillar blocks: on',
     }, panel)
-    obstacle:connect('press', function()
+    obstacle.press:connect(function()
         blocking = not blocking
         state:setObstacleBlocking(blocking)
         obstacle.text = 'Pillar blocks: ' .. (blocking and 'on' or 'off')
@@ -28,7 +28,7 @@ function Interface.create(state)
         size = { 1, -16, 0, 32 },
         text = 'Navigation view: on',
     }, panel)
-    view:connect('press', function()
+    view.press:connect(function()
         debug = not debug
         scene.root:find({ className = 'World3D' }).environment.debug.pathfinding.enabled = debug
         view.text = 'Navigation view: ' .. (debug and 'on' or 'off')

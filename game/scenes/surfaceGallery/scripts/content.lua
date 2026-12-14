@@ -164,7 +164,7 @@ function Demo.new(scene)
         color = { 0.8, 0.35, 0.12 },
     })
     self.detector = world:create('Button3D', { name = 'CubeClick', radius = 300 }, clickTarget)
-    self.detector:connect('click', function()
+    self.detector.click:connect(function()
         self.clicks = self.clicks + 1
         clickTarget.color = { 0.2, 0.7, 0.4 }
     end)

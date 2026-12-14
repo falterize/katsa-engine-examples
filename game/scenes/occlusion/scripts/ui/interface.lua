@@ -30,7 +30,7 @@ function Interface.create(self)
         maxTextSize = 14,
         radius = Theme.corner,
     }, panel)
-    self.toggle:connect('press', function()
+    self.toggle.press:connect(function()
         local render = scene.root:find({ className = 'World3D' }).environment.render
         render.occlusionCulling = not render.occlusionCulling
         self.toggle.text = render.occlusionCulling and 'Occlusion ON' or 'Occlusion OFF'
@@ -44,7 +44,7 @@ function Interface.create(self)
             maxTextSize = 14,
             radius = Theme.corner,
         }, panel)
-        node:connect('press', function()
+        node.press:connect(function()
             self.moving = not self.moving
         end)
     end
@@ -57,7 +57,7 @@ function Interface.create(self)
             maxTextSize = 14,
             radius = Theme.corner,
         }, panel)
-        node:connect('press', function()
+        node.press:connect(function()
             self.partialPanel.visible = not self.partialPanel.visible
             self.wall.size[1] = self.partialPanel.visible and 80 or 240
         end)

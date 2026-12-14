@@ -44,21 +44,21 @@ function Interface.create(scene, callbacks)
         text = 'Start',
         backgroundColor = { 0.1, 0.32, 0.45 },
     }, card)
-    widgets.start:connect('press', callbacks.start)
+    widgets.start.press:connect(callbacks.start)
     widgets.overscan = ui:labelButton({
         position = { 0, 16, 1, -62 },
         size = { 0, 210, 0, 44 },
         text = 'Overscan: off',
         backgroundColor = { 0.2, 0.2, 0.28 },
     }, card)
-    widgets.overscan:connect('press', callbacks.overscan)
+    widgets.overscan.press:connect(callbacks.overscan)
     widgets.close = ui:labelButton({
         position = { 1, -(CLOSE.size + CLOSE.margin), 0, CLOSE.top },
         size = { 0, CLOSE.size, 0, CLOSE.size },
         text = 'X',
         backgroundColor = { 0.55, 0.12, 0.12 },
     }, ui.content)
-    widgets.close:connect('press', callbacks.quit)
+    widgets.close.press:connect(callbacks.quit)
     return widgets
 end
 

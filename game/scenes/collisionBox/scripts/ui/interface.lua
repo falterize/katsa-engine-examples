@@ -11,7 +11,7 @@ function Interface.create(self)
         maxTextSize = 15,
         backgroundColor = { 0.09, 0.2, 0.29 },
     }, self.scene.root:find('World3D/World2D').content)
-    self.focusButton:connect('press', function()
+    self.focusButton.press:connect(function()
         local p = self.board.position
         self.scene.camera.position = { p[1], p[2], p[3] - 110 }
         self.scene.camera.rotation = { 0, 0, 0 }
@@ -76,7 +76,7 @@ function Interface.create(self)
             backgroundColor = { 0.1, 0.24, 0.34 },
         }, panel)
         if b[2] then
-            button:connect('press', b[2])
+            button.press:connect(b[2])
         end
         ui:create('UICorner', { radius = { 0, 8 } }, button)
     end

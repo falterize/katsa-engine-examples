@@ -17,7 +17,7 @@ function Interface.create(state)
             fontSize = 18,
         }, ui.content)
         controls[#controls + 1] = node
-        node:connect('press', function()
+        node.press:connect(function()
             if not state.saved then
                 label.text = tostring(state.saveError)
                 return
@@ -38,7 +38,7 @@ function Interface.create(state)
             fontSize = 18,
         }, ui.content)
         controls[#controls + 1] = node
-        node:connect('press', function()
+        node.press:connect(function()
             local preferences = state.preferences
             preferences.rotationEnabled = not preferences.rotationEnabled
             local ok, failure = state.data:write('settings.json', preferences)

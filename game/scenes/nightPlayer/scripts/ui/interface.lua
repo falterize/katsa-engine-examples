@@ -20,7 +20,7 @@ function Interface.create(self)
             backgroundColor = { 0.085, 0.135, 0.19 },
         }, self.toolbar)
         if callback then
-            node:connect('press', callback)
+            node.press:connect(callback)
         end
         row = row + 1
         self.toolbar.canvasSize[4] = row * 52 + 12
@@ -60,7 +60,7 @@ function Interface.create(self)
         backgroundColor = { 0.04, 0.1, 0.16 },
         backgroundTransparency = 0.1,
     }, self.toolbar)
-    self.daySlider:connect('changed', function(value)
+    self.daySlider.changed:connect(function(value)
         self:setTimeOfDay(value)
     end)
     ui:create('Label', {
@@ -82,7 +82,7 @@ function Interface.create(self)
         backgroundColor = { 0.12, 0.3, 0.45 },
         backgroundTransparency = 0.05,
     }, ui.content)
-    self.jumpButton:connect('press', function()
+    self.jumpButton.press:connect(function()
         scene.input:trigger('Jump')
     end)
     do
@@ -94,7 +94,7 @@ function Interface.create(self)
             fontSize = 14,
             backgroundColor = { 0.085, 0.135, 0.19 },
         }, ui.content)
-        node:connect('press', function()
+        node.press:connect(function()
             scene.input:trigger('Interact')
         end)
     end

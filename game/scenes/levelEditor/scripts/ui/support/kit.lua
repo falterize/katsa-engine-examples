@@ -48,7 +48,7 @@ function Kit.labelButton(ui, parent, text, width, height, onPress, ...)
         maxTextSize = 13,
     }, parent, ...)
     if onPress then
-        node:connect('press', onPress)
+        node.press:connect(onPress)
     end
     return node
 end
@@ -77,8 +77,8 @@ function Kit.numberField(ui, parent, props, get, set, minimum)
         end
         field.text = show(get())
     end
-    field:connect('submitted', commit)
-    field:connect('focusLost', commit)
+    field.submitted:connect(commit)
+    field.focusLost:connect(commit)
     local function refresh()
         if Focus.current ~= field then
             local text = show(get())

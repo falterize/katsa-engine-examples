@@ -75,7 +75,7 @@ function Scene.new(scene)
             text = 'ANIMATED GLB\nTap to play spatial stereo',
             fontSize = 26,
         }, b.ui.content)
-        node:connect('press', function()
+        node.press:connect(function()
             scene.audio:play('assets/audio/effects/stereoChime.wav', {
                 object = scene.model and scene.model.objects[1],
                 minDistance = 30,
