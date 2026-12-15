@@ -128,7 +128,8 @@ function Input:keypressed(key)
             state.walker:toggleFly()
         end
         self.lastSpace = now
-        return true
+        -- The key still feeds the InputMap: voxelJump (jump, and fly up) is bound to it.
+        return Base.keypressed(self, key)
     elseif key == 'f' then
         state.walker:toggleFly()
         return true
