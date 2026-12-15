@@ -38,7 +38,7 @@ function PhysicsExample.build(self, scene)
         scene,
         'Capsule',
         { 70, 90, 30 },
-        { 20, 20, 20 },
+        { 20, 40, 20 },
         { shape = 'Capsule', color = { 0.3, 0.8, 1 } },
         { collider = { shape = 'Capsule', size = { 20, 40, 20 } }, density = 2, friction = 0.6 }
     )

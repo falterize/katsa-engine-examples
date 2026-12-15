@@ -76,7 +76,7 @@ function Showcase.new(scene, captureFps)
         self.orbs[i] = world:create('Mesh3D', {
             name = 'Orb' .. i,
             shape = i % 2 == 0 and 'Sphere' or 'Capsule',
-            size = { 7, 7, 7 },
+            size = i % 2 == 0 and { 7, 7, 7 } or { 7, 14, 7 }, -- a capsule: diameter, height
             surfaceAppearance = {
                 color = { 0.9, 0.9, 0.95 },
                 metalness = 1,

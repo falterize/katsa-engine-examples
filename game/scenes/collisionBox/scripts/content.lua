@@ -65,7 +65,7 @@ function Demo:spawn()
             105 + (self.serial % 3) * 14,
             50 + math.cos(self.serial * 1.7) * 38,
         },
-        { 12, 12, 12 },
+        shape == 'Capsule' and { 12, 24, 12 } or { 12, 12, 12 },
         { shape = shape, color = { 0.3 + (self.serial % 3) * 0.2, 0.65, 0.9 } },
         { collider = collider, friction = 0.55, restitution = 0.15 }
     )

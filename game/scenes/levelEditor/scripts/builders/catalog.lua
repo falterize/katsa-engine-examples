@@ -175,7 +175,7 @@ function Catalog.items()
                     name = Clone.uniqueName(content.world, 'SpawnPoint'),
                     shape = 'Capsule',
                     position = lifted(position, 1.8),
-                    size = { 0.9, 0.9, 0.9 },
+                    size = { 0.9, 1.8, 0.9 },
                     color = { 0.2, 0.85, 0.35 },
                     transparency = 0.2,
                 }, nil, { SpawnPoint = true })
