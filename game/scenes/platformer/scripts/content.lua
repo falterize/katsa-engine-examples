@@ -34,7 +34,7 @@ function Lab.new(scene)
         self.body
     )
     self.body:update(0)
-    scene.character = require('source.engine.physics.3d.character').new(
+    scene.character = require('game.runtime.character').new(
         self.body.physics,
         scene.camera,
         { radius = 4, height = 32, speed = 70, jumpSpeed = 112 }

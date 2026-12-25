@@ -92,7 +92,11 @@ function PhysicsExample.build(self, scene)
         position = { -130, 30, 80 },
         size = { 44, 14, 44 },
     })
-    trigger:addCollider({ name = 'Trigger', shape = 'Box', size = { 44, 14, 44 }, isTrigger = true })
+    world:create(
+        'Collider3D',
+        { name = 'Trigger', shape = 'Box', size = { 44, 14, 44 }, isTrigger = true },
+        trigger
+    )
     self.triggerBody = trigger
     local indicator = world:create('Mesh3D', {
         name = 'TriggerVisual',

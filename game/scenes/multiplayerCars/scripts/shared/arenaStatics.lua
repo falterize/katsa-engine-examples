@@ -173,7 +173,7 @@ function Statics.createBody(world, piece, parent)
         navFloor = piece.navFloor,
     }, parent)
     if piece.collider then
-        body:addCollider(piece.collider())
+        world:create('Collider3D', piece.collider(), body)
     end
     return body
 end

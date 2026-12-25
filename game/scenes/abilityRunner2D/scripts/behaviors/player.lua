@@ -26,7 +26,7 @@ function Player.new(state)
     self.filter = function(body)
         return body.node ~= state.player and body.node.isTrigger ~= true
     end
-    self.rayStart, self.rayEnd, self.rayHit = {}, {}, {}
+    self.rayStart, self.rayEnd, self.rayHit, self.velocity = {}, {}, {}, {}
     return self
 end
 
@@ -71,11 +71,12 @@ function Player:update(dt)
     self.dashCooldown = math.max(0, self.dashCooldown - dt)
     self.dashTime, self.slideTime =
         math.max(0, self.dashTime - dt), math.max(0, self.slideTime - dt)
-    local x, y = body:getPosition()
+    local x, y = object:getWorldPose()
     self.rayStart[1], self.rayStart[2] = x, y
     self.rayEnd[1], self.rayEnd[2] = x, y - state.collider.size[2] / 2 - 3
     local hit = state.physics:raycast(self.rayStart, self.rayEnd, self.filter, self.rayHit)
-    local vx, vy = body:getLinearVelocity()
+    local velocity = body:getVelocity(self.velocity)
+    local vx, vy = velocity[1], velocity[2]
     self.grounded = hit ~= nil and hit.normal[2] > 0.4 and vy <= 1
     if self.grounded then
         self.jumps = 0
@@ -114,11 +115,12 @@ function Player:update(dt)
     -- Keep the feet fixed when changing the collider for the slide ability.
     local height = self.slideTime > 0 and 16 or 32
     if state.collider.size[2] ~= height then
-        body:teleport(x, y + (height - state.collider.size[2]) / 2, 0)
+        body:teleport({ x, y + (height - state.collider.size[2]) / 2 }, 0)
         state.collider.size[2] = height
     end
     state.effects.update(state, self)
-    body:setLinearVelocity(vx, vy)
+    velocity[1], velocity[2] = vx, vy
+    body:setVelocity(velocity)
     if y < -180 then
         self:respawn()
     end

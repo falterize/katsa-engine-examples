@@ -18,11 +18,11 @@ function Proxy.new(world, netId, model)
         friction = 0,
         restitution = 0,
     })
-    local collider = node:addCollider({
+    local collider = world:create('Collider3D', {
         name = 'Capsule',
         shape = 'Capsule',
         size = { settings.radius * 2, settings.standingHeight, settings.radius * 2 },
-    })
+    }, node)
     return setmetatable(
         { node = node, collider = collider, model = model, half = settings.standingHeight / 2 },
         Proxy

@@ -1,4 +1,3 @@
-
 local Lab = {}
 Lab.__index = Lab
 
@@ -12,8 +11,10 @@ function Lab.new(scene)
     local e = w.environment
     e.debug.gizmos.enabled = false
     e.sky.enabled = true
-    require('scene.scripts.lighting.directional').create(scene.root:find({ className = 'World3D' })).enabled = true
-    require('scene.scripts.lighting.directional').create(scene.root:find({ className = 'World3D' })).brightness = 1.6
+    require('scene.scripts.lighting.directional').create(scene.root:find({ className = 'World3D' })).enabled =
+        true
+    require('scene.scripts.lighting.directional').create(scene.root:find({ className = 'World3D' })).brightness =
+        1.6
     e.ambient = { 30, 36, 50 }
     e.exposure = 1.2
     e.fog.enabled = true
@@ -49,7 +50,7 @@ function Lab.new(scene)
         bodyType = 'Static',
         position = { 0, -5, 90 },
     })
-    floor:addCollider({ name = 'Box', shape = 'Box', size = { 420, 10, 380 } })
+    w:create('Collider3D', { name = 'Box', shape = 'Box', size = { 420, 10, 380 } }, floor)
     w:create('Mesh3D', {
         name = 'GalleryFloorVisual',
         size = { 420, 10, 380 },
@@ -95,8 +96,9 @@ function Lab.new(scene)
         bodyType = 'Static',
         position = { 0, 70, 90 },
     })
-    shelter:addCollider({ name = 'Box', shape = 'Box', size = { 95, 8, 95 } })
-    w:create('Mesh3D',
+    w:create('Collider3D', { name = 'Box', shape = 'Box', size = { 95, 8, 95 } }, shelter)
+    w:create(
+        'Mesh3D',
         { name = 'ShelterVisual', size = { 95, 8, 95 }, color = { 0.25, 0.3, 0.4 } },
         shelter
     )

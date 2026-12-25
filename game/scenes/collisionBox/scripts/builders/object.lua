@@ -37,7 +37,7 @@ function Object.create(scene, name, position, size, properties, bodySettings)
     if collider.shape == 'Box' and not collider.size then
         collider.size = size
     end
-    node:addCollider(collider)
+    world:create('Collider3D', collider, node)
     properties.name = name .. 'Mesh'
     world:create('Mesh3D', properties, node)
     return node

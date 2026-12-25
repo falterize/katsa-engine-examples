@@ -10,7 +10,8 @@ function Lab.new(scene)
     world3D.environment.fog.enabled = false
     world3D.environment.sky.enabled = false
     world3D.environment.ambient = { 160, 175, 190 }
-    require('scene.scripts.lighting.directional').create(scene.root:find({ className = 'World3D' })).enabled = true
+    require('scene.scripts.lighting.directional').create(scene.root:find({ className = 'World3D' })).enabled =
+        true
     world3D.environment.shadows.enabled = true
     scene:createPhysics3D({ unitsPerMeter = 20 })
     world3D.physics = scene.physics3D
@@ -27,7 +28,7 @@ function Lab.new(scene)
         bodyType = 'Static',
         position = { 0, -3, 70 },
     })
-    floor:addCollider({ name = 'Box', shape = 'Box', size = { 420, 6, 240 } })
+    world3D:create('Collider3D', { name = 'Box', shape = 'Box', size = { 420, 6, 240 } }, floor)
     local _, model = scene.root:find({ className = 'World3D' }):loadModel(
         'assets/models/characters/xbot.glb',
         { name = 'XBot', position = { 35, 0, 50 }, scale = { 0.55, 0.55, 0.55 } }

@@ -79,11 +79,11 @@ function Walker.new(scene, options, others)
         angularDamping = 0,
         navWalkable = false,
     })
-    body:addCollider({
+    world:create('Collider3D', {
         name = 'Capsule',
         shape = 'Capsule',
         size = { radius * 2, height, radius * 2 },
-    })
+    }, body)
     body:update(0)
     local _, asset = world:loadModel(Walker.MODEL, {
         name = options.name .. 'Visual',

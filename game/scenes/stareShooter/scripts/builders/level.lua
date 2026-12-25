@@ -1,4 +1,3 @@
-
 local Level = {}
 
 -- A plane whose texture repeats `repeats` times over its size; the mesh belongs to the scene.
@@ -50,7 +49,11 @@ function Level.create(scene)
         friction = 0.8,
         restitution = 0,
     })
-    boundary:addCollider({ name = 'Floor', shape = 'Box', size = { 20000, 2, 20000 } })
+    world:create(
+        'Collider3D',
+        { name = 'Floor', shape = 'Box', size = { 20000, 2, 20000 } },
+        boundary
+    )
     -- PlayStation vertex snap with affine textures. Off by default: enable the node in the
     -- Workspace to see it. affine = 0 keeps the floor's four huge vertices readable; raise it
     -- toward 1 for the full affine smear (best on subdivided surfaces).

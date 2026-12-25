@@ -49,7 +49,11 @@ function Level.create(scene)
         friction = 0,
         restitution = 0,
     })
-    boundary:addCollider({ name = 'Floor', shape = 'Box', size = { 2000, 2, 2000 } })
+    world:create(
+        'Collider3D',
+        { name = 'Floor', shape = 'Box', size = { 2000, 2, 2000 } },
+        boundary
+    )
     world:create('DirectionalLight3D', {
         name = 'Sun',
         direction = { 0.5, -0.75, -0.43301266 },

@@ -1,5 +1,5 @@
 local ipairs = require('source.engine.math.array').ipairs
-local Character = require('source.engine.physics.3d.character')
+local Character = require('game.runtime.character')
 local UI = require('source.engine.ui')
 local object = require('./object')
 
@@ -138,11 +138,8 @@ function NightPlayer.build(self, scene)
         color = { 1, 0.45, 0.1 },
         lightInfluence = 0,
     })
-    local detector = world3D:create(
-        'Button3D',
-        { name = 'ToggleFlashlight', radius = 140 },
-        self.interactCube
-    )
+    local detector =
+        world3D:create('Button3D', { name = 'ToggleFlashlight', radius = 140 }, self.interactCube)
     detector.click:connect(function()
         self.flashlight.enabled = not self.flashlight.enabled
     end)

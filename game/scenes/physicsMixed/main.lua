@@ -22,7 +22,7 @@ function Scene.create(scene, context)
     end
     context:require('scripts.ui.interface').create(state)
     -- Discovered once at creation; order and startup are controlled by this scene.
-    require('source.engine.scenes.runtime.systems').discover(scene, context, state, systemSettings)
+    scene.systems:discover(context, state, systemSettings)
     return state
 end
 

@@ -12,7 +12,7 @@ function L.build(lab)
             position = p,
             friction = 0.6,
         })
-        body:addCollider({ name = 'Box', shape = 'Box', size = size })
+        world:create('Collider3D', { name = 'Box', shape = 'Box', size = size }, body)
         world:create('Mesh3D', {
             name = name .. 'Visual',
             size = size,

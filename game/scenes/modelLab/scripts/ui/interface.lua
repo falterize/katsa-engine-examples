@@ -13,12 +13,11 @@ function Interface.create(self)
     ui:create('UICorner', { radius = { 0, Theme.corner } }, panel)
     ControlPanels.add(scene, panel, 'Models / bones / playback')
 
-    local body =
-        ui:create('ScrollFrame', {
-            size = { 1, 0, 1, 0 },
-            automaticCanvasSize = 'Y',
-            contentPadding = 8,
-        }, panel)
+    local body = ui:create('ScrollFrame', {
+        size = { 1, 0, 1, 0 },
+        automaticCanvasSize = 'Y',
+        contentPadding = 8,
+    }, panel)
     local y = 0
 
     local function button(text, callback)
@@ -50,12 +49,13 @@ function Interface.create(self)
     end
     button('Drop collision test cube', function()
         self.dropCount = (self.dropCount or 0) + 1
-        local body = scene.root:find({ className = 'World3D' }):create('Body3D', {
+        local world3D = scene.root:find({ className = 'World3D' })
+        local body = world3D:create('Body3D', {
             name = 'TestDrop' .. self.dropCount,
             position = { -65, 110, 55 },
             restitution = 0.6,
         })
-        body:addCollider({ name = 'Box', shape = 'Box', size = { 6, 6, 6 } })
+        world3D:create('Collider3D', { name = 'Box', shape = 'Box', size = { 6, 6, 6 } }, body)
         scene.root:find({ className = 'World3D' }):create('Mesh3D', {
             name = 'TestDropVisual' .. self.dropCount,
             size = { 6, 6, 6 },

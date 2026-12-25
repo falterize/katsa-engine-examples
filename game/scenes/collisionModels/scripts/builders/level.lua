@@ -35,7 +35,7 @@ function CollisionModels.build(self, scene)
         }, body)
         if level == 'Trimesh' then
             -- Bake editable points independently of the visible model.
-            collider:setPointsFromModel('shared://models/examples/pyramid.obj', {
+            collider:setPointsFromMesh('shared://models/examples/pyramid.obj', {
                 scale = { 32, 32, 32 },
             })
         end
@@ -86,7 +86,8 @@ function CollisionModels.build(self, scene)
         local parent = mesh.parent
         local localPose = Math.multiply(Affine.inverse(parent:getWorldMatrix()), poses[mesh])
         local position, rotation, scale = Affine.decompose(localPose)
-        local body = scene.root:find({ className = 'World3D' }):create('Body3D', {
+        local world3D = scene.root:find({ className = 'World3D' })
+        local body = world3D:create('Body3D', {
             name = mesh.name .. 'Body',
             position = position,
             rotation = rotation,
@@ -96,12 +97,12 @@ function CollisionModels.build(self, scene)
         }, parent)
         mesh:setParent(body)
         mesh.poseMatrix = nil
-        body:addCollider({
+        world3D:create('Collider3D', {
             name = 'Hull',
             shape = 'Geometry',
             geometrySource = mesh,
             collisionLevel = 'Single Convex',
-        })
+        }, body)
         for _, imported in ipairs(converted.nodes) do
             if imported.instance == mesh then
                 imported.physicalInstance = true
