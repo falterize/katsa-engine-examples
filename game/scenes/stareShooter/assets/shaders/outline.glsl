@@ -11,14 +11,14 @@ uniform float thickness : hint_range(1.0, 8.0) = 2.0;
 uniform vec3 lineColor = vec3(1.0, 0.75, 0.15);
 
 void fragment() {
-    vec2 texel = thickness / CANVAS_SIZE;
-    float inside = texture(layer, UV).a;
+    vec2 texel = thickness * SCREEN_PIXEL_SIZE;
+    float inside = texture(layer, SCREEN_UV).a;
     float around = 0.0;
     for (int i = 0; i < 8; i++) {
         float angle = 6.2831853 * float(i) / 8.0;
-        around = max(around, texture(layer, UV + vec2(cos(angle), sin(angle)) * texel).a);
+        around = max(around, texture(layer, SCREEN_UV + vec2(cos(angle), sin(angle)) * texel).a);
     }
     float edge = clamp(around - inside, 0.0, 1.0);
-    vec4 picture = texture(screen_tex, UV);
+    vec4 picture = texture(screen_tex, SCREEN_UV);
     COLOR = vec4(mix(picture.rgb, lineColor, edge), picture.a);
 }

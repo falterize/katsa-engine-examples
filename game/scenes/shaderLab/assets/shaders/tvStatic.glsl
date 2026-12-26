@@ -13,11 +13,11 @@ highp float hash(highp vec2 p) {
 }
 
 void fragment() {
-    highp vec2 localUV = REGION_UV;
+    highp vec2 localUV = UV;
     highp float tick = mod(floor(TIME * 24.0), 4096.0);
     highp float jitter = (hash(vec2(floor(localUV.y * REGION_SIZE.y / 3.0), tick)) - 0.5) * distortion;
     localUV.x = clamp(localUV.x + jitter, 0.0, 1.0);
-    highp vec2 sampleUV = (REGION_ORIGIN + localUV * REGION_SIZE) / CANVAS_SIZE;
+    highp vec2 sampleUV = (REGION_ORIGIN + localUV * REGION_SIZE) * SCREEN_PIXEL_SIZE;
     vec4 source = Texel(TEXTURE, sampleUV) * VERTEX_COLOR;
     highp float noise = hash(floor(localUV * REGION_SIZE / 2.0) + tick);
     highp float scan = 0.5 + 0.5 * cos(mod(localUV.y * REGION_SIZE.y, 2.0) * 3.14159265);

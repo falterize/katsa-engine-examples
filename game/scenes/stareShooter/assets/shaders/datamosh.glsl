@@ -26,8 +26,8 @@ uniform float heal : hint_range(0.0, 0.3) = 0.03;       // extra leak at the top
 uniform float interval : hint_range(1.0, 30.0) = 8.0;   // seconds between swells
 
 void fragment() {
-    vec2 size = CANVAS_SIZE;
-    vec2 pixel = floor(UV * size);
+    vec2 size = 1.0 / SCREEN_PIXEL_SIZE;
+    vec2 pixel = floor(SCREEN_UV * size);
     // One vector per block, read at the block centre.
     vec2 blockUv = (floor(pixel / blockSize) + 0.5) * blockSize / size;
     vec4 m = texture(motion, blockUv);
@@ -40,7 +40,7 @@ void fragment() {
     }
     vec2 source = clamp((pixel + 0.5 - shift) / size, vec2(0.0), vec2(1.0));
     vec4 old = texture(history, source);
-    vec4 live = texture(screen_tex, UV);
+    vec4 live = texture(screen_tex, SCREEN_UV);
     float swell = pow(0.5 - 0.5 * cos(TIME * 6.2831853 / interval), 6.0);
     COLOR = mix(old, live, mix(leak + heal * swell, 0.0, pin)) * VERTEX_COLOR;
 }

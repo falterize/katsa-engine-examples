@@ -7,7 +7,7 @@ float hash(vec2 p) {
 }
 
 void fragment() {
-    vec2 screenUV = UV;
+    vec2 screenUV = SCREEN_UV;
     vec2 pixel = 1.0 / vec2(320.0, 240.0);
     vec2 uv = floor(screenUV / pixel) * pixel + pixel * 0.5;
     float t = floor(TIME * 1.2 * 8.0) / 8.0;
