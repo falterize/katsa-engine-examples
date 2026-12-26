@@ -8,7 +8,7 @@ function Demo.new(scene)
     scene.showStats = false
     scene.camera.position = { 0, 70, -95 }
     local viewportWidth, viewportHeight = katsa.graphics.getDimensions()
-    scene.camera.rotation = { viewportHeight > viewportWidth and 5 or -15, 0, 0 }
+    scene.camera.rotation = { viewportHeight > viewportWidth and -5 or 15, 0, 0 }
     scene.camera.drawDistance = 700
     local world = scene.root:find({ className = 'World3D' })
     world.environment.ambient = { 170, 180, 195 }

@@ -16,7 +16,7 @@ function Lab.new(scene)
     scene:createPhysics3D({ unitsPerMeter = 20 })
     world3D.physics = scene.physics3D
     scene.camera.position = { 0, 65, -105 }
-    scene.camera.rotation = { -10, 0, 0 }
+    scene.camera.rotation = { 10, 0, 0 }
     world3D:create('Mesh3D', {
         name = 'ModelLabFloor',
         position = { 0, -3, 70 },

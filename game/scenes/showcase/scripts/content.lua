@@ -1,4 +1,3 @@
-
 -- The scene is one seamless loop: every moving part makes whole turns in LOOP seconds, and the
 -- palette is the logo's (crimson, magenta, violet on black).
 local Showcase = {}
@@ -161,7 +160,7 @@ function Showcase:pose()
     local a, radius, height = phase, 112, 70
     local camera = self.scene.camera
     camera.position = { math.sin(a) * radius, height, -math.cos(a) * radius }
-    camera.rotation = { -math.deg(math.atan((height - 30) / radius)), math.deg(-a), 0 }
+    camera.rotation = { math.deg(math.atan((height - 30) / radius)), math.deg(a), 0 }
 end
 
 function Showcase:update(dt)

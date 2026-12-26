@@ -1,4 +1,3 @@
-
 -- The XBot faces the camera and both hands follow a ball that floats in front of its chest. The
 -- elbows bend toward hint markers beside and behind the body. Four InverseKinematics3D nodes do
 -- the work: two arms (switchable between TwoBone, CCD, FABRIK and Jacobian), the head (LookAt)
@@ -59,7 +58,7 @@ function Lab.new(scene)
     }
     local outward = right[1] > left[1] and 1 or -1
     scene.camera.position = { 0, self.center[2] + 0.1 * reach, self.center[3] - 1.9 * reach }
-    scene.camera.rotation = { -3, 0, 0 }
+    scene.camera.rotation = { 3, 0, 0 }
 
     self.ball = world:create('Mesh3D', {
         name = 'IKBall',

@@ -1,10 +1,9 @@
-
 local Content = {}
 
 function Content.create(scene)
     local Saves = scene.package:require('scripts.data.saves')
     scene.camera.position = { 0, 3, -8 }
-    scene.camera.rotation = { -12, 0, 0 }
+    scene.camera.rotation = { 12, 0, 0 }
     local world3D = scene.root:find({ className = 'World3D' })
     local cube = world3D:create('Mesh3D', {
         name = 'Cube',

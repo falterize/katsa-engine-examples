@@ -168,7 +168,7 @@ end
 -- Where a new object goes: under the viewport point (vx, vy) when given, else the view centre.
 function Content:resetCamera()
     self.camera.position = { 9, 7, 9 }
-    self.camera.rotation = { -25, -135, 0 }
+    self.camera.rotation = { 25, 135, 0 }
 end
 
 function Content:placement(vx, vy)

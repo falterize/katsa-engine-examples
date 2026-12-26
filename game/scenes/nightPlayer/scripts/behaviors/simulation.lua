@@ -19,7 +19,7 @@ function Methods:update(dt)
         local camera = scene.camera
         local look = camera:getLookRotation()
         self.flashlight.rotation[1], self.flashlight.rotation[2], self.flashlight.rotation[3] =
-            -look[1], -look[2], 0
+            look[1], look[2], 0
         self.flashlight.nextUpdate = 0
     end
 end

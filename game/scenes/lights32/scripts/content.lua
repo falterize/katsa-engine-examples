@@ -6,7 +6,7 @@ Scene.__index = Scene
 
 function Scene.new(scene)
     scene.camera.position = { 0, 45, -120 }
-    scene.camera.rotation = { -12, 0, 0 }
+    scene.camera.rotation = { 12, 0, 0 }
     scene.camera.drawDistance = 900
     local world3D = scene.root:find({ className = 'World3D' })
     local settings = world3D.environment

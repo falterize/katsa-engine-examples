@@ -211,7 +211,7 @@ function Session.new(scene)
     self.camera = world3D:create('Camera3D', {
         name = 'ChaseCamera',
         position = { 0, 45, -75 },
-        rotation = { -30, 0, 0 },
+        rotation = { 30, 0, 0 },
         drawDistance = 400,
     })
     scene.root:find('World3D').currentCamera = self.camera
@@ -365,7 +365,8 @@ function Session:startClient(address, port, name, adminToken)
         if owned then
             self.walker = Walker.new(self.scene.root:find({ className = 'World3D' }), model)
         elseif self.scene.root:find({ className = 'World3D' }).physics then
-            self.walkerProxies[netId] = WalkerProxy.new(self.scene.root:find({ className = 'World3D' }), netId, model)
+            self.walkerProxies[netId] =
+                WalkerProxy.new(self.scene.root:find({ className = 'World3D' }), netId, model)
         end
     end
     client.onWalkerRemoved = function(netId)
@@ -690,9 +691,7 @@ function Session:updateVoice(dt)
         return
     end
     local input = self.scene.input
-    local held = not input.touchDevice
-        and input:playing()
-        and input.map:isDown('talk')
+    local held = not input.touchDevice and input:playing() and input.map:isDown('talk')
     if held and not self.micWarned and voice:getStatus() ~= 'ready' then
         self.micWarned = true -- once per session: the reason stays in the player list
         self.hud:flash('Voice chat: ' .. voice:getStatus())

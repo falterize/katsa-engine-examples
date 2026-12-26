@@ -9,7 +9,7 @@ function Demo.new(scene)
     local self = setmetatable({ scene = scene, preset = 'Dry', effects = {} }, Demo)
     scene.showStats = false
     scene.camera.position = { 0, 22, -75 }
-    scene.camera.rotation = { -5, 0, 0 }
+    scene.camera.rotation = { 5, 0, 0 }
     scene.camera.drawDistance = 500
     local world = scene.root:find({ className = 'World3D' })
     world.environment.fog.enabled = false

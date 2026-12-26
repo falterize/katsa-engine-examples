@@ -74,9 +74,8 @@ end
 
 -- Looks along the camera ray; called once per frame after the camera moved.
 function Interaction:update()
-    local pitch, yaw = math.rad(self.camera.rotation[1]), math.rad(self.camera.rotation[2])
-    local dx, dy, dz =
-        math.sin(yaw) * math.cos(pitch), math.sin(pitch), math.cos(yaw) * math.cos(pitch)
+    local look = self.camera:getWorldCFrame():lookVector()
+    local dx, dy, dz = look[1], look[2], look[3]
     local w = self.walker
     local hit = Raycast.cast(self.world, w.x, w.y + self.eye, w.z, dx, dy, dz, self.reach)
     self.target = hit

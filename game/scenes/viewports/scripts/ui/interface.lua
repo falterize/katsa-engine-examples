@@ -1,4 +1,3 @@
-
 -- Independent worlds share immutable resources, never lighting/camera/simulation state.
 
 local Interface = {}
@@ -23,14 +22,14 @@ function Interface.create(self)
         local camera = root:create('Camera3D', {
             name = 'PreviewCamera',
             position = { 0, 35, -110 },
-            rotation = { -9, 0, 0 },
+            rotation = { 9, 0, 0 },
             drawDistance = 700,
         })
         root.currentCamera = camera
         local second = root:create('Camera3D', {
             name = 'AlternateCamera',
             position = { 65, 45, -80 },
-            rotation = { -13, -35, 0 },
+            rotation = { 13, 35, 0 },
             drawDistance = 700,
         })
         local cube = root:create('Mesh3D', {

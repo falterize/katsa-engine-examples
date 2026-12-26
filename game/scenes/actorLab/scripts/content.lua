@@ -1,4 +1,3 @@
-
 -- The Actor node in practice. A cube spins on the main thread; two buttons run the same heavy job
 -- (count the primes below LIMIT, split into CHUNKS ranges):
 --   * "Main thread": the job runs inside one frame. The cube freezes and the longest frame shows it.
@@ -59,7 +58,7 @@ function Lab.new(scene)
         self.lastPong = ('worker %d answered %s'):format(worker, tostring(data.echo))
     end)
     scene.camera.position = { 0, 2, 9 }
-    scene.camera.rotation = { -8, 180, 0 }
+    scene.camera.rotation = { 8, 180, 0 }
     return self
 end
 

@@ -68,7 +68,7 @@ end
 
 function Player:rotateVisual()
     local direction = self.direction
-    local target = self.input.shiftlock and math.pi - self.cameraYaw
+    local target = self.input.shiftlock and math.pi + self.cameraYaw
         or (self:moving() and math.atan2(direction[1], -direction[3]))
     if target then
         -- The source uses a 0.2 turn blend per 60 Hz physics tick.
@@ -103,8 +103,9 @@ function Player:step(dt)
     local yaw = self.cameraYaw
     local x, z = self.input.x, self.input.z
     local length = math.max(1, math.sqrt(x * x + z * z))
-    self.direction[1] = (x * math.cos(yaw) + z * math.sin(yaw)) / length
-    self.direction[3] = (z * math.cos(yaw) - x * math.sin(yaw)) / length
+    -- The camera's right is (cos, sin) and its forward (-sin, cos) in X and Z.
+    self.direction[1] = (x * math.cos(yaw) - z * math.sin(yaw)) / length
+    self.direction[3] = (x * math.sin(yaw) + z * math.cos(yaw)) / length
     self.fsm:update(dt)
     local height = Math.approach(self.height, self.targetHeight, self.settings.heightSpeed * dt)
     if height ~= self.height then

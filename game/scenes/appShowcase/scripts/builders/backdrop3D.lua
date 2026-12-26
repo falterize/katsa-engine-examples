@@ -77,7 +77,7 @@ function Backdrop:update(dt)
     end
     local orbit = self.time * 0.15
     self.camera.position = { math.sin(orbit) * 4, 9, -20 + math.cos(orbit) * 2 }
-    self.camera.rotation = { -22, math.sin(orbit) * -10, 0 }
+    self.camera.rotation = { 22, math.sin(orbit) * 10, 0 }
 end
 
 function Backdrop:release() end

@@ -50,7 +50,7 @@ function Nodes.build(self, scene)
     self.alternate = world3D:create('Camera3D', {
         name = 'SideCamera',
         position = { -180, 80, 90 },
-        rotation = { -12, 90, 0 },
+        rotation = { 12, -90, 0 },
         layerGroup = 'Default',
         drawDistance = 1000,
     })

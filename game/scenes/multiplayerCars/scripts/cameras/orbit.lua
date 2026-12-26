@@ -1,7 +1,9 @@
 -- The StareShooter orbit camera, shared by the on-foot player and the car. The look, zoom and
 -- wall-avoidance maths are the source's (game/characters/orbit.lua); only these are added for a
 -- driving game: the view eases behind the car once the player stops dragging, and the field of
--- view widens smoothly with speed.
+-- view widens smoothly with speed. Yaw and pitch are the camera's rotation in degrees, as for every
+-- Node3D (a positive yaw turns left, a positive pitch looks down); a car's heading (forward = sin,
+-- cos) is the yaw -heading, as in shared/orientation.lua.
 local Orbit = {}
 Orbit.__index = Orbit
 
@@ -13,8 +15,8 @@ Orbit.settings = {
     fov = 75,
     walkDistance = 5.5,
     carDistance = 10,
-    walkPitch = -12,
-    carPitch = -14,
+    walkPitch = 12,
+    carPitch = 14,
     recenterDelay = 1.2, -- seconds without input before the car view swings behind
     recenterRate = 2.2,
     speedFov = 14, -- extra degrees of field of view at top speed
@@ -55,8 +57,8 @@ end
 
 -- dx/dy are pointer movements: moving right turns the view right, moving up looks up.
 function Orbit:look(x, y)
-    self.yaw = (self.yaw + x * self.settings.sensitivity) % 360
-    self.pitch = math.max(-90, math.min(90, self.pitch - y * self.settings.sensitivity))
+    self.yaw = (self.yaw - x * self.settings.sensitivity) % 360
+    self.pitch = math.max(-90, math.min(90, self.pitch + y * self.settings.sensitivity))
     self.idle = 0
 end
 
@@ -76,7 +78,7 @@ function Orbit:setMode(mode, heading)
     self.distance = mode == 'car' and s.carDistance or s.walkDistance
     self.pitch = mode == 'car' and s.carPitch or s.walkPitch
     if mode == 'car' and heading then
-        self.yaw = heading % 360
+        self.yaw = -heading % 360
     end
     self.idle = 0
     -- Glide from wherever the camera is now to the new view instead of cutting. A switch before
@@ -106,7 +108,7 @@ function Orbit:follow(dt, heading, speed)
     speed = math.abs(speed or 0)
     if heading and self.idle > s.recenterDelay and speed > 2 then
         local ease = 1 - math.exp(-dt * s.recenterRate)
-        self.yaw = (self.yaw + shortest(self.yaw, heading) * ease) % 360
+        self.yaw = (self.yaw + shortest(self.yaw, -heading) * ease) % 360
         self.pitch = self.pitch + (s.carPitch - self.pitch) * ease
     end
     local boost =
@@ -130,8 +132,9 @@ function Orbit:update(px, py, pz)
     end
     local camera = self.camera
     local pitch, yaw = math.rad(self.pitch), math.rad(self.yaw)
+    -- The camera's forward; the camera sits behind the pivot along it.
     local x, y, z =
-        math.sin(yaw) * math.cos(pitch), math.sin(pitch), math.cos(yaw) * math.cos(pitch)
+        -math.sin(yaw) * math.cos(pitch), -math.sin(pitch), math.cos(yaw) * math.cos(pitch)
     local offset = 0.5 - self.distance
     local start, finish = self.start, self.finish
     start[1], start[2], start[3] = px, py, pz

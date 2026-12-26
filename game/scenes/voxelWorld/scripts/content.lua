@@ -37,7 +37,7 @@ function Content.new(scene)
     camera.near, camera.far, camera.fov = 0.05, view * 2 + 64, settings.player.fov
     camera.drawDistance = view * 2 + 64
     camera.position = { 0, 80, 0 }
-    camera.rotation = { -15, 0, 0 }
+    camera.rotation = { 15, 0, 0 }
     self.interaction =
         Interaction.new(scene, self.voxels, self.walker, self.hotbar, camera, settings.player)
     scene.input = Input.new(scene, self)

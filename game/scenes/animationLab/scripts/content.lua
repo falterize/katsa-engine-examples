@@ -10,7 +10,7 @@ function Lab.new(scene)
     world3D.environment.shadows.enabled = false
     world3D.environment.debug.gizmos.enabled = false
     scene.camera.position = { 0, 40, -120 }
-    scene.camera.rotation = { -12, 0, 0 }
+    scene.camera.rotation = { 12, 0, 0 }
     scene:createPhysics3D({ unitsPerMeter = 20 })
     world3D.physics = scene.physics3D
     self.body = world3D:create(

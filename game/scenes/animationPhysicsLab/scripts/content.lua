@@ -14,7 +14,7 @@ function Lab.new(scene)
     self.track:stop(0)
     self.animator.debugEnabled = false
     scene.camera.position = { 0, 140, -230 }
-    scene.camera.rotation = { -15, 0, 0 }
+    scene.camera.rotation = { 15, 0, 0 }
     scene.camera.drawDistance = 1400
     self.tracks = {
         walk = self.animator:load('Demo Walk', { order = 0, weight = 0.5 }),

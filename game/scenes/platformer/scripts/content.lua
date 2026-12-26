@@ -90,7 +90,7 @@ function Lab.new(scene)
     local focus =
         world:create('Attachment3D', { name = 'CameraFocus', position = { 0, 10, 0 } }, self.body)
     scene.camera.position = { 0, 45, -110 }
-    scene.camera.rotation = { -10, 0, 0 }
+    scene.camera.rotation = { 10, 0, 0 }
     self.camera = require('source.engine.cameras.controller').new(scene.camera, {
         mode = 'ThirdPerson',
         target = focus,

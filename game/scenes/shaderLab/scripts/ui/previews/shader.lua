@@ -13,7 +13,7 @@ function Preview.create(scene, frame, name)
     environment.ambient = { 220, 230, 245 }
     require('scene.scripts.lighting.directional').create(world).enabled = true
     root.currentCamera =
-        root:create('Camera3D', { position = { 0, 28, -82 }, rotation = { -7, 0, 0 } })
+        root:create('Camera3D', { position = { 0, 28, -82 }, rotation = { 7, 0, 0 } })
     local cube = root:create('Mesh3D', {
         name = 'PatternCube',
         position = { 0, 12, 35 },

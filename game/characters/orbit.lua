@@ -1,5 +1,6 @@
 -- Orbit camera of the third-person character: yaw and pitch follow the mouse, the distance is the
--- zoom (0 is first person), and a ray keeps the camera out of walls.
+-- zoom (0 is first person), and a ray keeps the camera out of walls. Yaw and pitch are degrees in
+-- the rotation of every Node3D: a positive yaw turns left, a positive pitch looks down.
 local Orbit = {}
 Orbit.__index = Orbit
 
@@ -21,8 +22,8 @@ function Orbit.new(scene, player)
 end
 
 function Orbit:look(x, y)
-    self.yaw = (self.yaw + x * self.settings.sensitivity) % 360
-    self.pitch = math.max(-90, math.min(90, self.pitch - y * self.settings.sensitivity))
+    self.yaw = (self.yaw - x * self.settings.sensitivity) % 360
+    self.pitch = math.max(-90, math.min(90, self.pitch + y * self.settings.sensitivity))
     self.player.cameraYaw = math.rad(self.yaw)
 end
 
@@ -41,8 +42,9 @@ function Orbit:update()
     local matrix = player.body.node:getRenderWorldMatrix()
     local pivotY = matrix[8] + (player.height - player.settings.standingHeight) / 2 + 0.5
     local pitch, yaw = math.rad(self.pitch), math.rad(self.yaw)
+    -- The camera's forward; the camera sits behind the pivot along it.
     local x, y, z =
-        math.sin(yaw) * math.cos(pitch), math.sin(pitch), math.cos(yaw) * math.cos(pitch)
+        -math.sin(yaw) * math.cos(pitch), -math.sin(pitch), math.cos(yaw) * math.cos(pitch)
     local offset = 0.5 - self.distance
     local start, finish = self.start, self.finish
     start[1], start[2], start[3] = matrix[4], pivotY, matrix[12]

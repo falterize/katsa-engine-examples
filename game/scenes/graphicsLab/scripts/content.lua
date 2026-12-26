@@ -6,7 +6,7 @@ function Lab.new(scene)
     local w = scene.root:find({ className = 'World3D' })
     scene:createPhysics3D({ unitsPerMeter = 20, interpolate = true })
     scene.camera.position = { 0, 80, -165 }
-    scene.camera.rotation = { -12, 0, 0 }
+    scene.camera.rotation = { 12, 0, 0 }
     scene.camera.drawDistance = 1500
     local e = w.environment
     e.debug.gizmos.enabled = false

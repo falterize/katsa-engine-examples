@@ -140,7 +140,8 @@ end
 -- Turns toward the movement direction, or toward the camera while shift-locked. The 0.2 blend per
 -- 60 Hz tick is the source game's.
 function Walker:rotateVisual()
-    local target = self.input.shiftlock and self.cameraYaw
+    -- visualYaw is a heading (atan2 of x, z); the camera yaw turns the other way.
+    local target = self.input.shiftlock and -self.cameraYaw
         or (self:moving() and math.atan2(self.direction[1], self.direction[3]))
     if target then
         self.visualYaw = Math.angle(self.visualYaw, target, 0.2)
@@ -262,10 +263,10 @@ function Walker:step(dt)
                 self.velocity[1] - carry[1], self.velocity[3] - carry[3]
         end
         carry[1], carry[3] = 0, 0
-        -- Forward is the camera's facing, right is its screen-right (the engine is left-handed).
+        -- Forward is the camera's facing (-sin, cos), right its screen-right (cos, sin).
         local sin, cos = math.sin(self.cameraYaw), math.cos(self.cameraYaw)
         local f, r = self.input.forward, self.input.right
-        local x, z = sin * f + cos * r, cos * f - sin * r
+        local x, z = cos * r - sin * f, sin * r + cos * f
         local length = math.max(1, math.sqrt(x * x + z * z))
         self.direction[1], self.direction[3] = x / length, z / length
         if f == 0 and r == 0 then

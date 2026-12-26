@@ -88,8 +88,9 @@ function Character:step()
     local yaw = self.camera and math.rad(self.camera:getLookRotation()[2]) or 0
     local length = math.max(1, math.sqrt(self.moveX ^ 2 + self.moveZ ^ 2))
     local x, z = self.moveX / length, self.moveZ / length
-    local targetX = (x * math.cos(yaw) + z * math.sin(yaw)) * self.speed
-    local targetZ = (z * math.cos(yaw) - x * math.sin(yaw)) * self.speed
+    -- The camera's right is (cos, sin) and its forward (-sin, cos) in X and Z.
+    local targetX = (x * math.cos(yaw) - z * math.sin(yaw)) * self.speed
+    local targetZ = (x * math.sin(yaw) + z * math.cos(yaw)) * self.speed
     local acceleration = (self.grounded and self.acceleration or self.airAcceleration) * dt
     v[1], v[3] = approach(v[1], targetX, acceleration), approach(v[3], targetZ, acceleration)
     if self.jumpRemaining > 0 and self.sinceGrounded <= self.coyoteTime then

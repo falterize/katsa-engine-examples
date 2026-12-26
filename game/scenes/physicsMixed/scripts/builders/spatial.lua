@@ -1,4 +1,3 @@
-
 local Spatial = {}
 
 function Spatial.create(state)
@@ -10,7 +9,7 @@ function Spatial.create(state)
         backend = 'jolt',
     })
     scene.camera.position = { 0, 5, -14 }
-    scene.camera.rotation = { -12, 0, 0 }
+    scene.camera.rotation = { 12, 0, 0 }
     local function box(name, position, size, kind)
         local body = world3D:create('Body3D', {
             name = name,
@@ -31,8 +30,7 @@ function Spatial.create(state)
     for i = 1, 8 do
         box('Crate3D_' .. i, { i % 3 * 2 - 2, i * 1.8, 5 }, { 1.3, 1.3, 1.3 })
     end
-    local owner =
-        world3D:create('Body3D', { name = 'EditedHullBody3D', position = { 4, 6, 5 } })
+    local owner = world3D:create('Body3D', { name = 'EditedHullBody3D', position = { 4, 6, 5 } })
     local mesh = world3D:create('Mesh3D', {
         name = 'HullSource3D',
         size = { 2, 2, 2 },

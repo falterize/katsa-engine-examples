@@ -1,4 +1,3 @@
-
 -- Four ribbons on one stage:
 --   * a red ball on a circle with a Single mode Trail3D (one node, always facing the camera),
 --   * a blade swung through the air with a Dual mode trail between two plain nodes,
@@ -123,7 +122,7 @@ function Lab.new(scene)
     c.rotation = { 0, 0, 0 }
 
     scene.camera.position = { 0, 8, 17 }
-    scene.camera.rotation = { -20, 180, 0 }
+    scene.camera.rotation = { 20, 180, 0 }
     return self
 end
 

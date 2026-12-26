@@ -190,7 +190,7 @@ function Lab.new(scene)
         end
     end
     scene.camera.position = { 14, 64, 0 }
-    scene.camera.rotation = { -72, 0, 0 }
+    scene.camera.rotation = { 72, 0, 0 }
     return self
 end
 

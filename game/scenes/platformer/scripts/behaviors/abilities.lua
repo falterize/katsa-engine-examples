@@ -41,8 +41,9 @@ function Abilities:dash()
         x, z = 0, 1
     end
     local n = math.sqrt(x * x + z * z)
-    self.direction[1] = (x * math.cos(yaw) + z * math.sin(yaw)) / n
-    self.direction[2] = (z * math.cos(yaw) - x * math.sin(yaw)) / n
+    -- The camera's right is (cos, sin) and its forward (-sin, cos) in X and Z.
+    self.direction[1] = (x * math.cos(yaw) - z * math.sin(yaw)) / n
+    self.direction[2] = (x * math.sin(yaw) + z * math.cos(yaw)) / n
     self.dashTime = 0.2
     self.dashCooldown = 0.8
     self.lab.burst:emit(32)

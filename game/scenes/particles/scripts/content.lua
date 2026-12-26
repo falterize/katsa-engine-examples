@@ -124,7 +124,7 @@ function Lab.new(scene)
         { name = 'FloorBody', bodyType = 'Static', position = { 0, -5, 70 } }
     )
     world3D:create('Collider3D', { shape = 'Box', size = { 500, 10, 400 } }, floor)
-    scene.camera.position, scene.camera.rotation = { 0, 95, -145 }, { -12, 0, 0 }
+    scene.camera.position, scene.camera.rotation = { 0, 95, -145 }, { 12, 0, 0 }
     scene.camera.drawDistance = 1200
     for i, name in ipairs(names) do
         local support = world3D:create(

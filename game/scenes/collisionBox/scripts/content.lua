@@ -12,7 +12,7 @@ function Demo.new(scene)
     scene.showStats = false
     scene:createPhysics3D({ unitsPerMeter = 20 })
     scene.camera.position = { 0, 100, -200 }
-    scene.camera.rotation = { -18, 0, 0 }
+    scene.camera.rotation = { 18, 0, 0 }
     scene.camera.drawDistance = 1000
     local world3D = scene.root:find({ className = 'World3D' })
     world3D.environment.fog.enabled = false

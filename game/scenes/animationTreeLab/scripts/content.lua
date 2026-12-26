@@ -1,4 +1,3 @@
-
 -- One AnimationTree on the shooter character. Its graph is a set of AnimationGraphNode nodes
 -- (`game/characters/heroTree.lua`); the buttons only set parameters, the graph decides weights, fades and
 -- transitions. The same graph as a plain table is shown in docs/guides/animation/animationTree.md.
@@ -42,7 +41,7 @@ function Lab.new(scene, context)
     self.tree:set('grounded', true)
     world.environment.sky.enabled = true
     scene.camera.position = { 0, 1.3, -4 }
-    scene.camera.rotation = { -4, 0, 0 }
+    scene.camera.rotation = { 4, 0, 0 }
     return self
 end
 

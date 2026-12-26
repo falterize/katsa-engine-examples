@@ -16,7 +16,7 @@ function Demo.new(scene)
     world3D.physics = scene.physics3D
     scene.physics3D:setInterpolation(true)
     scene.camera.position = { 0, 65, -160 }
-    scene.camera.rotation = { -12, 0, 0 }
+    scene.camera.rotation = { 12, 0, 0 }
     scene.camera.drawDistance = 1000
     world3D.environment.fog.enabled = false
     world3D.environment.debug.gizmos.enabled = false

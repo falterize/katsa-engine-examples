@@ -90,9 +90,10 @@ function Walker:update(dt)
     local s = self.settings
     dt = math.min(dt, 0.05)
     local sin, cos = math.sin(math.rad(self.yaw)), math.cos(math.rad(self.yaw))
-    -- Camera yaw: forward is (sin, cos) on the ground plane, right is (cos, -sin).
-    local dirX = sin * self.forward + cos * self.strafe
-    local dirZ = cos * self.forward - sin * self.strafe
+    -- Camera yaw (a positive yaw turns left): forward is (-sin, cos) on the ground plane, right is
+    -- (cos, sin).
+    local dirX = cos * self.strafe - sin * self.forward
+    local dirZ = sin * self.strafe + cos * self.forward
     local length = math.sqrt(dirX * dirX + dirZ * dirZ)
     if length > 1 then
         dirX, dirZ = dirX / length, dirZ / length
