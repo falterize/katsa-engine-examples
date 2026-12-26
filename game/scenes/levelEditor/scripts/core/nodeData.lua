@@ -20,21 +20,12 @@ local SKIPPED = {
 local Shapes = require('../builders.shapes')
 local UiText = require('./uiText')
 
--- A root name for a model about to be built: parts are named '<root>.<part>', so no registered
--- name may already start with it.
-function NodeData.modelName(world, base)
-    local stem = Clone.uniqueName(world, base or 'Model')
+-- A free root name for a model placed under `parent` ('player', 'player_2', ...), so each placed
+-- copy can be told apart in the tree and in saved levels.
+function NodeData.modelName(parent, base)
+    local stem = base or 'Model'
     local name, index = stem, 1
-    local function taken(candidate)
-        local prefix = candidate .. '.'
-        for key in pairs(world.byName) do
-            if type(key) == 'string' and key:sub(1, #prefix) == prefix then
-                return true
-            end
-        end
-        return false
-    end
-    while taken(name) do
+    while parent:find(name) do
         index = index + 1
         name = stem .. '_' .. index
     end
@@ -100,10 +91,8 @@ function NodeData.build(world, data, parent)
     properties.name = data.name
     local node
     if data.model then
-        -- A unique root name keeps the part names ('<root>.<part>') unique across copies.
-        local root = world:loadModel(data.model, { name = NodeData.modelName(world, data.name) })
+        local root = world:loadModel(data.model, { name = data.name })
         root:setParent(parent)
-        root.name = data.name
         for key, value in pairs(properties) do
             if key ~= 'parent' then
                 root[key] = value
