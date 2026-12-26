@@ -80,7 +80,7 @@ function PauseMenu:build()
         backgroundTransparency = 0.4,
         zIndex = 400,
         visible = false,
-    }, ui.overlays or ui.content)
+    }, require('game.runtime.overlays').layer(scene))
     local panel = ui:create('Frame', {
         position = { 0.5, 0, 0.5, 0 },
         size = { 0, 360, 0, 200 },

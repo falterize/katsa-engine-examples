@@ -3,7 +3,7 @@
 -- engine and the scenes keep working because they only reach modules through `scene:module(name)`
 -- and the hooks.
 return {
-    'source.engine.scenes.runtime.overlays',
+    'game.runtime.overlays',
     'game.runtime.touchControls',
     'game.runtime.freeCamera',
     'game.runtime.characterSync',
