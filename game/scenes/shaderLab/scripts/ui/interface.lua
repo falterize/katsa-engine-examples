@@ -44,37 +44,38 @@ function Interface.create(self)
             0,
         },
     }, self.views)
-    self.tv = ui:create('Shader2D', {
-        name = 'CRT',
+    -- The processed view: both effects act on this frame, so they process the viewport inside it.
+    self.processed = ui:create('Frame', {
+        name = 'Processed',
         position = { 0.5, 6, 0, 64 },
         size = { 0.5, -6, 1, -96 },
+        backgroundTransparency = 1,
+    }, self.views)
+    self.viewport = ui:create(
+        'ViewportFrame',
+        { name = 'ProcessedViewport', size = { 1, 0, 1, 0 }, canvasSize = { 1, 0, 1, 0 } },
+        self.processed
+    )
+    self.tv = ui:create('Shader2D', {
+        name = 'CRT',
         zIndex = 10,
         shaderLayer = 'Static',
         shaderPath = 'scene://shaders/tvStatic.glsl',
-        backgroundTransparency = 1,
         uniforms = {
             noiseStrength = self.noise,
             scanlineStrength = self.scanlines,
             distortion = self.distortion,
         },
-    }, self.views)
-    self.viewport = ui:create(
-        'ViewportFrame',
-        { name = 'ProcessedViewport', size = { 1, 0, 1, 0 }, canvasSize = { 1, 0, 1, 0 } },
-        self.tv
-    )
+    }, self.processed)
     self.pixel = ui:create('Shader2D', {
         name = 'Pixel',
-        position = { 0.5, 6, 0, 64 },
-        size = { 0.5, -6, 1, -96 },
         zIndex = 11,
         shaderLayer = 'Pixel',
         shaderPath = 'scene://shaders/pixelScreen.glsl',
-        backgroundTransparency = 1,
         uniforms = {
             pixelSize = self.pixelSize,
         },
-    }, self.views)
+    }, self.processed)
     self.original = Preview.create(scene, self.clean, 'OriginalWorld')
     self.preview, self.cube = Preview.create(scene, self.viewport, 'ProcessedWorld')
     self.previewCube = self.cube
@@ -178,7 +179,8 @@ function Interface.create(self)
         y = y + 40
         return node
     end
-    ui:create('Label', 
+    ui:create(
+        'Label',
         { size = { 1, 0, 0, 26 }, text = '2D screen effects', fontSize = 15, align = 'Left' },
         self.controls
     )
@@ -267,15 +269,10 @@ function Interface.create(self)
     end)
     self:sync()
     -- With ImGui the control list is a window and the comparison takes the whole card.
-    ControlPanels.adopt(
-        scene,
-        'Shader controls',
-        self.controls,
-        function()
-            self.views.position = { 0, 8, 0, 8 }
-            self.views.size = { 1, -16, 1, -16 }
-        end
-    )
+    ControlPanels.adopt(scene, 'Shader controls', self.controls, function()
+        self.views.position = { 0, 8, 0, 8 }
+        self.views.size = { 1, -16, 1, -16 }
+    end)
 end
 
 return Interface

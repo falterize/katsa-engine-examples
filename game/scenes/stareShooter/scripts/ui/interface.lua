@@ -65,14 +65,12 @@ function Interface.create(state)
     end
     state.retro = ui:create('Shader2D', {
         name = 'RetroScreen',
-        size = { 1, 0, 1, 0 },
         shaderPath = 'scene://shaders/retro.glsl',
         shaderLayer = 'Screen',
         enabled = scene.settings.retro.enabled,
-        backgroundTransparency = 1,
         zIndex = 1,
         uniforms = {},
-    }, ui.content)
+    }, ui)
     -- Off by default; F7 or the Workspace switches it on. Its own layer keeps it independent of the
     -- retro filter, so both can run together.
     if not scene.root:find({ className = 'World3D' }).shaderLayers.priorities.Datamosh then
@@ -80,30 +78,25 @@ function Interface.create(state)
     end
     state.datamosh = ui:create('Shader2D', {
         name = 'Datamosh',
-        size = { 1, 0, 1, 0 },
         shaderPath = 'scene://shaders/datamosh.glsl',
         shaderLayer = 'Datamosh',
         enabled = scene.settings.datamosh.enabled,
-        backgroundTransparency = 1,
         zIndex = 1,
-        animated = true,
         uniforms = {},
-    }, ui.content)
+    }, ui)
     -- The character's outline: the shader sees only the layer group Outlined (viewLayers).
     if not scene.root:find({ className = 'World3D' }).shaderLayers.priorities.Outline then
         scene.root:find({ className = 'World3D' }).shaderLayers:add('Outline')
     end
     state.outline = ui:create('Shader2D', {
         name = 'CharacterOutline',
-        size = { 1, 0, 1, 0 },
         shaderPath = 'scene://shaders/outline.glsl',
         shaderLayer = 'Outline',
         viewLayers = 'Outlined',
         enabled = scene.settings.outline.enabled,
-        backgroundTransparency = 1,
         zIndex = 1,
         uniforms = {},
-    }, ui.content)
+    }, ui)
     Interface.lodPanel(state, ui)
     if scene.settings.presentation.menuButton ~= false then
         scene.input.menuButton = cornerButton(ui, 'EngineMenuToggle', 'Engine menu', 16, function()
@@ -120,8 +113,8 @@ function Interface.create(state)
         position = { 0, 324, 0, 323 },
         size = { 0, 644, 0, 644 },
         anchorPoint = { 0.5, 0.5 },
-        backgroundTransparency = 1,
         image = 'scene://textures/hud.png',
+        backgroundTransparency = 1,
         zIndex = 2,
     }, ui.content)
 end

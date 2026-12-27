@@ -29,7 +29,7 @@ end
 function Lab:sync()
     self.pixel.enabled = self.preset == 'Pixel' or self.preset == 'Both'
     -- Transparency bypasses only the CRT effect without pausing its viewport descendants.
-    self.tv.shaderTransparency = (self.preset == 'CRT' or self.preset == 'Both') and 0 or 1
+    self.tv.transparency = (self.preset == 'CRT' or self.preset == 'Both') and 0 or 1
     self.pixel.uniforms.pixelSize = self.pixelSize
     self.tv.uniforms.noiseStrength = self.noise
     self.tv.uniforms.scanlineStrength = self.scanlines

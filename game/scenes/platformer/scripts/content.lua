@@ -126,17 +126,15 @@ function Lab.new(scene)
     if not world3D.shaderLayers.priorities.Screen then
         world3D.shaderLayers:add('Screen')
     end
+    -- On the World2D: the whole screen, the 3D render included (the layer Screen reaches it).
     self.blur = scene.root:find('World3D/World2D'):create('Shader2D', {
         name = 'SpeedBlur',
-        position = { 0, 0, 0, 0 },
-        size = { 1, 0, 1, 0 },
         zIndex = -100,
-        backgroundTransparency = 1,
-        shaderTransparency = 1,
+        transparency = 1,
         shaderPath = 'scene://shaders/speedBlur.glsl',
         shaderLayer = 'Screen',
         uniforms = { strength = 0 },
-    }, scene.root:find('World3D/World2D').content)
+    }, scene.root:find('World3D/World2D'))
     return self
 end
 
@@ -188,7 +186,7 @@ function Lab:update(dt)
         or self.abilities.slideTime > 0 and 45
         or 0
     self.blur.uniforms.strength = math.min(0.06, math.max(0, (speed - 85) / 2400))
-    self.blur.shaderTransparency = speed > 85 and 0 or 1
+    self.blur.transparency = speed > 85 and 0 or 1
     local p = self.body.position
     for i, pickup in ipairs(self.pickups) do
         if not pickup.collected then
