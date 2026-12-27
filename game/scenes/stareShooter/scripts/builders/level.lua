@@ -43,7 +43,6 @@ function Level.create(scene)
         name = 'WorldBoundary',
         bodyType = 'Static',
         position = { 0, -1, 0 },
-        size = { 20000, 2, 20000 },
         -- The floor grips: with 0 the combined friction of any body on it is 0 and a ragdoll
         -- slides until its damping stops it (the character controller sets its own velocity).
         friction = 0.8,
@@ -65,7 +64,7 @@ function Level.create(scene)
     })
     world:create('DirectionalLight3D', {
         name = 'Sun',
-        direction = { 0.5, -0.75, -0.43301266 },
+        rotation = { 48.59, -130.89, 0 }, -- the sun shines along (0.5, -0.75, -0.43)
         color = { 255, 255, 255 },
         brightness = 0.9,
         castShadow = true,

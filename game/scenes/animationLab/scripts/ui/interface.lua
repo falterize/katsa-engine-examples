@@ -29,8 +29,8 @@ function Interface.create(self)
                 text = text,
                 fontSize = 13,
                 backgroundColor = Theme.button,
-                radius = Theme.corner,
             }, list)
+            ui:create('UICorner', { radius = { 0, Theme.corner } }, node)
             if callback then
                 node.press:connect(callback)
             end
@@ -61,7 +61,8 @@ function Interface.create(self)
         local root = self.scene.root:find('World3D')
         root.timeScale = root.timeScale == 1 and 0.25 or root.timeScale == 0.25 and 0 or 1
     end)
-    self.fade = ui:create('Frame', 
+    self.fade = ui:create(
+        'Frame',
         { position = { 0, 0, 0, y }, size = { 1, 0, 0, 66 }, backgroundColor = { 0.15, 0.35, 0.5 } },
         list
     )

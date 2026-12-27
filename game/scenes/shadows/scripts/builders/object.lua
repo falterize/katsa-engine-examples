@@ -26,7 +26,6 @@ function Object.create(scene, name, position, size, properties, bodySettings)
     local body = {
         name = name,
         position = position,
-        size = size,
         bodyType = bodySettings.type or 'Dynamic',
     }
     for _, key in ipairs(BODY_KEYS) do

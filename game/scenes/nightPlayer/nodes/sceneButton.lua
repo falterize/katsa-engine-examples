@@ -1,4 +1,9 @@
-local SceneButton = { base = 'Body3D' }
+local SceneButton = {
+    base = 'Body3D',
+    properties = {
+        size = { type = 'vector3', hint = 'Size of the button box (collider and mesh).' },
+    },
+}
 
 function SceneButton.initialize(self)
     self.bodyType = 'Static'

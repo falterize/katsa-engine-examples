@@ -70,7 +70,7 @@ function ArenaView.build(scene)
     Statics.build(world, createVisual)
     world:create('DirectionalLight3D', {
         name = 'Sun',
-        direction = { 0.5, -0.75, -0.43301266 },
+        rotation = { 48.59, -130.89, 0 }, -- the sun shines along (0.5, -0.75, -0.43)
         color = { 255, 255, 255 },
         brightness = 0.9,
         castShadow = true,

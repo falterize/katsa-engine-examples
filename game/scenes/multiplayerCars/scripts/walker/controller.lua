@@ -38,7 +38,6 @@ function Walker.new(world, model, settings)
     local body = world:create('Body3D', {
         name = 'Walker' .. tostring(model.playerId),
         position = { model.x, model.y + settings.standingHeight / 2, model.z },
-        size = { settings.radius * 2, settings.standingHeight, settings.radius * 2 },
         mass = settings.mass,
         rotationFactor = { 0, 0, 0 },
         gravityScale = 0, -- gravity is integrated by the states so jumps are tuned directly

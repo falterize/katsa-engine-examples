@@ -38,17 +38,16 @@ function Solids:add(mesh)
     local moving = mesh:getAttribute('Moving') == true
     self.count = self.count + 1
     local p, size = worldPosition(mesh), mesh.size
-    self.proxies[mesh] = {
-        moving = moving,
-        body = self.scene.root:find({ className = 'World3D' }):create('Body3D', {
-            name = 'SolidProxy' .. self.count,
-            bodyType = moving and 'Kinematic' or 'Static',
-            position = p,
-            size = { size[1], size[2], size[3] },
-            friction = 0.8,
-            restitution = 0,
-        }),
-    }
+    local world = self.scene.root:find({ className = 'World3D' })
+    local body = world:create('Body3D', {
+        name = 'SolidProxy' .. self.count,
+        bodyType = moving and 'Kinematic' or 'Static',
+        position = p,
+        friction = 0.8,
+        restitution = 0,
+    })
+    world:create('Collider3D', { shape = 'Box', size = { size[1], size[2], size[3] } }, body)
+    self.proxies[mesh] = { moving = moving, body = body }
 end
 
 function Solids:scan()

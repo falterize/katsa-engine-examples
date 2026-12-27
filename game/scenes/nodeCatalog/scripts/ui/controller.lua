@@ -13,7 +13,8 @@ function Scene:load()
     local scene = self.scene
     self.settings = self.package.settings
     self.resources = scene.resources
-    self.root, self.world, self._ui, self.input = scene.root, scene.root:find({ className = 'World3D' }), scene._ui, scene.input
+    self.root, self.world, self._ui, self.input =
+        scene.root, scene.root:find({ className = 'World3D' }), scene._ui, scene.input
     scene:onResize(function(width, height)
         self:resize(width, height)
     end)
@@ -51,11 +52,11 @@ function Scene:load()
         fontSize = 16,
         backgroundColor = { 0.08, 0.16, 0.24 },
         backgroundTransparency = 0,
-        onTextChanged = function(_, text)
-            self.query = text:lower()
-            self:refill()
-        end,
     }, self.panel)
+    self.search.textChanged:connect(function(_, text)
+        self.query = text:lower()
+        self:refill()
+    end)
     self.tabButtons = {}
     local tabs = Samples.TABS
     for i, name in ipairs(tabs) do
@@ -77,7 +78,8 @@ function Scene:load()
         textScaled = true,
         maxTextSize = 14,
     }, self.panel)
-    self.list = self._ui:create('ScrollFrame', 
+    self.list = self._ui:create(
+        'ScrollFrame',
         { position = { 0, 16, 0, 216 }, size = { 1, -32, 1, -232 }, canvasSize = { 0, 0, 0, 0 } },
         self.panel
     )
@@ -109,7 +111,11 @@ function Scene:refill()
                     align = 'Left',
                 }, self.list)
                 node.press:connect(function()
-                    self.manager:switch(require('game.runtime.application').new, entry.zone, entry.name)
+                    self.manager:switch(
+                        require('game.runtime.application').new,
+                        entry.zone,
+                        entry.name
+                    )
                 end)
             end
         end

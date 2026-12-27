@@ -1,4 +1,3 @@
-
 local Interface = {}
 
 function Interface.create(self)
@@ -27,8 +26,8 @@ function Interface.create(self)
             text = 'Particle shadows ON / OFF',
             textScaled = true,
             maxTextSize = 14,
-            radius = Theme.corner,
         }, panel)
+        ui:create('UICorner', { radius = { 0, Theme.corner } }, node)
         node.press:connect(function()
             self.emitter.castShadow = not self.emitter.castShadow
             self.emitter.receiveShadow = self.emitter.castShadow
@@ -43,8 +42,8 @@ function Interface.create(self)
             text = 'Full quality / mobile preview',
             textScaled = true,
             maxTextSize = 14,
-            radius = Theme.corner,
         }, panel)
+        ui:create('UICorner', { radius = { 0, Theme.corner } }, node)
         node.press:connect(function()
             local r = scene.root:find({ className = 'World3D' }).environment.render
             r.renderDensity = r.renderDensity == 3 and 1 or 3
@@ -94,8 +93,8 @@ function Interface.create(self)
                 text = effect[1] .. ' ON / OFF',
                 textScaled = true,
                 maxTextSize = 14,
-                radius = Theme.corner,
             }, panel)
+            ui:create('UICorner', { radius = { 0, Theme.corner } }, node)
             node.press:connect(function()
                 local section = effect[2](scene.root:find({ className = 'World3D' }).environment)
                 local key = effect[3] or 'enabled'
@@ -111,8 +110,8 @@ function Interface.create(self)
             text = 'FXAA ON / OFF',
             textScaled = true,
             maxTextSize = 14,
-            radius = Theme.corner,
         }, panel)
+        ui:create('UICorner', { radius = { 0, Theme.corner } }, node)
         node.press:connect(function()
             local r = scene.root:find({ className = 'World3D' }).environment.render
             r.screenSpaceAA = r.screenSpaceAA == 'FXAA' and 'Disabled' or 'FXAA'

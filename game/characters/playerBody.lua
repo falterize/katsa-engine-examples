@@ -10,7 +10,6 @@ function Builder.create(scene)
     local body = world3D:create('Body3D', {
         name = 'Player',
         position = { 0, 1, 0 },
-        size = { 1, 2, 1 },
         rotationFactor = { 0, 0, 0 },
         gravityScale = 0,
         autoSleep = false,

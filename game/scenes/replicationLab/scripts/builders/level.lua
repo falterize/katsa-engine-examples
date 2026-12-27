@@ -45,7 +45,6 @@ function Level.create(scene)
         name = 'WorldBoundary',
         bodyType = 'Static',
         position = { 0, -1, 0 },
-        size = { 2000, 2, 2000 },
         friction = 0,
         restitution = 0,
     })
@@ -56,7 +55,7 @@ function Level.create(scene)
     )
     world:create('DirectionalLight3D', {
         name = 'Sun',
-        direction = { 0.5, -0.75, -0.43301266 },
+        rotation = { 48.59, -130.89, 0 }, -- the sun shines along (0.5, -0.75, -0.43)
         color = { 255, 238, 214 },
         brightness = 1.05,
         castShadow = true,

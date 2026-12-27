@@ -28,8 +28,8 @@ function Interface.create(self)
                 fontSize = 12,
                 text = text,
                 backgroundColor = Theme.button,
-                radius = Theme.corner,
             }, body)
+            ui:create('UICorner', { radius = { 0, Theme.corner } }, node)
             if callback then
                 node.press:connect(callback)
             end

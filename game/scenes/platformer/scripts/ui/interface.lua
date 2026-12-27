@@ -28,9 +28,9 @@ function Interface.create(lab)
                 maxTextSize = 16,
                 text = action,
                 backgroundColor = Theme.accent,
-                radius = Theme.corner,
                 zIndex = 20,
             }, ui.content)
+            ui:create('UICorner', { radius = { 0, Theme.corner } }, node)
             node.press:connect(function()
                 scene.input:trigger(action)
             end)
@@ -64,8 +64,8 @@ function Interface.create(lab)
             fontSize = 13,
             text = 'Blend stone / bricks',
             backgroundColor = Theme.button,
-            radius = Theme.corner,
         }, panel)
+        ui:create('UICorner', { radius = { 0, Theme.corner } }, node)
         node.press:connect(function()
             lab.materialProgress = 1 - lab.materialProgress
             local Tween = require('source.engine.animation.values.tween')
@@ -94,8 +94,8 @@ function Interface.create(lab)
             fontSize = 13,
             text = 'Shadows Standard / Realistic',
             backgroundColor = Theme.button,
-            radius = Theme.corner,
         }, panel)
+        ui:create('UICorner', { radius = { 0, Theme.corner } }, node)
         node.press:connect(function()
             local s = scene.root:find({ className = 'World3D' }).environment.shadows
             s.mode = s.mode == 'Standard' and 'Realistic' or 'Standard'
@@ -108,8 +108,8 @@ function Interface.create(lab)
             fontSize = 13,
             text = 'Respawn checkpoint',
             backgroundColor = Theme.button,
-            radius = Theme.corner,
         }, panel)
+        ui:create('UICorner', { radius = { 0, Theme.corner } }, node)
         node.press:connect(function()
             lab:respawn()
         end)

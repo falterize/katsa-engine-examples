@@ -24,8 +24,8 @@ function Interface.create(self)
                 text = text,
                 textScaled = true,
                 maxTextSize = 14,
-                radius = Theme.corner,
             }, panel)
+            ui:create('UICorner', { radius = { 0, Theme.corner } }, node)
             if fn then
                 node.press:connect(fn)
             end

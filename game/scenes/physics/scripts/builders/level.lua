@@ -72,7 +72,6 @@ function PhysicsExample.build(self, scene)
     self.independentBody = world:create('Body3D', {
         name = 'IndependentBall',
         position = { 0, 75, 0 },
-        size = { 16, 16, 16 },
         restitution = 0.4,
     }, pivot)
     self.independentCollider = world:create(
@@ -90,7 +89,6 @@ function PhysicsExample.build(self, scene)
         name = 'TriggerVolume',
         bodyType = 'Static',
         position = { -130, 30, 80 },
-        size = { 44, 14, 44 },
     })
     world:create(
         'Collider3D',

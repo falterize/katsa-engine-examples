@@ -14,7 +14,6 @@ function Spatial.create(state)
         local body = world3D:create('Body3D', {
             name = name,
             position = position,
-            size = size,
             bodyType = kind or 'Dynamic',
         })
         body:create('Collider3D', { shape = 'Box', size = size })

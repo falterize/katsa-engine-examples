@@ -21,7 +21,7 @@ function Scene.new(scene)
         scene.root:find({ className = 'World3D' }):create(a[3], {
             name = a[1],
             position = { unpack(a[2]) },
-            rotation = { unpack(a[4]) },
+            rotation = a[3] ~= 'PointLight3D' and { unpack(a[4]) } or nil,
             color = { unpack(a[5]) },
             brightness = a[6],
             range = a[7],

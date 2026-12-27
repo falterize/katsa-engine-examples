@@ -27,8 +27,8 @@ function Interface.create(self)
         text = 'Occlusion ON',
         textScaled = true,
         maxTextSize = 14,
-        radius = Theme.corner,
     }, panel)
+    ui:create('UICorner', { radius = { 0, Theme.corner } }, self.toggle)
     self.toggle.press:connect(function()
         local render = scene.root:find({ className = 'World3D' }).environment.render
         render.occlusionCulling = not render.occlusionCulling
@@ -41,8 +41,8 @@ function Interface.create(self)
             text = 'Wall motion ON / OFF',
             textScaled = true,
             maxTextSize = 14,
-            radius = Theme.corner,
         }, panel)
+        ui:create('UICorner', { radius = { 0, Theme.corner } }, node)
         node.press:connect(function()
             self.moving = not self.moving
         end)
@@ -54,8 +54,8 @@ function Interface.create(self)
             text = 'Partial mesh ON / OFF',
             textScaled = true,
             maxTextSize = 14,
-            radius = Theme.corner,
         }, panel)
+        ui:create('UICorner', { radius = { 0, Theme.corner } }, node)
         node.press:connect(function()
             self.partialPanel.visible = not self.partialPanel.visible
             self.wall.size[1] = self.partialPanel.visible and 80 or 240

@@ -86,7 +86,7 @@ function NightPlayer.build(self, scene)
         color = { 230, 240, 255 },
         forceUpdate = true,
         castShadow = true,
-        shadowLayers = 1, -- Exclude the capsule containing the head emitter.
+        shadowGroup = 'SceneCamera', -- the player capsule around the lamp casts no shadow in it
     })
     self.flashlight.parent = self.head
     self.trampoline = world3D:create('BouncePad', {

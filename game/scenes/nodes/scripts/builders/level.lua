@@ -16,13 +16,12 @@ function Nodes.build(self, scene)
     self.socket = self.satellite:attachment({ name = 'LabelSocket', position = { 0, 20, 0 } })
     local board = scene.root:find({ className = 'World3D' }):create('BillboardUI', {
         name = 'NestedAttachment',
-        attachment = self.socket,
         position = { 0, 0, 0 },
         size = { 0, 320, 0, 80 },
         canvasSize = { 0, 320, 0, 80 },
         sizeMode = 'Screen',
         onTop = true,
-    })
+    }, self.socket)
     board.ui:create('Label', {
         position = { 0, 0, 0, 0 },
         size = { 0, 320, 0, 80 },

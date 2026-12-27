@@ -74,7 +74,6 @@ function PhysicsCar.new(world, model, netId, options)
         name = 'Body',
         inheritScale = false, -- scaling the Car node in the Explorer scales the model, never the hull
         bodyType = 'Dynamic', -- a custom mass needs a dynamic body; follow mode switches below
-        size = { t.size[1], t.size[2], t.size[3] },
         mass = t.mass,
         friction = 0.15,
         restitution = 0.1,

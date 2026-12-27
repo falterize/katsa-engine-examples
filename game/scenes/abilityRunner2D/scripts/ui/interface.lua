@@ -77,9 +77,9 @@ function Interface.create(state)
                 size = { 0, 112, 0, 44 },
                 text = action,
                 backgroundColor = Theme.accent,
-                radius = Theme.corner,
                 zIndex = 20,
             }, ui.content)
+            ui:create('UICorner', { radius = { 0, Theme.corner } }, node)
             node.press:connect(function()
                 state.controller:request(action:lower())
             end)
@@ -98,9 +98,9 @@ function Interface.create(state)
                 size = { 0, 88, 0, 54 },
                 text = direction,
                 backgroundColor = Theme.button,
-                radius = Theme.corner,
                 zIndex = 20,
             }, ui.content)
+            ui:create('UICorner', { radius = { 0, Theme.corner } }, node)
             node.press:connect(function(_, _, _, id)
                 held[id or 'mouse'] = true
             end)

@@ -17,7 +17,8 @@ function Menu:load()
     local scene = self.scene
     self.settings = self.package.settings
     self.resources = scene.resources
-    self.root, self.world, self._ui, self.input = scene.root, scene.root:find({ className = 'World3D' }), scene._ui, scene.input
+    self.root, self.world, self._ui, self.input =
+        scene.root, scene.root:find({ className = 'World3D' }), scene._ui, scene.input
     self._ui.content.name = 'Menu'
     scene:onResize(function(width, height)
         self:resize(width, height)
@@ -83,8 +84,8 @@ function Menu:load()
         text = 'Tags ▾',
         textScaled = true,
         maxTextSize = 16,
-        radius = 8,
     }, panel)
+    self._ui:create('UICorner', { radius = { 0, 8 } }, tagButton)
     self.tagButton = tagButton
     local list = self._ui:create('ScrollFrame', {
         name = 'LevelList',
@@ -112,8 +113,8 @@ function Menu:load()
                     size = { 1, -16, 0, ROW - 8 },
                     text = '',
                     backgroundColor = { 0.075, 0.15, 0.23 },
-                    radius = 8,
                 }, list)
+                self._ui:create('UICorner', { radius = { 0, 8 } }, button)
                 button.press:connect(function()
                     self:choose(entry.title, entry.id)
                 end)
@@ -149,9 +150,9 @@ function Menu:load()
     end
     self.rebuildList = rebuild
     rebuild()
-    searchBox.onTextChanged = function()
+    searchBox.textChanged:connect(function()
         rebuild()
-    end
+    end)
 
     local chooser = self._ui:create('ScrollFrame', {
         name = 'Tags',

@@ -14,7 +14,6 @@ function Proxy.new(world, netId, model)
         name = 'WalkerProxy' .. netId,
         bodyType = 'Kinematic',
         position = { model.x, model.y + settings.standingHeight / 2, model.z },
-        size = { settings.radius * 2, settings.standingHeight, settings.radius * 2 },
         friction = 0,
         restitution = 0,
     })

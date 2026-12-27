@@ -1,4 +1,3 @@
-
 -- The walled arena: floor, four walls and three low curbs that agents can only jump over (a curb
 -- is higher than the walkable step but lower than the jump height).
 local Arena = {}
@@ -18,9 +17,9 @@ function Arena.box(world, name, center, size, color, rotation)
         name = name,
         bodyType = 'Static',
         position = center,
-        size = size,
         rotation = rotation,
     })
+    world:create('Collider3D', { name = name .. 'Collider', shape = 'Box', size = size }, body)
     world:create('Mesh3D', { name = name .. 'Visual', size = size, color = color }, body)
     return body
 end
@@ -30,8 +29,12 @@ function Arena.build(world)
         name = 'Floor',
         bodyType = 'Static',
         position = { 0, -0.5, 0 },
-        size = { Arena.SIZE, 1, Arena.SIZE },
     })
+    world:create(
+        'Collider3D',
+        { name = 'FloorCollider', shape = 'Box', size = { Arena.SIZE, 1, Arena.SIZE } },
+        floor
+    )
     world:create('Mesh3D', {
         name = 'FloorVisual',
         size = { Arena.SIZE, 1, Arena.SIZE },

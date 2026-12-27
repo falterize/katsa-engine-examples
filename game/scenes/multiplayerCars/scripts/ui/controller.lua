@@ -57,16 +57,16 @@ function Social.create(scene, callbacks)
         maxTextSize = 15,
         backgroundColor = { 0.085, 0.135, 0.19 },
         visible = false,
-        onSubmit = function(_, text)
-            if text ~= '' then
-                callbacks.send(text)
-            end
-        end,
-        onFocusLost = function()
-            self.input.text = ''
-            self:setTyping(false)
-        end,
     }, self.root)
+    self.input.submitted:connect(function(_, text)
+        if text ~= '' then
+            callbacks.send(text)
+        end
+    end)
+    self.input.focusLost:connect(function()
+        self.input.text = ''
+        self:setTyping(false)
+    end)
     ui:create('UICorner', { radius = { 0, 8 } }, self.input)
 
     self.players = styled(
@@ -306,7 +306,7 @@ end
 -- there is none.
 function Social:setMicStatus(status, name)
     self.mic.text = status == 'ready'
-        and ('Microphone: ' .. tostring(name or 'default') .. ' (hold V to talk, click to change)')
+            and ('Microphone: ' .. tostring(name or 'default') .. ' (hold V to talk, click to change)')
         or ('Microphone: ' .. tostring(status) .. ' (click to try another)')
 end
 

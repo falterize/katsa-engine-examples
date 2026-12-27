@@ -24,13 +24,12 @@ function FlyingAudio.build(self, scene)
     })
     self.board = scene.root:find({ className = 'World3D' }):create('BillboardUI', {
         name = 'EmitterInfo',
-        attachment = self.emitter,
         position = { 0, 20, 0 },
         size = { 0, 330, 0, 90 },
         canvasSize = { 0, 330, 0, 90 },
         sizeMode = 'Screen',
         onTop = true,
-    })
+    }, self.emitter)
     self.board.ui:create('Label', {
         position = { 0, 0, 0, 0 },
         size = { 0, 330, 0, 90 },

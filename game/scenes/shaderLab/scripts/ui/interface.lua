@@ -169,8 +169,8 @@ function Interface.create(self)
             text = text,
             fontSize = 13,
             backgroundColor = Theme.button,
-            radius = Theme.corner,
         }, self.controls)
+        ui:create('UICorner', { radius = { 0, Theme.corner } }, node)
         node.press:connect(function()
             callback()
             self:sync()

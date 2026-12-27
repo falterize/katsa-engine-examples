@@ -2,7 +2,12 @@ local BouncePad = {
     base = 'Body3D',
     signals = { 'launched' },
     properties = {
-        launchSpeed = { hint = 'Upward launch speed in world units per second.', min = 0 },
+        size = { type = 'vector3', hint = 'Size of the pad box (collider and mesh).' },
+        launchSpeed = {
+            type = 'number',
+            hint = 'Upward launch speed in world units per second.',
+            min = 0,
+        },
     },
 }
 

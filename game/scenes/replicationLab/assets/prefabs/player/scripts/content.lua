@@ -7,7 +7,6 @@ function Content.build(scene)
     local body = world:create('Body3D', {
         name = 'Player',
         position = { 0, 1, 0 },
-        size = { 1, 2, 1 },
         rotationFactor = { 0, 0, 0 },
         gravityScale = 0,
         autoSleep = false,
@@ -16,11 +15,7 @@ function Content.build(scene)
         linearDamping = 0,
         angularDamping = 0,
     })
-    world:create(
-        'Collider3D',
-        { name = 'Capsule', shape = 'Capsule', size = { 1, 2, 1 } },
-        body
-    )
+    world:create('Collider3D', { name = 'Capsule', shape = 'Capsule', size = { 1, 2, 1 } }, body)
     -- Prefabs nest: the character is its own prefab, in the assets of the scene that loads this one.
     local visual = world.prefabs:instantiate(
         '../scene://prefabs/avatar',

@@ -69,7 +69,6 @@ function Walker.new(scene, options, others)
     local body = world:create('Body3D', {
         name = options.name,
         position = { feet[1], feet[2] + height / 2 + 0.05, feet[3] },
-        size = { radius * 2, height, radius * 2 },
         rotationFactor = { 0, 0, 0 },
         gravityScale = 0, -- the controller applies gravity itself, like StareShooter
         autoSleep = false,

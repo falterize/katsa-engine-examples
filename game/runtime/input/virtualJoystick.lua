@@ -1,7 +1,11 @@
 require('source.engine.ui') -- registers Frame, the base class
 
 local Node = require('source.engine.nodes')
+local Properties = require('source.engine.nodes.core.properties')
 local Class = Node.define('VirtualJoystick', 'Frame')
+Properties.define(Class, {
+    { 'knobRadius', type = 'number', min = 0 },
+})
 
 function Class.initialize(self)
     self.axisX, self.axisY = 0, 0

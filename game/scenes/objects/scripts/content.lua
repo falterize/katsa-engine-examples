@@ -36,7 +36,7 @@ function Scene.new(scene)
         world3D:create(i % 4 == 0 and 'SpotLight3D' or 'PointLight3D', {
             name = 'Stress' .. i,
             position = { ((i - 1) % 8 - 3.5) * 42, 30, math.floor((i - 1) / 8) * 42 },
-            rotation = { 70, 0, 0 },
+            rotation = i % 4 == 0 and { 70, 0, 0 } or nil, -- a PointLight3D has no rotation
             range = 150,
             radius = 25,
             brightness = 1.5,

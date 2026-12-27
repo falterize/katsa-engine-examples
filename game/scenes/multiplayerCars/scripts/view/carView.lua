@@ -181,21 +181,16 @@ function CarView:shedWheel(index)
         name = 'LostWheel' .. label,
         bodyType = 'Dynamic',
         position = { x, y, z },
-        size = { WHEEL_RADIUS * 2, WHEEL_RADIUS * 2, WHEEL_RADIUS * 2 },
         mass = 22,
         friction = 0.8,
         restitution = 0.35,
         angularDamping = 0.2,
     })
-    world:create(
-        'Collider3D',
-        {
-            name = 'Sphere',
-            shape = 'Sphere',
-            size = { WHEEL_RADIUS * 2, WHEEL_RADIUS * 2, WHEEL_RADIUS * 2 },
-        },
-        debris
-    )
+    world:create('Collider3D', {
+        name = 'Sphere',
+        shape = 'Sphere',
+        size = { WHEEL_RADIUS * 2, WHEEL_RADIUS * 2, WHEEL_RADIUS * 2 },
+    }, debris)
     local source = self.wheelParts and self.wheelParts[CarModel.WHEEL_ORDER[index]]
     if source then
         -- The loose wheel is the model's own wheel, with its tire texture.

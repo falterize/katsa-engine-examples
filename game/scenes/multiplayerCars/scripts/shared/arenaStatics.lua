@@ -168,13 +168,14 @@ function Statics.createBody(world, piece, parent)
         name = piece.name,
         bodyType = 'Static',
         position = piece.position,
-        size = piece.size,
         rotation = piece.rotation,
         navFloor = piece.navFloor,
     }, parent)
-    if piece.collider then
-        world:create('Collider3D', piece.collider(), body)
-    end
+    world:create(
+        'Collider3D',
+        piece.collider and piece.collider() or { name = 'Box', shape = 'Box', size = piece.size },
+        body
+    )
     return body
 end
 
